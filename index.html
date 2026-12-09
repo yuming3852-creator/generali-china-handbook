@@ -856,6 +856,134 @@ body.client-mode #sec-scenarios {
 }
 body.client-mode .client-banner { display: block; }
 
+/* ==========================================================================
+   高端视觉与交互重塑（杂志级大留白 / 焦点分段 / SVG 环形仪表盘 / 暗金展台）
+   ========================================================================== */
+:root {
+  --shadow-lg: 0 22px 54px rgba(58, 14, 12, 0.14);
+}
+body { background: #FBF7F0; }
+.wrap { max-width: 1200px; }
+.sec { padding: 68px 0; }
+.sec-head { margin-bottom: 34px; }
+.sec-title { font-size: clamp(26px, 3vw, 36px); letter-spacing: .02em; }
+.sec-lead { font-size: 15px; max-width: 680px; margin-top: 8px; }
+.card {
+  border-radius: 18px; padding: 26px 28px;
+  box-shadow: 0 10px 30px rgba(68, 22, 18, 0.06);
+  border: 1px solid rgba(198,161,91,0.28);
+}
+
+/* 电影级品牌 Hero */
+.hero {
+  background: radial-gradient(circle at 82% 24%, rgba(198,161,91,0.22), transparent 46%),
+              radial-gradient(circle at 12% 88%, rgba(168,36,28,0.35), transparent 50%),
+              linear-gradient(135deg, #2B0807 0%, #58110E 52%, #3A0A09 100%);
+  padding: 64px 0 56px;
+}
+.hero h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.2; letter-spacing: .02em; margin-bottom: 16px; }
+.hero-desc { font-size: 15.5px; line-height: 1.8; color: rgba(255,248,236,0.84); }
+.kpi-strip { gap: 16px; margin-top: 34px; }
+.kpi-box {
+  background: rgba(255,255,255,0.07); backdrop-filter: blur(10px);
+  border: 1px solid rgba(198,161,91,0.38); border-radius: 16px; padding: 20px 22px;
+  transition: transform .25s, border-color .25s;
+}
+.kpi-box:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+.kpi-num { font-size: clamp(28px, 3.2vw, 38px); color: #F5DFAC; letter-spacing: -.01em; }
+.kpi-lbl { font-size: 12.5px; color: rgba(255,248,236,0.75); margin-top: 4px; }
+
+/* 焦点分段导航条（替代长页面信息堆砌） */
+.spotlight-nav {
+  display: inline-flex; flex-wrap: wrap; gap: 8px; padding: 6px;
+  background: rgba(140,29,24,0.06); border: 1px solid rgba(198,161,91,0.32);
+  border-radius: 999px; margin-bottom: 28px;
+}
+.spot-btn {
+  padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  color: var(--ink-2); transition: .22s;
+}
+.spot-btn:hover { color: var(--red-deep); background: rgba(255,255,255,0.7); }
+.spot-btn.active {
+  background: linear-gradient(135deg, #6E1410, #8C1D18); color: #FFF8EC;
+  box-shadow: 0 6px 18px rgba(110,20,16,0.28);
+}
+.spot-panel { display: none; animation: viewFadeIn .35s ease; }
+.spot-panel.active { display: block; }
+
+/* 超大焦点数据卡 + SVG 环形仪表盘 */
+.hero-metric-card {
+  background: linear-gradient(135deg, #4B0D0B, #7B1814); color: #FFF8EC;
+  border-radius: 18px; padding: 28px; border: 1px solid rgba(198,161,91,0.48);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+}
+.hero-metric-big { font-family: var(--serif); font-size: clamp(36px, 4vw, 48px); font-weight: 700; color: #F5DFAC; line-height: 1.1; }
+.gauge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+@media (max-width: 560px) { .gauge-row { grid-template-columns: 1fr; } }
+.gauge-item {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: var(--paper-2); border-radius: 16px; padding: 20px 14px; border: 1px solid var(--line);
+}
+.gauge-ring { transform: rotate(-90deg); }
+.gauge-val { font-family: var(--serif); font-size: 26px; font-weight: 700; fill: var(--red-deep); }
+
+/* 折叠详情按钮（把长表格收起来，不干扰视线） */
+.collapse-toggle {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--paper-2); color: var(--red-deep); border: 1px solid var(--gold);
+  transition: .2s;
+}
+.collapse-toggle:hover { background: var(--gold-pale); }
+.collapse-body { display: none; margin-top: 16px; animation: viewFadeIn .3s ease; }
+.collapse-body.open { display: block; }
+
+/* 产品详情子 Tab（一次只聚焦一个模块，告别文字墙） */
+.fp-subtabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+  border-bottom: 1px solid var(--line); padding-bottom: 12px;
+}
+.fp-subtab {
+  padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  background: var(--paper-2); color: var(--ink-2); border: 1px solid transparent; transition: .18s;
+}
+.fp-subtab:hover { border-color: var(--gold); color: var(--red-deep); }
+.fp-subtab.active { background: var(--red); color: #FFF8EC; box-shadow: 0 5px 14px rgba(140,29,24,0.22); }
+
+/* 意式品鉴暗红金海报展台（高颜值少字） */
+.poster-showcase {
+  background: linear-gradient(135deg, #2A0807 0%, #4A0E0C 100%);
+  padding: 58px 0; color: #FFF8EC;
+}
+.poster-showcase .sec-title { color: #FFF8EC; }
+.poster-showcase .sec-lead { color: rgba(255,248,236,0.78); }
+.poster-showcase .poster-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(198,161,91,0.4);
+  backdrop-filter: blur(8px); color: #FFF8EC;
+}
+.poster-showcase .poster-thumb-wrap { height: 340px; }
+.poster-showcase .poster-body h3 { color: #F5DFAC; font-size: 21px; }
+.poster-showcase .poster-slogan { color: rgba(255,248,236,0.78); font-weight: 400; }
+.poster-showcase .poster-tag {
+  background: rgba(198,161,91,0.18); color: #F5DFAC; border-color: rgba(198,161,91,0.4);
+}
+
+/* 活动卡片极简杂志风（大图主角 + 最多 2 行文字） */
+.act-thumb { aspect-ratio: 16 / 10.5; }
+.act-title { font-size: 16.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act-sub {
+  font-size: 12.5px; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+.load-more-wrap { text-align: center; margin-top: 28px; }
+.btn-load-more {
+  padding: 12px 32px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  background: linear-gradient(135deg, #6E1410, #8C1D18); color: #FFF8EC;
+  border: 1.5px solid var(--gold); box-shadow: 0 8px 22px rgba(110,20,16,0.22);
+  transition: .2s;
+}
+.btn-load-more:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(110,20,16,0.3); }
+
 /* 打印样式（打印一页纸权益单） */
 @media print {
   body.print-sheet-only .topbar,
@@ -938,12 +1066,11 @@ body.client-mode .client-banner { display: block; }
 
   <div class="subnav">
     <div class="wrap subnav-in">
-      <a href="#co-chapters">三大篇章导航</a>
-      <a href="#co-profile">01–02 公司概况与股东</a>
-      <a href="#co-solvency">03 偿付评级</a>
-      <a href="#co-invest">04–05 投资能力与12大项目</a>
-      <a href="#co-results">06 经营成果</a>
-      <a href="#co-dividends">07 分红实现率</a>
+      <a href="#co-chapters">三大篇章直达</a>
+      <a href="#co-spotlight" onclick="switchCoSpot('shareholders')">双 500 强股东</a>
+      <a href="#co-spotlight" onclick="switchCoSpot('solvency')">偿付能力与 AA+</a>
+      <a href="#co-spotlight" onclick="switchCoSpot('invest')">4800 亿投资实力</a>
+      <a href="#co-spotlight" onclick="switchCoSpot('results')">经营成果与分红</a>
     </div>
   </div>
 
@@ -985,246 +1112,224 @@ body.client-mode .client-banner { display: block; }
     </div>
   </section>
 
-  <!-- 01–02 公司概况、股权与百年渊源 -->
-  <section class="sec sec-alt" id="co-profile">
+  <!-- 公司实力 · 焦点分段展台（告别长页堆砌，一屏聚焦一个重点） -->
+  <section class="sec sec-alt" id="co-spotlight">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-eyebrow">PART 01 · HERITAGE &amp; IDENTITY · 品牌与传承</div>
-        <h2 class="sec-title">各持 50% 二十四年未变 · 双世界 500 强同榜 28 年</h2>
-        <p class="sec-lead">初始注册资本 2 亿元，2003–2014 年六次增资至 <strong>37 亿元</strong>；为团体与个人客户提供风险抵御、健康管理、养老规划、财富配置全方位保障，被监管机关誉为“合资寿险市场上的一面旗帜”。</p>
+        <div class="sec-eyebrow">GENERALI CHINA · BRAND JOURNAL 2026</div>
+        <h2 class="sec-title">二十四年，把承诺做成数据</h2>
+        <p class="sec-lead">点击下方四大维度焦点切换，一屏看清中意人寿的股东底蕴、安全评级、投资实力与分红兑现。</p>
         <div class="gold-rule"></div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">中方股东（50%）· 中国石油集团资本有限责任公司</div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">
-            <strong>股权脉络（截至 2026 年 6 月）：</strong>国务院国资委（100%）→ 中国石油天然气集团有限公司（74.35%）→ 中油资本（上市公司，100%）→ 中国石油集团资本有限责任公司。
-          </p>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">
-            <strong>实力地位：</strong>中国石油天然气集团在全球 50 大石油公司中排名<strong>第 3 位</strong>，集团总资产超 <strong>4 万亿元</strong>。
-          </p>
-          <div style="background:var(--paper-2);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--red-deep);">
-            <strong>中方协同里程碑：</strong>2005 年 200 亿元团险 ｜ 2013 年 360 亿元管道股权 ｜ 2021 年 170 万人员工年金
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">外方股东（50%）· 意大利忠利保险有限公司</div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">
-            <strong>百年底蕴：</strong>1831 年创立，<strong>195 年历史</strong>，直接持股 50% 且合并报表范围包含中意人寿；集团持续分红 <strong>160 余年</strong>。
-          </p>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">
-            <strong>国际声誉：</strong>连续与中石油同榜《财富》世界 500 强 <strong>28 年</strong>；曾获麻省理工学院（MIT）评为“全球最聪明的 50 家公司”之一。
-          </p>
-          <div style="background:var(--paper-2);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--red-deep);">
-            <strong>外方协同赋能：</strong>成熟寿险精算与风控经验 ｜ GEB 全球客户引荐 ｜ 全球分保渠道
-          </div>
-        </div>
+      <div class="spotlight-nav" id="coSpotNav">
+        <button class="spot-btn active" data-spot="shareholders" onclick="switchCoSpot('shareholders', this)">🏛 双 500 强股东与传承</button>
+        <button class="spot-btn" data-spot="solvency" onclick="switchCoSpot('solvency', this)">🛡 偿付能力与 AA+ 评级</button>
+        <button class="spot-btn" data-spot="invest" onclick="switchCoSpot('invest', this)">📈 4800 亿投资与国家工程</button>
+        <button class="spot-btn" data-spot="results" onclick="switchCoSpot('results', this)">🏆 经营领跑与 21 年分红</button>
       </div>
 
-      <div class="timeline-3">
-        <div class="tl-card">
-          <div class="tl-year">1910</div>
-          <div style="font-weight:700;color:var(--ink);margin:4px 0;">上海外滩设立代理机构</div>
-          <div style="font-size:12.5px;color:var(--muted);">意大利忠利集团早在 1910 年即在上海外滩设立代理机构，开启百年中国情缘。</div>
-        </div>
-        <div class="tl-card">
-          <div class="tl-year">1918</div>
-          <div style="font-weight:700;color:var(--ink);margin:4px 0;">忠利签署在华保险协议</div>
-          <div style="font-size:12.5px;color:var(--muted);">百年历史保单见证跨世纪契约精神，将“承诺”沉淀为时间的力量。</div>
-        </div>
-        <div class="tl-card">
-          <div class="tl-year">2002</div>
-          <div style="font-weight:700;color:var(--ink);margin:4px 0;">中意人寿正式开业</div>
-          <div style="font-size:12.5px;color:var(--muted);">在广州成立，成为中国加入 WTO 后首家获准成立的中外合资寿险公司，专注寿险二十四年。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 偿付评级 -->
-  <section class="sec" id="co-solvency">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-eyebrow">03 · SOLVENCY &amp; RISK RATING · 偿付能力与风险评级</div>
-        <h2 class="sec-title">三项指标全面达标 · 连续 13 季度 AA 及以上</h2>
-        <p class="sec-lead">截至 2026 年三季度，综合偿付能力充足率已<strong>连续 19 个季度不低于 170%</strong>，为持续承担保险责任与执行长期投资策略保留充足资本缓冲。</p>
-        <div class="gold-rule"></div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:18px;">
-        <div class="card">
-          <div class="card-title">2026 年三季度偿付能力充足率（大幅高于监管红线）</div>
-          <div class="compare-bars">
-            <div class="cbar-item">
-              <div class="cbar-head"><span><strong>综合偿付能力充足率</strong>（监管红线 100%）</span><strong style="color:var(--red);">174%（+74pp）</strong></div>
-              <div class="cbar-track"><div class="cbar-fill-red" style="width:87%;"></div></div>
-            </div>
-            <div class="cbar-item">
-              <div class="cbar-head"><span><strong>核心偿付能力充足率</strong>（监管红线 50%）</span><strong style="color:var(--red);">134%（+84pp）</strong></div>
-              <div class="cbar-track"><div class="cbar-fill-red" style="width:67%;"></div></div>
+      <!-- Tab 1: 双500强股东与百年传承 -->
+      <div class="spot-panel active" id="cospot-shareholders">
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="hero-metric-card">
+            <span class="chapter-tag" style="background:rgba(198,161,91,0.22);color:#F5DFAC;width:fit-content;">中方股东 · 持股 50%</span>
+            <div class="hero-metric-big">中国石油 · 中油资本</div>
+            <p style="font-size:14.5px;color:rgba(255,248,236,0.86);line-height:1.75;">
+              国务院国资委 100% 控股中国石油集团，全球 50 大石油公司排名<strong>第 3 位</strong>、总资产超 <strong>4 万亿元</strong>。
+            </p>
+            <div style="padding-top:12px;border-top:1px solid rgba(198,161,91,0.3);font-size:13px;color:#F5DFAC;">
+              协同里程碑：200 亿团险 · 360 亿管道股权 · 170 万人年金
             </div>
           </div>
-          <div style="margin-top:14px;font-size:12.5px;color:var(--muted);">
-            监管达标三项标准：综合偿付 ≥ 100%、核心偿付 ≥ 50%、风险综合评级 ≥ B 类。
-          </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title">综合风险评级（2023Q2 – 2026Q2 · 连续 13 季度 AA+）</div>
-          <div class="rating-wall">
-            <div class="rating-pill aaa"><b>AAA</b>23Q2</div>
-            <div class="rating-pill aaa"><b>AAA</b>23Q3</div>
-            <div class="rating-pill aaa"><b>AAA</b>23Q4</div>
-            <div class="rating-pill aaa"><b>AAA</b>24Q1</div>
-            <div class="rating-pill aa"><b>AA</b>24Q2</div>
-            <div class="rating-pill aa"><b>AA</b>24Q3</div>
-            <div class="rating-pill aaa"><b>AAA</b>24Q4</div>
-            <div class="rating-pill aaa"><b>AAA</b>25Q1</div>
-            <div class="rating-pill aaa"><b>AAA</b>25Q2</div>
-            <div class="rating-pill aaa"><b>AAA</b>25Q3</div>
-            <div class="rating-pill aa"><b>AA</b>25Q4</div>
-            <div class="rating-pill aa"><b>AA</b>26Q1</div>
-            <div class="rating-pill aa"><b>AA</b>26Q2</div>
-          </div>
-          <div style="font-size:12.8px;color:var(--ink-2);">其中 <strong>8 个季度 AAA</strong>、<strong>5 个季度 AA</strong>，2026 年二季度保持 AA 级。</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04–05 投资能力与资金投向 -->
-  <section class="sec sec-alt" id="co-invest">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-eyebrow">04–05 · INVESTMENT &amp; CAPITAL · 投资能力与资金投向</div>
-        <h2 class="sec-title">拉长久期提前锁息 · 中意资产管理规模近 4800 亿元</h2>
-        <p class="sec-lead">中意资产管理有限责任公司成立于 2013 年（中意人寿持股 80%），是国内首家合资保险资产管理公司，2019–2024 年化总投资收益率稳居行业前三。</p>
-        <div class="gold-rule"></div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:18px;">
-        <div class="card">
-          <div class="card-title">“核心 80%–100% + 卫星 0–20%”哑铃配置与收益对比</div>
-          <div style="display:flex;height:28px;border-radius:8px;overflow:hidden;margin-bottom:12px;font-size:12px;font-weight:700;">
-            <div style="width:84%;background:var(--red);color:#FFF8EC;display:flex;align-items:center;justify-content:center;">核心组合 80%–100%（长期利率债/高股息/稳健另类）</div>
-            <div style="width:16%;background:var(--gold);color:var(--red-deep);display:flex;align-items:center;justify-content:center;">卫星 0–20%</div>
-          </div>
-          <div class="compare-bars">
-            <div class="cbar-item">
-              <div class="cbar-head"><span>近三年平均<strong>综合投资收益率</strong>：中意 <strong>7.13%</strong> vs 行业中位 5.20%</span></div>
-              <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:89%;"></div></div>
-              <div class="cbar-track"><div class="cbar-fill-gray" style="width:65%;"></div></div>
-            </div>
-            <div class="cbar-item">
-              <div class="cbar-head"><span>近三年平均<strong>投资收益率</strong>：中意 <strong>4.47%</strong> vs 行业中位 3.92%</span></div>
-              <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:56%;"></div></div>
-              <div class="cbar-track"><div class="cbar-fill-gray" style="width:49%;"></div></div>
+          <div class="hero-metric-card" style="background:linear-gradient(135deg,#2B1312,#591512);">
+            <span class="chapter-tag" style="background:rgba(198,161,91,0.22);color:#F5DFAC;width:fit-content;">外方股东 · 持股 50%</span>
+            <div class="hero-metric-big">意大利忠利集团</div>
+            <p style="font-size:14.5px;color:rgba(255,248,236,0.86);line-height:1.75;">
+              1831 年创立（<strong>195 年历史</strong>），集团持续分红 <strong>160 余年</strong>；与中石油携手同榜《财富》世界 500 强 <strong>28 年</strong>。
+            </p>
+            <div style="padding-top:12px;border-top:1px solid rgba(198,161,91,0.3);font-size:13px;color:#F5DFAC;">
+              外方赋能：百年精算经验 · GEB 全球客户引荐 · 全球分保
             </div>
           </div>
-          <div style="margin-top:12px;font-size:12.5px;color:var(--muted);">2026 年前三季度：投资收益率 <strong>2.65%</strong> ｜ 综合投资收益率 <strong>5.16%</strong></div>
         </div>
 
-        <div class="card">
-          <div class="card-title">中意资产荣誉与长期投资实力</div>
-          <ul style="list-style:none;display:grid;gap:10px;font-size:13.8px;color:var(--ink-2);">
-            <li>• <strong>累计管理资产近 4800 亿元</strong>（截至 2026 年三季度），深度服务西气东输、西部大开发、长三角一体化等国家重大战略。</li>
-            <li>• <strong>连续第 5 年</strong>荣获“中国保险业投资金牛奖”（2025 年度）。</li>
-            <li>• <strong>连续第 6 年</strong>荣获“中国保险业方舟奖”。</li>
-            <li>• 荣获首届新华财经<strong>“金谘奖”</strong>；2019–2024 年化总投资收益率居行业前三。</li>
-          </ul>
+        <div class="timeline-3">
+          <div class="tl-card">
+            <div class="tl-year">1910</div>
+            <div style="font-weight:700;color:var(--ink);margin:4px 0;">上海外滩设立代理机构</div>
+            <div style="font-size:13px;color:var(--muted);">忠利集团开启百年中国情缘。</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-year">1918</div>
+            <div style="font-weight:700;color:var(--ink);margin:4px 0;">签署百年在华保险协议</div>
+            <div style="font-size:13px;color:var(--muted);">跨世纪契约精神，信任历久弥新。</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-year">2002</div>
+            <div style="font-weight:700;color:var(--ink);margin:4px 0;">入世首家合资寿险开业</div>
+            <div style="font-size:13px;color:var(--muted);">注册资本六次增资至 37 亿元，股权 24 年未变。</div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">与国同频 · 12 大国家战略代表性基础设施投资项目</div>
-        <div class="proj-grid">
-          <div class="proj-card"><span class="proj-cat">能源战略</span><div class="proj-name">中石油西一、二线西部管道</div><div class="proj-amt">360 亿元</div><div class="proj-desc">国家西气东输核心能源动脉股权投资计划。</div></div>
-          <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">山东高速基础设施债权</div><div class="proj-amt">66 亿元</div><div class="proj-desc">完善高速公路运输网络，改善区域交通条件。</div></div>
-          <div class="proj-card"><span class="proj-cat">城市基建</span><div class="proj-name">中铁刘潭综改项目债权</div><div class="proj-amt">37 亿元</div><div class="proj-desc">助力城市综合开发与基础设施升级。</div></div>
-          <div class="proj-card"><span class="proj-cat">科创园区</span><div class="proj-name">杭州湾智慧谷债权计划</div><div class="proj-amt">32 亿元</div><div class="proj-desc">赋能长三角一体化智慧产业高地建设。</div></div>
-          <div class="proj-card"><span class="proj-cat">高铁交通</span><div class="proj-name">成自高铁基础设施债权</div><div class="proj-amt">30 亿元</div><div class="proj-desc">支持西部大开发与成渝双城高铁干线。</div></div>
-          <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">宁波枢纽北区基础设施</div><div class="proj-amt">27 亿元</div><div class="proj-desc">推动区域综合交通枢纽基础设施建设。</div></div>
-          <div class="proj-card"><span class="proj-cat">轨道交通</span><div class="proj-name">厦门轨发（一期）债权</div><div class="proj-amt">19.5 亿元</div><div class="proj-desc">支持城市公共交通与轨道体系建设。</div></div>
-          <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">惠州交投惠霞高速债权</div><div class="proj-amt">19 亿元</div><div class="proj-desc">支持惠州南北主干道，缓解大亚湾拥堵。</div></div>
-          <div class="proj-card"><span class="proj-cat">民生改善</span><div class="proj-name">丰台小屯西路棚改债权</div><div class="proj-amt">13 亿元</div><div class="proj-desc">改善居民居住条件，推动首都城市更新。</div></div>
-          <div class="proj-card"><span class="proj-cat">绿色基建</span><div class="proj-name">湖北交投绿色基础设施</div><div class="proj-amt">11 亿元</div><div class="proj-desc">完善长江经济带干路网结构与高速布局。</div></div>
-          <div class="proj-card"><span class="proj-cat">不动产科创</span><div class="proj-name">上海中核科创园债权</div><div class="proj-amt">11 亿元</div><div class="proj-desc">支持科创中心建设，助力长三角一体化。</div></div>
-          <div class="proj-card"><span class="proj-cat">能源基建</span><div class="proj-name">内蒙古查干淖尔矿井</div><div class="proj-amt">10 亿元</div><div class="proj-desc">支持国家能源保供矿井基础设施建设。</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 经营成果 & 07 分红实现 -->
-  <section class="sec" id="co-results">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-eyebrow">06 · BUSINESS RESULTS · 2026 前三季度经营成果</div>
-        <h2 class="sec-title">规模第 13 位 · 增速为行业 14 倍 · 逆势持续盈利</h2>
-        <div class="gold-rule"></div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:26px;">
-        <div class="card">
-          <div class="card-title">规模与增速双领跑</div>
-          <div style="font-family:var(--serif);font-size:32px;font-weight:700;color:var(--red);">470.25 亿元</div>
-          <p style="font-size:13px;color:var(--ink-2);margin-top:6px;">2026 年前三季度保险业务收入排名行业<strong>第 13 位</strong>（同比上升 3 位，增量居第 3）；同比增速 <strong>+33.30%</strong>，为 70 家可比公司合计（+2.38%）的 <strong>14 倍</strong>。</p>
-        </div>
-        <div class="card">
-          <div class="card-title">行业承压下逆势盈利</div>
-          <div style="font-family:var(--serif);font-size:32px;font-weight:700;color:var(--red);">3.08 亿元</div>
-          <p style="font-size:13px;color:var(--ink-2);margin-top:6px;">2026Q3 单季净利润 3.08 亿元（前三季度 <strong>15.16 亿元</strong>）；同期行业三季度单季整体亏损约 583 亿元（40 家亏损），72 家前三季度净利同比降 36.33%。</p>
-        </div>
-        <div class="card">
-          <div class="card-title">长青盈利与大客户信赖</div>
-          <div style="font-family:var(--serif);font-size:32px;font-weight:700;color:var(--red);">16 年 → 17 年</div>
-          <p style="font-size:13px;color:var(--ink-2);margin-top:6px;">2010–2025 <strong>连续 16 年盈利</strong>，2026 年迈向第 17 年；长期为 <strong>50 家世界 500 强企业</strong>提供员工福利与团体保险服务。</p>
-        </div>
-      </div>
-
-      <!-- 07 分红实现 -->
-      <div id="co-dividends">
-        <div class="sec-head">
-          <div class="sec-eyebrow">07 · DIVIDENDS · 二十四年把承诺做成数据</div>
-          <h2 class="sec-title">首家公布分红实现率 · 连续 21 年平均 105%</h2>
-          <p class="sec-lead">2005–2025 年连续 21 年公布分红实现率，2023–2025 连续三年高于行业平均水平。</p>
-          <div class="gold-rule"></div>
-        </div>
-
+      <!-- Tab 2: 偿付能力与 AA+ 评级（双 SVG 环形仪表盘） -->
+      <div class="spot-panel" id="cospot-solvency">
         <div class="grid-2">
           <div class="card">
-            <div class="card-title">2023–2025 连续三年高于行业平均</div>
-            <div class="compare-bars">
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2023 年</strong>：中意人寿 <strong style="color:var(--red);">83.3%</strong> vs 行业平均 50.7%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:83.3%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:50.7%;"></div></div>
+            <div class="card-title">2026Q3 偿付能力充足率（大幅高于监管红线）</div>
+            <div class="gauge-row">
+              <div class="gauge-item">
+                <svg width="136" height="136" viewBox="0 0 136 136">
+                  <circle cx="68" cy="68" r="54" fill="none" stroke="rgba(140,29,24,0.12)" stroke-width="12"/>
+                  <circle class="gauge-ring" cx="68" cy="68" r="54" fill="none" stroke="#8C1D18" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="44" style="transform-origin:68px 68px;"/>
+                  <text x="68" y="74" text-anchor="middle" class="gauge-val">174%</text>
+                </svg>
+                <strong style="color:var(--red-deep);margin-top:8px;">综合偿付能力</strong>
+                <span style="font-size:12px;color:var(--muted);">高于 100% 红线 +74pp</span>
               </div>
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2024 年</strong>：中意人寿 <strong style="color:var(--red);">88.8%</strong> vs 行业平均 61.7%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:88.8%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:61.7%;"></div></div>
-              </div>
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2025 年</strong>：中意人寿 <strong style="color:var(--red);">70.6%</strong> vs 行业平均 67.3%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:70.6%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:67.3%;"></div></div>
+              <div class="gauge-item">
+                <svg width="136" height="136" viewBox="0 0 136 136">
+                  <circle cx="68" cy="68" r="54" fill="none" stroke="rgba(198,161,91,0.2)" stroke-width="12"/>
+                  <circle class="gauge-ring" cx="68" cy="68" r="54" fill="none" stroke="#C6A15B" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="112" style="transform-origin:68px 68px;"/>
+                  <text x="68" y="74" text-anchor="middle" class="gauge-val">134%</text>
+                </svg>
+                <strong style="color:var(--red-deep);margin-top:8px;">核心偿付能力</strong>
+                <span style="font-size:12px;color:var(--muted);">高于 50% 红线 +84pp</span>
               </div>
             </div>
-            <div class="notice-box" style="margin-top:14px;">
-              <strong>合规提示：</strong>公司层面分红实现率（含 21 年平均值 105%）与产品层面红利实现率口径不同，请勿直接比较；分红水平是不确定的，实际红利按当年公司公布派发。
+            <div style="margin-top:14px;font-size:13px;color:var(--ink-2);text-align:center;">
+              综合偿付能力已<strong>连续 19 个季度不低于 170%</strong>，资本缓冲充裕。
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title">产品层面红利实现率分布（2013–2022 · 款数）</div>
+            <div class="card-title">综合风险评级（连续 13 季度 AA 及以上）</div>
+            <div class="rating-wall">
+              <div class="rating-pill aaa"><b>AAA</b>23Q2</div>
+              <div class="rating-pill aaa"><b>AAA</b>23Q3</div>
+              <div class="rating-pill aaa"><b>AAA</b>23Q4</div>
+              <div class="rating-pill aaa"><b>AAA</b>24Q1</div>
+              <div class="rating-pill aa"><b>AA</b>24Q2</div>
+              <div class="rating-pill aa"><b>AA</b>24Q3</div>
+              <div class="rating-pill aaa"><b>AAA</b>24Q4</div>
+              <div class="rating-pill aaa"><b>AAA</b>25Q1</div>
+              <div class="rating-pill aaa"><b>AAA</b>25Q2</div>
+              <div class="rating-pill aaa"><b>AAA</b>25Q3</div>
+              <div class="rating-pill aa"><b>AA</b>25Q4</div>
+              <div class="rating-pill aa"><b>AA</b>26Q1</div>
+              <div class="rating-pill aa"><b>AA</b>26Q2</div>
+            </div>
+            <div style="margin-top:14px;padding:14px;border-radius:12px;background:var(--gold-pale);font-size:13.5px;color:var(--red-deep);">
+              <strong>安全底气：</strong>近 13 个季度中 <strong>8 个季度 AAA</strong>、<strong>5 个季度 AA</strong>；三项监管指标全部高标准达标。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: 4800亿投资与国家战略工程 -->
+      <div class="spot-panel" id="cospot-invest">
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="hero-metric-card">
+            <span class="chapter-tag" style="background:rgba(198,161,91,0.22);color:#F5DFAC;width:fit-content;">国内首家合资保险资管 · 中意资产</span>
+            <div class="hero-metric-big">近 4800 亿元</div>
+            <p style="font-size:14px;color:rgba(255,248,236,0.85);">
+              2019–2024 年化总投资收益率稳居<strong>行业前三</strong>；连续 <strong>5 年</strong>获投资金牛奖、连续 <strong>6 年</strong>获方舟奖、获首届新华财经“金谘奖”。
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">近三年平均投资收益率 · 大幅跑赢行业中位</div>
+            <div style="display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:14px;font-size:12px;font-weight:700;">
+              <div style="width:84%;background:var(--red);color:#FFF8EC;display:flex;align-items:center;justify-content:center;">核心组合 80%–100%（拉长久期锁票息）</div>
+              <div style="width:16%;background:var(--gold);color:var(--red-deep);display:flex;align-items:center;justify-content:center;">卫星 0–20%</div>
+            </div>
+            <div class="compare-bars">
+              <div class="cbar-item">
+                <div class="cbar-head"><span>近三年<strong>综合投资收益率</strong>：中意 <strong style="color:var(--red);">7.13%</strong> vs 行业中位 5.20%</span></div>
+                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:89%;"></div></div>
+                <div class="cbar-track"><div class="cbar-fill-gray" style="width:65%;"></div></div>
+              </div>
+              <div class="cbar-item">
+                <div class="cbar-head"><span>近三年<strong>投资收益率</strong>：中意 <strong style="color:var(--red);">4.47%</strong> vs 行业中位 3.92%</span></div>
+                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:56%;"></div></div>
+                <div class="cbar-track"><div class="cbar-fill-gray" style="width:49%;"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">2026 前三季度：投资收益率 2.65% ｜ 综合投资收益率 5.16%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">与国同频 · 核心代表性国家工程（精选 4 项）</div>
+          <div class="proj-grid">
+            <div class="proj-card"><span class="proj-cat">能源战略</span><div class="proj-name">中石油西一、二线西部管道</div><div class="proj-amt">360 亿元</div><div class="proj-desc">西气东输核心能源动脉股权计划。</div></div>
+            <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">山东高速基础设施债权</div><div class="proj-amt">66 亿元</div><div class="proj-desc">完善高速公路骨干运输网络。</div></div>
+            <div class="proj-card"><span class="proj-cat">城市基建</span><div class="proj-name">中铁刘潭综改项目债权</div><div class="proj-amt">37 亿元</div><div class="proj-desc">城市综合开发与基础设施升级。</div></div>
+            <div class="proj-card"><span class="proj-cat">高铁交通</span><div class="proj-name">成自高铁基础设施债权</div><div class="proj-amt">30 亿元</div><div class="proj-desc">支持西部大开发与成渝高铁干线。</div></div>
+          </div>
+          <button class="collapse-toggle" onclick="toggleCollapse('moreProjects', this)">展开其余 8 项国家战略工程 ▾</button>
+          <div class="collapse-body" id="moreProjects">
+            <div class="proj-grid">
+              <div class="proj-card"><span class="proj-cat">科创园区</span><div class="proj-name">杭州湾智慧谷债权计划</div><div class="proj-amt">32 亿元</div><div class="proj-desc">长三角一体化智慧产业高地。</div></div>
+              <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">宁波枢纽北区基础设施</div><div class="proj-amt">27 亿元</div><div class="proj-desc">区域综合交通枢纽建设。</div></div>
+              <div class="proj-card"><span class="proj-cat">轨道交通</span><div class="proj-name">厦门轨发（一期）债权</div><div class="proj-amt">19.5 亿元</div><div class="proj-desc">城市公共交通与轨道体系。</div></div>
+              <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">惠州交投惠霞高速债权</div><div class="proj-amt">19 亿元</div><div class="proj-desc">惠州南北主干道缓解拥堵。</div></div>
+              <div class="proj-card"><span class="proj-cat">民生改善</span><div class="proj-name">丰台小屯西路棚改债权</div><div class="proj-amt">13 亿元</div><div class="proj-desc">改善居住条件推动城市更新。</div></div>
+              <div class="proj-card"><span class="proj-cat">绿色基建</span><div class="proj-name">湖北交投绿色基础设施</div><div class="proj-amt">11 亿元</div><div class="proj-desc">长江经济带干路网结构优化。</div></div>
+              <div class="proj-card"><span class="proj-cat">不动产科创</span><div class="proj-name">上海中核科创园债权</div><div class="proj-amt">11 亿元</div><div class="proj-desc">长三角科创中心建设。</div></div>
+              <div class="proj-card"><span class="proj-cat">能源基建</span><div class="proj-name">内蒙古查干淖尔矿井</div><div class="proj-amt">10 亿元</div><div class="proj-desc">国家能源保供矿井建设。</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: 经营领跑与 21 年分红实现 -->
+      <div class="spot-panel" id="cospot-results">
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="hero-metric-card">
+            <span style="font-size:12px;color:#F5DFAC;">2026 前三季度保险业务收入</span>
+            <div class="hero-metric-big">470.25 亿</div>
+            <div style="font-size:13px;color:rgba(255,248,236,0.85);">行业排名<strong>第 13 位</strong>（同比 +33.30%，为行业增速 <strong>14 倍</strong>）</div>
+          </div>
+          <div class="hero-metric-card" style="background:linear-gradient(135deg,#3A0C0A,#6D1612);">
+            <span style="font-size:12px;color:#F5DFAC;">2026Q3 逆势稳健盈利</span>
+            <div class="hero-metric-big">3.08 亿</div>
+            <div style="font-size:13px;color:rgba(255,248,236,0.85);">单季盈利（同期行业整体亏损约 583 亿）；连续 <strong>16 年</strong>盈利迈向第 17 年</div>
+          </div>
+          <div class="hero-metric-card" style="background:linear-gradient(135deg,#4B140C,#7D2912);">
+            <span style="font-size:12px;color:#F5DFAC;">首家公布 · 连续 21 年分红实现率</span>
+            <div class="hero-metric-big">105%</div>
+            <div style="font-size:13px;color:rgba(255,248,236,0.85);">2005–2025 二十一年平均；服务 <strong>50 家</strong>世界 500 强企业</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">2023–2025 连续三年分红实现率高于行业平均</div>
+          <div class="compare-bars">
+            <div class="cbar-item">
+              <div class="cbar-head"><span><strong>2023 年</strong>：中意人寿 <strong style="color:var(--red);">83.3%</strong> vs 行业平均 50.7%</span></div>
+              <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:83.3%;"></div></div>
+              <div class="cbar-track"><div class="cbar-fill-gray" style="width:50.7%;"></div></div>
+            </div>
+            <div class="cbar-item">
+              <div class="cbar-head"><span><strong>2024 年</strong>：中意人寿 <strong style="color:var(--red);">88.8%</strong> vs 行业平均 61.7%</span></div>
+              <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:88.8%;"></div></div>
+              <div class="cbar-track"><div class="cbar-fill-gray" style="width:61.7%;"></div></div>
+            </div>
+            <div class="cbar-item">
+              <div class="cbar-head"><span><strong>2025 年</strong>：中意人寿 <strong style="color:var(--red);">70.6%</strong> vs 行业平均 67.3%</span></div>
+              <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:70.6%;"></div></div>
+              <div class="cbar-track"><div class="cbar-fill-gray" style="width:67.3%;"></div></div>
+            </div>
+          </div>
+
+          <button class="collapse-toggle" onclick="toggleCollapse('divHistoryTable', this)">查看 2013–2022 历年产品红利实现率分布明细 ▾</button>
+          <div class="collapse-body" id="divHistoryTable">
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr><th>年份</th><th>款数</th><th>100%–119%</th><th>120%–149%</th><th>≥150%</th><th>实现率区间</th></tr>
-                </thead>
+                <thead><tr><th>年份</th><th>款数</th><th>100%–119%</th><th>120%–149%</th><th>≥150%</th><th>实现率区间</th></tr></thead>
                 <tbody>
                   <tr><td>2013</td><td>38</td><td>34</td><td>2</td><td>2</td><td>100%–167%</td></tr>
                   <tr><td>2014</td><td>36</td><td>32</td><td>2</td><td>2</td><td>100%–167%</td></tr>
@@ -1240,6 +1345,7 @@ body.client-mode .client-banner { display: block; }
               </table>
             </div>
           </div>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted);">注：公司层面与产品层面分红实现率口径不同，分红水平是不确定的，实际红利按当年公司公布派发。</div>
         </div>
       </div>
     </div>
@@ -1799,7 +1905,7 @@ body.client-mode .client-banner { display: block; }
   </div>
 
   <!-- 1. 精选意式品鉴海报专区 -->
-  <section class="sec" id="act-posters">
+  <section class="poster-showcase" id="act-posters">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-eyebrow">ITALIAN TASTING &amp; LIFESTYLE · 意式品鉴精选海报（3 场）</div>
@@ -1846,6 +1952,7 @@ body.client-mode .client-banner { display: block; }
       </div>
 
       <div class="grid-3" id="activityGrid"></div>
+      <div class="load-more-wrap" id="actLoadMoreWrap"></div>
     </div>
   </section>
 
@@ -2556,6 +2663,12 @@ function jumpToFlagship(key) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+let activeFlagshipSub = 'overview';
+function selectFlagshipSub(sub) {
+  activeFlagshipSub = sub;
+  renderFlagship();
+}
+
 function renderFlagship() {
   const tabsEl = document.getElementById('flagshipTabs');
   const detailEl = document.getElementById('flagshipDetail');
@@ -2570,9 +2683,55 @@ function renderFlagship() {
   `).join('');
 
   const fp = FLAGSHIP_PRODUCTS.find(p => p.key === activeFlagshipKey) || FLAGSHIP_PRODUCTS[0];
+  let subBody = '';
+  if (activeFlagshipSub === 'overview') {
+    subBody = `
+      <div class="card">
+        <span class="fp-section-tag">01 条款核心要素速查</span>
+        <div class="card-title">${fp.shortName} · 核心属性一览</div>
+        <div class="kv-grid">
+          ${fp.attrs.map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
+        </div>
+      </div>`;
+  } else if (activeFlagshipSub === 'mechanism') {
+    subBody = `
+      <div class="card">
+        <span class="fp-section-tag">02 核心机制拆解</span>
+        <div class="card-title">${fp.mechTitle}</div>
+        <div class="pillar-list">
+          ${fp.pillars.map(pl => `<div class="pillar-card"><strong>${pl.t}</strong>${pl.d}</div>`).join('')}
+        </div>
+        <div class="memo-quote">💡 ${fp.memo}</div>
+      </div>`;
+  } else if (activeFlagshipSub === 'rules') {
+    subBody = `
+      <div class="card">
+        <span class="fp-section-tag">03 投保 · 销售与核保规则</span>
+        <div class="card-title">银保 BA 渠道实务要点</div>
+        <ul style="list-style:none;display:grid;gap:11px;font-size:14px;color:var(--ink-2);">
+          ${fp.rules.map(r => `<li>• ${r}</li>`).join('')}
+        </ul>
+      </div>`;
+  } else {
+    subBody = `
+      <div class="grid-2">
+        <div class="card">
+          <span class="fp-section-tag">05 权益工具箱</span>
+          <div class="card-title">保单功能与星级服务联动</div>
+          <ul style="list-style:none;display:grid;gap:10px;font-size:13.8px;color:var(--ink-2);">
+            ${fp.rights.map(r => `<li>• ${r}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="compliance-box">
+          <strong style="color:var(--red-deep);font-size:15px;">06 合规红线要点（展业必守）</strong>
+          <ul>${fp.compliance.map(c => `<li>⚠️ ${c}</li>`).join('')}</ul>
+        </div>
+      </div>`;
+  }
+
   detailEl.innerHTML = `
     <div class="fp-banner">
-      <span class="chapter-tag" style="background:rgba(198,161,91,0.22);color:var(--gold-light);margin-bottom:4px;">01 一页看懂 · ${fp.badge}</span>
+      <span class="chapter-tag" style="background:rgba(198,161,91,0.22);color:var(--gold-light);margin-bottom:4px;">${fp.badge}</span>
       <h3>${fp.fullName}</h3>
       <p>${fp.oneLiner}</p>
       <div class="fp-sell-grid">
@@ -2580,49 +2739,13 @@ function renderFlagship() {
       </div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:18px;">
-      <div class="card">
-        <span class="fp-section-tag">01 产品属性速查</span>
-        <div class="card-title">条款核心要素一览</div>
-        <div class="kv-grid">
-          ${fp.attrs.map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="fp-section-tag">02 核心机制</span>
-        <div class="card-title">${fp.mechTitle}</div>
-        <div class="pillar-list">
-          ${fp.pillars.map(pl => `<div class="pillar-card"><strong>${pl.t}</strong>${pl.d}</div>`).join('')}
-        </div>
-        <div class="memo-quote">💡 ${fp.memo}</div>
-      </div>
+    <div class="fp-subtabs">
+      <button class="fp-subtab ${activeFlagshipSub==='overview'?'active':''}" onclick="selectFlagshipSub('overview')">01 产品属性速查</button>
+      <button class="fp-subtab ${activeFlagshipSub==='mechanism'?'active':''}" onclick="selectFlagshipSub('mechanism')">02 核心机制与金句</button>
+      <button class="fp-subtab ${activeFlagshipSub==='rules'?'active':''}" onclick="selectFlagshipSub('rules')">03 投保与核保规则</button>
+      <button class="fp-subtab ${activeFlagshipSub==='rights'?'active':''}" onclick="selectFlagshipSub('rights')">05 权益工具箱与合规</button>
     </div>
-
-    <div class="grid-2" style="margin-bottom:18px;">
-      <div class="card">
-        <span class="fp-section-tag">03 投保 · 销售与核保规则</span>
-        <div class="card-title">银保 BA 渠道实务规则</div>
-        <ul style="list-style:none;display:grid;gap:9px;font-size:13.3px;color:var(--ink-2);">
-          ${fp.rules.map(r => `<li>• ${r}</li>`).join('')}
-        </ul>
-      </div>
-
-      <div class="card">
-        <span class="fp-section-tag">05 权益工具箱</span>
-        <div class="card-title">保单功能与星级服务联动</div>
-        <ul style="list-style:none;display:grid;gap:9px;font-size:13.3px;color:var(--ink-2);">
-          ${fp.rights.map(r => `<li>• ${r}</li>`).join('')}
-        </ul>
-      </div>
-    </div>
-
-    <div class="compliance-box">
-      <strong style="color:var(--red-deep);font-size:14.5px;">06 合规红线要点（展业必守）</strong>
-      <ul>
-        ${fp.compliance.map(c => `<li>⚠️ ${c}</li>`).join('')}
-      </ul>
-    </div>
+    ${subBody}
   `;
 }
 
@@ -3105,21 +3228,18 @@ function renderPosters() {
     <div class="poster-card">
       <div class="poster-thumb-wrap" onclick="openActivityGallery(${idx})">
         <img src="${p.img}" alt="${p.title}" loading="lazy" />
-        <span class="poster-zoom-pill">🔍 点击高清连翻</span>
+        <span class="poster-zoom-pill">🔍 全屏高清连翻</span>
       </div>
       <div class="poster-body">
         <div>
           <h3>${p.title}</h3>
-          <div class="poster-slogan">${p.slogan}</div>
+          <div class="poster-slogan" style="margin-top:4px;">${p.slogan}</div>
         </div>
         <div class="poster-meta">
           <span class="poster-tag">👥 ${p.people}</span>
           <span class="poster-tag">⏱ ${p.duration}</span>
-          ${p.tags.map(t => `<span class="poster-tag">${t}</span>`).join("")}
         </div>
-        <p style="font-size:12.8px;color:var(--ink-2);line-height:1.6;"><strong>活动目的：</strong>${p.purpose}</p>
-        <div class="poster-flow"><strong>活动流程：</strong>${p.flow}</div>
-        <button class="btn-soft" style="width:100%;font-size:12.5px;" onclick="openActivityDrawer(${idx})">查看转化联动建议 →</button>
+        <button class="btn-gold" style="width:100%;font-size:13px;padding:10px;" onclick="openActivityDrawer(${idx})">查看完整流程与联动方案 →</button>
       </div>
     </div>
   `).join("");
@@ -3217,10 +3337,18 @@ function copyWishlist() {
 }
 
 let currentActCat = "全部";
+let actVisibleCount = 9;
+
 function filterActCat(cat, btn) {
   currentActCat = cat;
+  actVisibleCount = 9;
   document.querySelectorAll("#actCatFilters .chip").forEach(c => c.classList.remove("active"));
   if (btn) btn.classList.add("active");
+  renderActivities();
+}
+
+function loadMoreActivities() {
+  actVisibleCount += 12;
   renderActivities();
 }
 
@@ -3237,14 +3365,18 @@ function renderActivities() {
   });
 
   const lbl = document.getElementById("actCountLabel");
-  if (lbl) lbl.textContent = `当前显示 ${list.length} / ${ACTIVITIES_DATA.length} 场`;
+  if (lbl) lbl.textContent = `匹配 ${list.length} 场活动`;
 
   const grid = document.getElementById("activityGrid");
+  const moreWrap = document.getElementById("actLoadMoreWrap");
   if (!list.length) {
     grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">未找到匹配的活动方案，请更换分类、季节或关键词。</div>';
+    if (moreWrap) moreWrap.innerHTML = "";
     return;
   }
-  grid.innerHTML = list.map(a => {
+
+  const shown = kw ? list : list.slice(0, actVisibleCount);
+  grid.innerHTML = shown.map(a => {
     const imgSrc = getActivityImg(a._idx);
     const posStyle = a._idx < 3 ? 'object-position:top center;' : '';
     const saved = wishlistSet.has(a._idx);
@@ -3253,21 +3385,49 @@ function renderActivities() {
       <div class="act-thumb">
         <img src="${imgSrc}" alt="${a.title}" loading="lazy" style="${posStyle}" />
         <span class="act-thumb-badge">${a.series}</span>
-        <span class="act-thumb-season">${a.season === '全年' ? '全年通用' : a.season + '季'}</span>
-        <button class="act-wish-btn ${saved ? 'saved' : ''}" onclick="toggleWishlist(${a._idx}, event)">${saved ? '✓ 已选' : '+ 邀约清单'}</button>
+        <span class="act-thumb-season">${a.season === '全年' ? '全年' : a.season + '季'}</span>
+        <button class="act-wish-btn ${saved ? 'saved' : ''}" onclick="toggleWishlist(${a._idx}, event)">${saved ? '✓ 已选' : '+ 邀约'}</button>
       </div>
       <div class="act-body">
         <div>
-          <h3 class="act-title">${a.title}</h3>
-          <div class="act-sub" style="margin-top:5px;">${a.sub}</div>
+          <h3 class="act-title" title="${a.title}">${a.title}</h3>
+          <div class="act-sub" style="margin-top:4px;">${a.sub}</div>
         </div>
         <div class="act-foot">
-          <span>👥 ${a.people} · ${a.duration}</span>
-          <span style="color:var(--red);font-weight:600;">图文详情 →</span>
+          <span>👥 ${a.people}</span>
+          <span style="color:var(--red);font-weight:600;">查看详情 →</span>
         </div>
       </div>
     </div>`;
   }).join("");
+
+  if (moreWrap) {
+    const remain = list.length - shown.length;
+    moreWrap.innerHTML = remain > 0
+      ? `<button class="btn-load-more" onclick="loadMoreActivities()">展开更多精选活动（还有 ${remain} 场）▾</button>`
+      : "";
+  }
+}
+
+function switchCoSpot(key, btn) {
+  document.querySelectorAll("#coSpotNav .spot-btn").forEach(b => {
+    b.classList.toggle("active", btn ? b === btn : b.dataset.spot === key);
+  });
+  document.querySelectorAll(".spot-panel").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById("cospot-" + key);
+  if (target) {
+    target.classList.add("active");
+    target.querySelectorAll(".cbar-fill-red, .cbar-fill-gray").forEach(bar => {
+      if (bar.dataset.targetW) bar.style.width = bar.dataset.targetW;
+    });
+  }
+}
+
+function toggleCollapse(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.classList.toggle("open");
+  if (btn) btn.textContent = open ? "收起明细 ▴" : btn.textContent.replace("收起明细 ▴", "展开明细 ▾");
 }
 
 /* ==========================================================================
