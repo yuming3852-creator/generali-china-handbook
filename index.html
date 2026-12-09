@@ -1017,7 +1017,7 @@ footer {
 
         <div class="card radar-panel">
           <div class="radar-svg-wrap">
-            <svg id="radarSvg" viewBox="0 0 380 310" width="100%" style="max-width:360px;height:auto;"></svg>
+            <svg id="radarSvg" viewBox="0 0 400 320" width="100%" style="max-width:360px;height:auto;"></svg>
             <div class="radar-legend" id="radarLegend"></div>
           </div>
           <div>
@@ -2468,7 +2468,7 @@ function renderRadar(highlightKey) {
   const svg = document.getElementById("radarSvg");
   const leg = document.getElementById("radarLegend");
   if (!svg || !leg) return;
-  const cx = 190, cy = 158, R = 92, n = RADAR_DIMS.length;
+  const cx = 200, cy = 162, R = 80, n = RADAR_DIMS.length;
   const pt = (i, r) => {
     const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
@@ -2480,7 +2480,7 @@ function renderRadar(highlightKey) {
   });
   RADAR_DIMS.forEach((lbl, i) => {
     const [x, y] = pt(i, R);
-    const [lx, ly] = pt(i, R + 28);
+    const [lx, ly] = pt(i, R + 36);
     html += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#DFD8CE" stroke-width="1"/>`;
     html += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="#4A443E">${lbl}</text>`;
   });
