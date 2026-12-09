@@ -901,6 +901,290 @@ footer {
   color: #EAD5A8;
 }
 
+
+/* ==========================================================================
+   中意活动篇 · Shutabug 美术馆画廊体系（悬线物理摇曳 + 0px直角/胶囊对比 + 双视图）
+   ========================================================================== */
+#view-activity {
+  --act-bg: #F3F1EC;
+  --act-ink: #141414;
+  --act-muted: #6E6A63;
+  --act-line: rgba(20, 20, 20, 0.14);
+  --act-stage: #0D0B0A;
+  --act-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--act-bg);
+  color: var(--act-ink);
+  transition: background .35s ease, color .35s ease;
+}
+#view-activity.act-dark {
+  --act-bg: #0E0C0B;
+  --act-ink: #F4F1EA;
+  --act-muted: #9E978D;
+  --act-line: rgba(244, 241, 234, 0.16);
+}
+
+/* 顶部策展控制栏（磨砂玻璃 + 全圆角胶囊控件） */
+.sb-bar {
+  position: sticky; top: var(--topbar-h); z-index: 90;
+  background: rgba(243, 241, 236, 0.84); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--act-line);
+}
+#view-activity.act-dark .sb-bar { background: rgba(14, 12, 11, 0.84); }
+.sb-bar-in {
+  max-width: 1360px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+@media (max-width: 767px) { .sb-bar-in { padding: 10px 16px; } }
+.sb-title-group { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sb-display {
+  font-family: var(--sans); font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  font-size: clamp(18px, 2vw, 22px); color: var(--act-ink);
+}
+.sb-mono { font-family: var(--act-mono); font-size: 11.5px; letter-spacing: .12em; color: var(--act-muted); text-transform: uppercase; }
+.sb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sb-pill-switch {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  border: 1px solid var(--act-line); background: rgba(128,128,128,0.06);
+}
+.sb-pill-btn {
+  min-height: 38px; padding: 0 16px; border-radius: 999px;
+  font-family: var(--act-mono); font-size: 12px; letter-spacing: .06em; color: var(--act-muted);
+  transition: .2s;
+}
+@media (max-width: 767px) { .sb-pill-btn { min-height: 44px; } }
+.sb-pill-btn.active { background: var(--act-ink); color: var(--act-bg); font-weight: 700; }
+.sb-round-btn {
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--act-line); font-family: var(--act-mono); font-size: 12px;
+  color: var(--act-ink); transition: .2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.sb-round-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* 首屏：暗室「悬线画廊 Clothesline Gallery」（6 场意起旗舰系列） */
+.clothesline-stage {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 18%, rgba(234, 213, 168, 0.16), transparent 68%),
+    radial-gradient(ellipse 70% 55% at 50% 85%, rgba(139, 26, 22, 0.20), transparent 70%),
+    #0C0A09;
+  color: #F4F1EA;
+  padding: 44px 0 36px;
+  border-bottom: 1px solid rgba(200, 164, 100, 0.26);
+  user-select: none;
+}
+.cl-head {
+  max-width: 1360px; margin: 0 auto 14px; padding: 0 24px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+}
+@media (max-width: 767px) { .cl-head { padding: 0 16px; } }
+.cl-kicker { font-family: var(--act-mono); font-size: 11px; letter-spacing: .2em; color: #C8A464; text-transform: uppercase; }
+.cl-h1 {
+  font-family: var(--serif); font-size: clamp(28px, 3.6vw, 46px); font-weight: 700;
+  color: #FAF3E5; line-height: 1.15; letter-spacing: .04em; margin-top: 6px;
+}
+.cl-wire-area {
+  position: relative; height: 430px; max-width: 1440px; margin: 0 auto;
+  cursor: grab; touch-action: pan-y;
+}
+.cl-wire-area:active { cursor: grabbing; }
+@media (max-width: 767px) { .cl-wire-area { height: 340px; } }
+.cl-wire-svg {
+  position: absolute; top: 24px; left: 0; width: 100%; height: 90px; pointer-events: none; z-index: 1;
+}
+.cl-cards-layer { position: relative; width: 100%; height: 100%; }
+
+.cl-sheet {
+  position: absolute; top: 56px; left: 50%;
+  width: min(460px, 76vw);
+  transform-origin: top center;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+.cl-clip {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  width: 24px; height: 22px; background: #1E1C1B; border: 1px solid rgba(234,213,168,0.55);
+  z-index: 4; display: flex; align-items: center; justify-content: center;
+}
+.cl-clip::before {
+  content: ""; width: 10px; height: 8px; border: 1px solid #C8A464; border-bottom: none;
+  position: absolute; top: -8px; border-radius: 5px 5px 0 0;
+}
+.cl-frame {
+  position: relative; background: #161312; padding: 10px;
+  border: 1px solid rgba(234, 213, 168, 0.24);
+  box-shadow: 0 32px 68px rgba(0, 0, 0, 0.65);
+  transition: border-color .3s;
+}
+.cl-sheet.is-center .cl-frame { border-color: rgba(234, 213, 168, 0.72); }
+.cl-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 0; }
+.cl-veil {
+  position: absolute; inset: 0; background: rgba(12, 10, 9, 0.56);
+  transition: opacity .35s; pointer-events: none;
+}
+.cl-sheet.is-center .cl-veil { opacity: 0; }
+.cl-placard {
+  margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding: 2px 2px 0;
+}
+.cl-placard-title { font-family: var(--serif); font-size: 16.5px; color: #FAF3E5; font-weight: 700; }
+.cl-placard-meta { font-family: var(--act-mono); font-size: 11px; color: #C8A464; letter-spacing: .08em; }
+
+/* 底部 HUD：当前专题引导 + SWAY 物理动量条 + 圆形左右箭头 */
+.cl-hud {
+  max-width: 1360px; margin: 14px auto 0; padding: 18px 24px 0;
+  border-top: 1px solid rgba(244, 241, 234, 0.14);
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+}
+@media (max-width: 820px) {
+  .cl-hud { grid-template-columns: 1fr; padding: 16px 16px 0; text-align: center; justify-items: center; }
+}
+.cl-sway-box { display: flex; align-items: center; gap: 10px; font-family: var(--act-mono); font-size: 11px; color: rgba(244,241,234,0.65); letter-spacing: .12em; }
+.cl-sway-track { width: 88px; height: 3px; background: rgba(244,241,234,0.18); overflow: hidden; }
+.cl-sway-fill { width: 16%; height: 100%; background: #C8A464; transition: width .18s ease-out; }
+.cl-cta-group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cl-caption { font-size: 13.5px; color: rgba(250, 243, 229, 0.78); max-width: 48ch; text-align: center; }
+.cl-enter-btn {
+  min-height: 44px; padding: 0 24px; border-radius: 999px;
+  background: #FAF3E5; color: #141210; font-size: 13.5px; font-weight: 700;
+  letter-spacing: .04em; transition: .2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.cl-enter-btn:hover { background: #EAD5A8; transform: translateY(-1px); }
+.cl-nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.cl-counter { font-family: var(--act-mono); font-size: 13px; color: #EAD5A8; letter-spacing: .12em; }
+.cl-circle-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(234, 213, 168, 0.45); color: #FAF3E5; font-size: 18px;
+  display: inline-flex; align-items: center; justify-content: center; transition: .18s;
+}
+.cl-circle-btn:hover { background: #FAF3E5; color: #141210; border-color: #FAF3E5; }
+
+/* 51 场合辑双视图区（暖白棉纸 / 暗室无缝适配） */
+.sb-catalog-wrap { max-width: 1360px; margin: 0 auto; padding: 52px 24px 68px; }
+@media (max-width: 767px) { .sb-catalog-wrap { padding: 36px 16px 52px; } }
+.sb-cat-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap;
+  padding-bottom: 20px; border-bottom: 1px solid var(--act-line); margin-bottom: 24px;
+}
+.sb-cat-h2 { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); color: var(--act-ink); }
+.sb-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px; }
+.sb-chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--act-line); color: var(--act-muted); background: transparent; transition: .18s;
+}
+.sb-chip:hover { border-color: var(--act-ink); color: var(--act-ink); }
+.sb-chip.active { background: var(--act-ink); color: var(--act-bg); border-color: var(--act-ink); font-weight: 600; }
+.sb-search {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 13.5px;
+  border: 1px solid var(--act-line); background: transparent; color: var(--act-ink);
+  flex: 1 1 220px; min-width: 0;
+}
+.sb-search:focus { outline: none; border-color: var(--red); }
+
+/* 视图一：0px 无框纯平策展网格（Shutabug Gallery Grid） */
+.sb-gallery-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 26px;
+}
+@media (max-width: 960px) { .sb-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sb-gallery-grid { grid-template-columns: 1fr; gap: 30px; } }
+.sb-print-item { display: flex; flex-direction: column; gap: 10px; }
+.sb-print-img-wrap {
+  position: relative; overflow: hidden; background: #1A1816; border-radius: 0; cursor: pointer;
+}
+.sb-print-img-wrap img {
+  width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; border-radius: 0;
+  transition: transform .55s cubic-bezier(.22,1,.36,1);
+}
+.sb-print-item:hover .sb-print-img-wrap img { transform: scale(1.04); }
+.sb-print-meta {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-family: var(--act-mono); font-size: 11px; color: var(--act-muted); letter-spacing: .08em;
+}
+.sb-print-title {
+  font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--act-ink);
+  line-height: 1.35; cursor: pointer;
+}
+.sb-print-title:hover { color: var(--red); }
+.sb-print-sub { font-size: 13px; color: var(--act-muted); line-height: 1.55; }
+.sb-print-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding-top: 8px; border-top: 1px solid var(--act-line);
+}
+
+/* 视图二：编辑式单栏行列表（Shutabug Editorial List View） */
+.sb-list-wrap { border-top: 1px solid var(--act-line); }
+.sb-list-row {
+  display: grid; grid-template-columns: 52px 112px minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: 18px; align-items: center; padding: 16px 6px;
+  border-bottom: 1px solid var(--act-line); transition: background .18s;
+}
+.sb-list-row:hover { background: rgba(140, 29, 24, 0.04); }
+.sb-list-num { font-family: var(--act-mono); font-size: 12px; color: var(--act-muted); }
+.sb-list-thumb { width: 112px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0; cursor: pointer; transition: transform .35s; }
+.sb-list-row:hover .sb-list-thumb { transform: scale(1.04); }
+.sb-list-title { font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--act-ink); cursor: pointer; }
+.sb-list-title:hover { color: var(--red); }
+.sb-list-meta { font-family: var(--act-mono); font-size: 11.5px; color: var(--act-muted); }
+.sb-list-actions { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 820px) {
+  .sb-list-row { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  .sb-list-num, .sb-list-meta-col { display: none; }
+  .sb-list-thumb { width: 88px; }
+  .sb-list-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+.sb-mini-pill {
+  min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--act-line); color: var(--act-ink); background: transparent; transition: .16s;
+}
+.sb-mini-pill:hover { border-color: var(--red); color: var(--red); }
+.sb-mini-pill.saved { background: var(--red); color: #FAF8F5; border-color: var(--red); }
+
+/* 磨砂双栏策展弹窗（Shutabug Intercepting Dialog） */
+.exhibit-mask {
+  position: fixed; inset: 0; z-index: 240;
+  background: rgba(14, 12, 11, 0.72); backdrop-filter: blur(18px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.exhibit-mask.open { display: flex; }
+.exhibit-dialog {
+  width: min(1140px, 96vw); max-height: 90vh; overflow-y: auto;
+  background: #F4F2ED; color: #141414; border: 1px solid rgba(20,20,20,0.16);
+  display: grid; grid-template-columns: 1.15fr 1fr; position: relative;
+}
+@media (max-width: 860px) { .exhibit-dialog { grid-template-columns: 1fr; } }
+.exhibit-left {
+  background: #12100F; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  position: sticky; top: 0; align-self: start; min-height: 100%;
+}
+@media (max-width: 860px) { .exhibit-left { position: static; padding: 18px; } }
+.exhibit-left img { width: 100%; aspect-ratio: 16 / 10.5; object-fit: cover; border-radius: 0; cursor: zoom-in; }
+.exhibit-left-bar {
+  display: flex; justify-content: space-between; align-items: center; color: #EAD5A8;
+  font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+}
+.exhibit-right { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 680px) { .exhibit-right { padding: 20px 18px; } }
+.exhibit-close {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #141414; color: #F4F2ED; font-size: 20px;
+}
+.exhibit-close:hover { background: var(--red); }
+.exhibit-specs { display: flex; flex-wrap: wrap; gap: 6px; }
+.exhibit-spec-chip {
+  padding: 5px 10px; border: 1px solid rgba(20,20,20,0.2); border-radius: 0;
+  font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #3A3530; background: #FAF8F4;
+}
+.exhibit-block { padding-top: 12px; border-top: 1px solid rgba(20,20,20,0.12); }
+.exhibit-block h5 { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .12em; color: #8B1A16; margin-bottom: 6px; text-transform: uppercase; }
+.exhibit-block p { font-size: 14px; color: #2D2926; line-height: 1.75; }
+.exhibit-related {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px;
+}
+.exhibit-rel-item { cursor: pointer; }
+.exhibit-rel-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0; margin-bottom: 4px; }
+.exhibit-rel-item span { font-size: 11.5px; color: #3A3530; display: block; line-height: 1.35; }
+
 </style>
 </head>
 <body>
@@ -1396,94 +1680,147 @@ footer {
   <iframe id="starServiceFrame" src="star_service.html" title="中意人寿星级客户服务" style="width:100%;height:calc(100vh - var(--topbar-h));min-height:720px;border:none;display:block;background:#FAF4E8;"></iframe>
 </main>
 
-<!-- ==================== 视图 4：中意活动篇 ==================== -->
+<!-- ==================== 视图 4：中意活动篇（Shutabug 美术馆画廊风格） ==================== -->
 <main id="view-activity" class="view-panel">
-  <section class="ed-hero">
-    <div class="ed-hero-inner">
-      <div class="ed-eyebrow">CHAPTER 03 · THIS MOMENT, MORE GENERALI</div>
-      <h1>中意活动篇 · 让此刻，更中意（57 场主题活动）</h1>
-      <p class="ed-lead">
-        完整收录 6 场「意起」旗舰生活美学沙龙（意起微醺、意起香薰、意起咖啡、意起芳华、意起织梦、意起花帽）与《中意客户活动合辑》四大篇章共 57 场图文主题活动，支持按分类与季节检索、高清画廊连翻及邀约清单一键复制。
-      </p>
+  <!-- 顶部吸顶磨砂策展控制栏 -->
+  <div class="sb-bar">
+    <div class="sb-bar-in">
+      <div class="sb-title-group">
+        <span class="sb-display">中意活动篇 · ARCHIVE</span>
+        <span class="sb-mono">06 意起旗舰 ／ 51 合辑档案</span>
+      </div>
+      <div class="sb-controls">
+        <div class="sb-pill-switch" role="group" aria-label="切换画廊或列表视图">
+          <button class="sb-pill-btn active" id="btnActViewGallery" onclick="setActViewMode('gallery')">画廊 Gallery</button>
+          <button class="sb-pill-btn" id="btnActViewList" onclick="setActViewMode('list')">目录 List</button>
+        </div>
+        <button class="sb-round-btn" id="btnActTheme" onclick="toggleActTheme()">暗室展厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. 首屏：6 场「意起」系列 悬线物理摇曳画廊（Clothesline Wire Gallery） -->
+  <section class="clothesline-stage" id="act-posters">
+    <div class="cl-head">
+      <div>
+        <div class="cl-kicker">YIQI LIFESTYLE EXHIBITION · HANGING WIRE GALLERY</div>
+        <h1 class="cl-h1">「意起」生活美学 · 悬线画廊</h1>
+      </div>
+      <div class="sb-mono" style="color:rgba(234,213,168,0.75);">DRAG OR USE ARROWS · 6 CURATED SALONS</div>
+    </div>
+
+    <div class="cl-wire-area" id="clWireArea">
+      <svg class="cl-wire-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M 0,18 Q 720,82 1440,18" fill="none" stroke="rgba(234,213,168,0.48)" stroke-width="1.3"/>
+      </svg>
+      <div class="cl-cards-layer" id="clCardsLayer"></div>
+    </div>
+
+    <div class="cl-hud">
+      <div class="cl-sway-box">
+        <span>SWAY</span>
+        <div class="cl-sway-track"><div class="cl-sway-fill" id="clSwayFill"></div></div>
+      </div>
+
+      <div class="cl-cta-group">
+        <div class="cl-caption" id="clCaption"></div>
+        <button class="cl-enter-btn" id="clEnterBtn" onclick="openCurrentClothesline()">进入本场专题 →</button>
+      </div>
+
+      <div class="cl-nav-right">
+        <span class="cl-counter" id="clCounter">01 — 06</span>
+        <button class="cl-circle-btn" onclick="stepClothesline(-1)" aria-label="上一场">←</button>
+        <button class="cl-circle-btn" onclick="stepClothesline(1)" aria-label="下一场">→</button>
+      </div>
     </div>
   </section>
 
-  <div class="doc-shell">
-    <aside class="doc-toc" data-toc-for="activity">
-      <div class="toc-heading">活动篇目录</div>
-      <ul class="toc-list">
-        <li><a class="toc-link active" href="#act-posters">01 「意起」旗舰系列</a></li>
-        <li><a class="toc-link" href="#act-catalog">02 活动合辑全景检索</a></li>
-        <li><a class="toc-link" href="#act-steps">03 客户经营五步法</a></li>
-      </ul>
-      <button class="toc-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">返回顶部</button>
-    </aside>
+  <!-- 2. 51 场合辑全景（支持 Gallery 无框画廊 / List 编辑目录双视图切换） -->
+  <section class="sb-catalog-wrap" id="act-catalog">
+    <div class="sb-cat-head">
+      <div>
+        <div class="sb-mono" style="margin-bottom:6px;">EXHIBITION ARCHIVE · 57 TOTAL EVENTS</div>
+        <h2 class="sb-cat-h2">《中意活动合辑》策展档案</h2>
+      </div>
+      <span class="sb-mono" id="actCountLabel">51 EVENTS</span>
+    </div>
 
-    <div class="doc-main">
-      <!-- 1. 意起旗舰系列（6 场） -->
-      <section class="sec" id="act-posters">
-        <div class="sec-head">
-          <div class="sec-eyebrow">01 · YIQI LIFESTYLE SERIES</div>
-          <h2 class="sec-title">「意起」旗舰生活美学系列（6 场）</h2>
-          <p class="sec-lead">8–12 人精品小场，适合网点 VIP 室、支行贵宾厅或合作美学空间举办；点击图片可全屏高清连翻。</p>
-        </div>
-        <div class="poster-grid" id="posterGrid"></div>
-      </section>
+    <div class="sb-filters" id="actCatFilters">
+      <button class="sb-chip active" onclick="filterActCat('全部', this)">全部合辑 (51)</button>
+      <button class="sb-chip" onclick="filterActCat('意式品鉴', this)">意起生活美学 (6)</button>
+      <button class="sb-chip" onclick="filterActCat('壹·手工篇', this)">壹·手工篇 (5)</button>
+      <button class="sb-chip" onclick="filterActCat('贰·养生篇', this)">贰·养生篇 (2)</button>
+      <button class="sb-chip" onclick="filterActCat('叁·户外篇', this)">叁·户外篇 (2)</button>
+      <button class="sb-chip" onclick="filterActCat('肆·美丽庭院', this)">肆·美丽庭院 (14)</button>
+      <button class="sb-chip" onclick="filterActCat('肆·节气非遗', this)">肆·节气非遗 (26)</button>
+      <button class="sb-chip" onclick="filterActCat('肆·财私大咖', this)">肆·财私大咖 (2)</button>
+    </div>
 
-      <!-- 2. 活动合辑全景检索 -->
-      <section class="sec" id="act-catalog">
-        <div class="sec-head">
-          <div class="sec-eyebrow">02 · ACTIVITY CATALOG</div>
-          <h2 class="sec-title">《客户活动合辑》四大篇章检索（共 57 场）</h2>
-          <p class="sec-lead">支持按篇章、季节与关键词即时筛选；「全部」视图默认展示除上方 6 场意起旗舰外的 51 场合辑避免重复，点击对应分类可查看全部 57 场。</p>
-        </div>
+    <div class="sb-filters">
+      <select class="sb-search" id="actSeasonFilter" style="flex:0 1 200px;" onchange="renderActivities()">
+        <option value="全部">全部季节 / 节点</option>
+        <option value="春">春季（3–5月）</option>
+        <option value="夏">夏季（5–8月）</option>
+        <option value="秋">秋季（9–10月）</option>
+        <option value="冬">冬季（11–2月）</option>
+        <option value="全年">全年通用</option>
+      </select>
+      <input type="text" class="sb-search" id="actSearch" placeholder="⌘ 搜索活动名称、地点或关键词..." oninput="renderActivities()" />
+    </div>
 
-        <div class="filter-bar" id="actCatFilters">
-          <button class="chip active" onclick="filterActCat('全部', this)">全部合辑 (51)</button>
-          <button class="chip" onclick="filterActCat('意式品鉴', this)">意起生活美学 (6)</button>
-          <button class="chip" onclick="filterActCat('壹·手工篇', this)">壹·手工篇 (5)</button>
-          <button class="chip" onclick="filterActCat('贰·养生篇', this)">贰·养生篇 (2)</button>
-          <button class="chip" onclick="filterActCat('叁·户外篇', this)">叁·户外篇 (2)</button>
-          <button class="chip" onclick="filterActCat('肆·美丽庭院', this)">肆·美丽庭院 (14)</button>
-          <button class="chip" onclick="filterActCat('肆·节气非遗', this)">肆·节气非遗 (26)</button>
-          <button class="chip" onclick="filterActCat('肆·财私大咖', this)">肆·财私大咖 (2)</button>
-        </div>
+    <div id="activityGrid"></div>
+    <div class="load-more-wrap" id="actLoadMoreWrap"></div>
 
-        <div class="filter-bar">
-          <select class="search-input" id="actSeasonFilter" style="flex:0 1 200px;" onchange="renderActivities()">
-            <option value="全部">全部季节 / 节点</option>
-            <option value="春">春季（3–5月）</option>
-            <option value="夏">夏季（5–8月）</option>
-            <option value="秋">秋季（9–10月）</option>
-            <option value="冬">冬季（11–2月）</option>
-            <option value="全年">全年通用</option>
-          </select>
-          <input type="text" class="search-input" id="actSearch" placeholder="搜索活动名称、地点或关键词..." oninput="renderActivities()" />
-          <span id="actCountLabel" style="font-size:13px;color:var(--muted);"></span>
-        </div>
+    <!-- 3. 客户经营五步法（极简 1px 细线档案排版） -->
+    <div id="act-steps" style="margin-top:64px;padding-top:44px;border-top:1px solid var(--act-line);">
+      <div class="sb-mono" style="margin-bottom:6px;">PLAYBOOK · FIVE-STEP ENGAGEMENT</div>
+      <h2 class="sb-cat-h2" style="margin-bottom:22px;">客户经营五步闭环</h2>
+      <div class="step-cards">
+        <div class="step-card" style="border-radius:0;"><span class="step-num">STEP 01</span><h4>画像识别</h4><p>9 维度采集基础属性、家庭结构、资产规模与风险偏好，输出交叉洞察。</p></div>
+        <div class="step-card" style="border-radius:0;"><span class="step-num">STEP 02</span><h4>需求洞察</h4><p>12 维度雷达精准区分普客与高客 T1/T2 的保障、养老、教育与传承需求。</p></div>
+        <div class="step-card" style="border-radius:0;"><span class="step-num">STEP 03</span><h4>活动破冰</h4><p>以「意起」系列或节气非遗、美丽庭院邀约破冰，结合星级权益建立信任。</p></div>
+        <div class="step-card" style="border-radius:0;"><span class="step-num">STEP 04</span><h4>方案规划</h4><p>三层资金配置，精准匹配一生挚爱·至尊版、如意年年 2.0、臻享一生·鑫享版。</p></div>
+        <div class="step-card" style="border-radius:0;"><span class="step-num">STEP 05</span><h4>成交落地</h4><p>分险种讲解、三类异议化解，并交付可打印一页纸星级客户权益单。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-        <div class="grid-3" id="activityGrid"></div>
-        <div class="load-more-wrap" id="actLoadMoreWrap"></div>
-      </section>
-
-      <!-- 3. 客户经营五步法 -->
-      <section class="sec" id="act-steps">
-        <div class="sec-head">
-          <div class="sec-eyebrow">03 · FIVE-STEP ENGAGEMENT</div>
-          <h2 class="sec-title">客户经营五步闭环</h2>
-          <p class="sec-lead">打通“画像识别 → 需求洞察 → 活动破冰 → 方案规划 → 成交落地”全链路。</p>
+<!-- Shutabug 风格磨砂双栏策展弹窗（不离页深度阅读 + 3 列相关推荐） -->
+<div class="exhibit-mask" id="exhibitMask" onclick="closeExhibit(event)">
+  <div class="exhibit-dialog" onclick="event.stopPropagation()">
+    <button class="exhibit-close" onclick="closeExhibit()" aria-label="关闭弹窗">×</button>
+    <div class="exhibit-left">
+      <img id="exImg" src="" alt="活动高清图" />
+      <div class="exhibit-left-bar">
+        <span id="exIndex">01 / 57</span>
+        <div style="display:flex;gap:8px;">
+          <button class="cl-circle-btn" style="width:38px;height:38px;font-size:15px;" onclick="stepExhibit(-1)">←</button>
+          <button class="cl-circle-btn" style="width:38px;height:38px;font-size:15px;" onclick="stepExhibit(1)">→</button>
         </div>
-        <div class="step-cards">
-          <div class="step-card"><span class="step-num">STEP 01</span><h4>画像识别</h4><p>9 维度采集基础属性、家庭结构、资产规模与风险偏好，输出交叉洞察。</p></div>
-          <div class="step-card"><span class="step-num">STEP 02</span><h4>需求洞察</h4><p>12 维度雷达精准区分普客与高客 T1/T2 的保障、养老、教育与传承需求。</p></div>
-          <div class="step-card"><span class="step-num">STEP 03</span><h4>活动破冰</h4><p>以「意起」系列或节气非遗、美丽庭院邀约破冰，结合星级权益建立信任。</p></div>
-          <div class="step-card"><span class="step-num">STEP 04</span><h4>方案规划</h4><p>三层资金配置，精准匹配一生挚爱·至尊版、如意年年 2.0、臻享一生·鑫享版。</p></div>
-          <div class="step-card"><span class="step-num">STEP 05</span><h4>成交落地</h4><p>分险种讲解、三类异议化解，并交付可打印一页纸星级客户权益单。</p></div>
-        </div>
-      </section>
+      </div>
+    </div>
+    <div class="exhibit-right">
+      <div>
+        <div class="sb-mono" id="exSeries" style="color:#8B1A16;margin-bottom:6px;"></div>
+        <h3 id="exTitle" style="font-family:var(--serif);font-size:25px;line-height:1.25;margin-bottom:6px;"></h3>
+        <div id="exSub" style="font-size:14px;color:#5E574F;"></div>
+      </div>
+      <div class="exhibit-specs" id="exSpecs"></div>
+      <div class="exhibit-block"><h5>CURATOR NOTE · 活动亮点</h5><p id="exDesc"></p></div>
+      <div class="exhibit-block"><h5>PROGRAM FLOW · 推荐流程</h5><p id="exFlow"></p></div>
+      <div class="exhibit-block"><h5>GENERALI LINKAGE · 产品与星级联动</h5><p id="exLink"></p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:4px;">
+        <button class="btn-primary" style="border-radius:999px;" id="exWishBtn"></button>
+        <button class="btn-secondary" style="border-radius:999px;" id="exFullImgBtn">全屏高清查看</button>
+      </div>
+      <div class="exhibit-block">
+        <h5>YOU MAY ALSO LIKE · 相关推荐</h5>
+        <div class="exhibit-related" id="exRelated"></div>
+      </div>
     </div>
   </div>
-</main>
+</div>
 
 <!-- 移动端悬浮目录按钮 -->
 <button class="mobile-toc-fab" onclick="openMobileDrawer()" aria-label="打开章节目录">
@@ -2960,58 +3297,185 @@ function getActivityImg(idx) {
 
 const YIQI_SHOWCASE_IDXS = new Set(POSTER_ACTIVITIES.map(p => p.actIdx));
 
-function renderPosters() {
-  const el = document.getElementById("posterGrid");
-  if (!el) return;
-  el.innerHTML = POSTER_ACTIVITIES.map(p => `
-    <div class="poster-card">
-      <div class="poster-thumb-wrap" onclick="openActivityGallery(${p.actIdx})">
-        <img src="${p.img}" alt="${p.title}" loading="lazy" />
-        <span class="act-thumb-badge">意起系列</span>
-      </div>
-      <div class="poster-body">
-        <div>
-          <h3>${p.title}</h3>
-          <div class="poster-slogan" style="margin-top:4px;">${p.slogan}</div>
-          <div class="act-meta-line" style="margin-top:8px;">${p.people} ｜ ${p.duration}</div>
-        </div>
-        <div class="act-actions">
-          <button class="act-detail-btn" onclick="openActivityDrawer(${p.actIdx})">查看流程与联动</button>
-          <button class="act-wish-btn ${wishlistSet.has(p.actIdx) ? 'saved' : ''}" onclick="toggleWishlist(${p.actIdx}, event)">${wishlistSet.has(p.actIdx) ? '已选' : '+ 邀约'}</button>
-        </div>
-      </div>
-    </div>
-  `).join("");
+/* --- 1. 悬线物理摇曳画廊（Clothesline Gallery · 6 场意起旗舰） --- */
+let clActive = 0;
+let clDragStartX = null;
+let clSwayTimer = null;
+
+function triggerSwayMeter(power) {
+  const fill = document.getElementById("clSwayFill");
+  if (!fill) return;
+  fill.style.width = Math.min(100, Math.max(16, power)) + "%";
+  clearTimeout(clSwayTimer);
+  clSwayTimer = setTimeout(() => { fill.style.width = "16%"; }, 480);
 }
 
-function openActivityDrawer(idx) {
+function renderPosters() {
+  const layer = document.getElementById("clCardsLayer");
+  if (!layer) return;
+  const total = POSTER_ACTIVITIES.length;
+  layer.innerHTML = POSTER_ACTIVITIES.map((p, i) => {
+    let diff = i - clActive;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    const abs = Math.abs(diff);
+    const isCenter = diff === 0;
+    const xPct = diff * 84;
+    const yDip = abs === 0 ? 14 : (abs === 1 ? 0 : -14);
+    const scale = isCenter ? 1 : (abs === 1 ? 0.82 : 0.66);
+    const rot = diff * -4.2;
+    const opacity = abs > 2 ? 0 : (isCenter ? 1 : (abs === 1 ? 0.72 : 0.28));
+    const z = 10 - abs;
+    return `
+      <div class="cl-sheet ${isCenter ? 'is-center' : ''}" data-cl-idx="${i}"
+           style="transform: translateX(calc(-50% + ${xPct}%)) translateY(${yDip}px) scale(${scale}) rotate(${rot}deg); opacity:${opacity}; z-index:${z}; transition: transform .58s cubic-bezier(.22,1,.36,1), opacity .45s ease; cursor:pointer;"
+           onclick="${isCenter ? `openExhibit(${p.actIdx})` : `goClothesline(${i})`}">
+        <div class="cl-clip"></div>
+        <div class="cl-frame">
+          <img src="${p.img}" alt="${p.title}" draggable="false" />
+          <div class="cl-veil"></div>
+          <div class="cl-placard">
+            <span class="cl-placard-title">${p.title}</span>
+            <span class="cl-placard-meta">0${i + 1} / 06 · ${p.people}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const cur = POSTER_ACTIVITIES[clActive];
+  const cap = document.getElementById("clCaption");
+  const cnt = document.getElementById("clCounter");
+  if (cap && cur) cap.textContent = cur.slogan;
+  if (cnt) cnt.textContent = `0${clActive + 1} — 0${total}`;
+}
+
+function animateClotheslineSway(dir) {
+  triggerSwayMeter(88);
+  if (!window.gsap) return;
+  const centerEl = document.querySelector(".cl-sheet.is-center");
+  if (centerEl) {
+    gsap.fromTo(centerEl,
+      { rotation: dir * 5.5 },
+      { rotation: 0, duration: 0.9, ease: "elastic.out(1, 0.42)", overwrite: "auto" }
+    );
+  }
+}
+
+function stepClothesline(dir) {
+  const total = POSTER_ACTIVITIES.length;
+  clActive = (clActive + dir + total) % total;
+  renderPosters();
+  animateClotheslineSway(dir);
+}
+
+function goClothesline(idx) {
+  const dir = idx > clActive ? 1 : -1;
+  clActive = idx;
+  renderPosters();
+  animateClotheslineSway(dir);
+}
+
+function openCurrentClothesline() {
+  const cur = POSTER_ACTIVITIES[clActive];
+  if (cur) openExhibit(cur.actIdx);
+}
+
+(function bindClotheslineDrag() {
+  const area = document.getElementById("clWireArea");
+  if (!area) return;
+  const start = x => { clDragStartX = x; };
+  const end = x => {
+    if (clDragStartX === null) return;
+    const dx = x - clDragStartX;
+    clDragStartX = null;
+    if (Math.abs(dx) > 42) stepClothesline(dx < 0 ? 1 : -1);
+  };
+  area.addEventListener("mousedown", e => start(e.clientX));
+  window.addEventListener("mouseup", e => end(e.clientX));
+  area.addEventListener("touchstart", e => start(e.touches[0].clientX), { passive: true });
+  area.addEventListener("touchend", e => end(e.changedTouches[0].clientX));
+})();
+
+/* --- 2. 活动篇视图模式（Gallery / List）与暗室/棉纸主题切换 --- */
+let actViewMode = "gallery";
+function setActViewMode(mode) {
+  actViewMode = mode;
+  document.getElementById("btnActViewGallery")?.classList.toggle("active", mode === "gallery");
+  document.getElementById("btnActViewList")?.classList.toggle("active", mode === "list");
+  renderActivities();
+}
+
+function toggleActTheme() {
+  const main = document.getElementById("view-activity");
+  const btn = document.getElementById("btnActTheme");
+  if (!main) return;
+  const dark = main.classList.toggle("act-dark");
+  if (btn) btn.textContent = dark ? "棉纸亮色" : "暗室展厅";
+}
+
+/* --- 3. 磨砂双栏策展弹窗（Shutabug Intercepting Dialog） --- */
+let currentExhibitIdx = 0;
+function openExhibit(idx) {
   const a = ACTIVITIES_DATA[idx];
   if (!a) return;
+  currentExhibitIdx = idx;
   const imgSrc = getActivityImg(idx);
-  const heroWrap = document.getElementById("dHeroWrap");
-  const heroImg = document.getElementById("dHeroImg");
-  if (heroWrap && heroImg) {
-    heroImg.src = imgSrc;
-    heroImg.alt = a.title;
-    heroWrap.style.display = "block";
-    heroWrap.onclick = () => openActivityGallery(idx);
-  }
-  document.getElementById("dCat").textContent = `${a.series} · ${a.season === '全年' ? '全年通用' : a.season + '季推荐'}`;
-  document.getElementById("dName").textContent = a.title;
-  document.getElementById("dMeta").textContent = a.sub;
-  document.getElementById("dContent").textContent = a.desc;
-  document.getElementById("dRules").textContent = a.flow;
-  document.getElementById("dCost").textContent = `场地：${a.location} ｜ 建议人数：${a.people} ｜ 时长：${a.duration}`;
-  document.getElementById("dTip").textContent = a.link;
-  document.getElementById("drawerMask").classList.add("open");
+  const imgEl = document.getElementById("exImg");
+  imgEl.src = imgSrc;
+  imgEl.alt = a.title;
+  imgEl.onclick = () => openActivityGallery(idx);
+  document.getElementById("exIndex").textContent = `${String(idx + 1).padStart(2, "0")} / ${ACTIVITIES_DATA.length}`;
+  document.getElementById("exSeries").textContent = `${a.series} · ${a.season === "全年" ? "ALL SEASONS" : a.season + "季"}`;
+  document.getElementById("exTitle").textContent = a.title;
+  document.getElementById("exSub").textContent = a.sub;
+  document.getElementById("exSpecs").innerHTML = [
+    `人数：${a.people}`, `时长：${a.duration}`, `地点：${a.location}`, `节点：${a.season === "全年" ? "全年通用" : a.season + "季"}`
+  ].map(s => `<span class="exhibit-spec-chip">${s}</span>`).join("");
+  document.getElementById("exDesc").textContent = a.desc;
+  document.getElementById("exFlow").textContent = a.flow;
+  document.getElementById("exLink").textContent = a.link;
+
+  const wBtn = document.getElementById("exWishBtn");
+  const syncWishLabel = () => {
+    const saved = wishlistSet.has(idx);
+    wBtn.textContent = saved ? "已加入邀约清单（点击移除）" : "+ 加入邀约清单";
+  };
+  syncWishLabel();
+  wBtn.onclick = e => { toggleWishlist(idx, e); syncWishLabel(); };
+  document.getElementById("exFullImgBtn").onclick = () => openActivityGallery(idx);
+
+  // 3 列相关推荐
+  const rel = ACTIVITIES_DATA.map((item, i) => ({ ...item, _i: i }))
+    .filter(x => x._i !== idx && (x.cat === a.cat || x.season === a.season))
+    .slice(0, 3);
+  document.getElementById("exRelated").innerHTML = rel.map(r => `
+    <div class="exhibit-rel-item" onclick="openExhibit(${r._i})">
+      <img src="${getActivityImg(r._i)}" alt="${r.title}" loading="lazy" />
+      <span>${r.title}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("exhibitMask").classList.add("open");
 }
 
+function stepExhibit(dir) {
+  const next = (currentExhibitIdx + dir + ACTIVITIES_DATA.length) % ACTIVITIES_DATA.length;
+  openExhibit(next);
+}
+
+function closeExhibit(e) {
+  if (!e || e.target.id === "exhibitMask") {
+    document.getElementById("exhibitMask").classList.remove("open");
+  }
+}
+
+function openActivityDrawer(idx) { openExhibit(idx); }
 function closeDrawer(e) {
-  if (!e || e.target.id === "drawerMask") {
-    document.getElementById("drawerMask").classList.remove("open");
-  }
+  if (!e || e.target.id === "drawerMask") document.getElementById("drawerMask").classList.remove("open");
 }
 
+/* --- 4. 全屏高清灯箱 --- */
 let lbGallery = null;
 let lbIndex = 0;
 function openLightbox(src, caption) {
@@ -3046,24 +3510,28 @@ function stepLightbox(dir) {
   updateLightboxSlide();
 }
 function closeLightbox(e) {
-  if (!e || e.target.id === "lightboxMask") {
-    document.getElementById("lightboxMask").classList.remove("open");
-  }
+  if (!e || e.target.id === "lightboxMask") document.getElementById("lightboxMask").classList.remove("open");
 }
 document.addEventListener("keydown", e => {
-  if (!document.getElementById("lightboxMask").classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") stepLightbox(-1);
-  if (e.key === "ArrowRight") stepLightbox(1);
+  if (document.getElementById("lightboxMask").classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+    return;
+  }
+  if (document.getElementById("exhibitMask").classList.contains("open")) {
+    if (e.key === "Escape") closeExhibit();
+    if (e.key === "ArrowLeft") stepExhibit(-1);
+    if (e.key === "ArrowRight") stepExhibit(1);
+  }
 });
 
-// 邀约清单
+/* --- 5. 邀约清单与 51 场合辑双视图渲染 --- */
 const wishlistSet = new Set();
 function toggleWishlist(idx, e) {
   if (e) e.stopPropagation();
   if (wishlistSet.has(idx)) wishlistSet.delete(idx);
   else wishlistSet.add(idx);
-  renderPosters();
   renderActivities();
   updateWishFab();
 }
@@ -3076,7 +3544,6 @@ function updateWishFab() {
 }
 function clearWishlist() {
   wishlistSet.clear();
-  renderPosters();
   renderActivities();
   updateWishFab();
 }
@@ -3096,16 +3563,16 @@ function copyWishlist() {
 }
 
 let currentActCat = "全部";
-let actVisibleCount = 9;
+let actVisibleCount = 12;
 function filterActCat(cat, btn) {
   currentActCat = cat;
-  actVisibleCount = 9;
-  document.querySelectorAll("#actCatFilters .chip").forEach(c => c.classList.remove("active"));
+  actVisibleCount = 12;
+  document.querySelectorAll("#actCatFilters .sb-chip").forEach(c => c.classList.remove("active"));
   if (btn) btn.classList.add("active");
   renderActivities();
 }
 function loadMoreActivities() {
-  actVisibleCount += 12;
+  actVisibleCount += 15;
   renderActivities();
 }
 function renderActivities() {
@@ -3113,7 +3580,6 @@ function renderActivities() {
   const kw = (document.getElementById("actSearch")?.value || "").trim().toLowerCase();
   const indexed = ACTIVITIES_DATA.map((a, idx) => ({ ...a, _idx: idx }));
   const list = indexed.filter(a => {
-    // 默认「全部」视图去重：上方已展示 6 场意起旗舰，这里展示其余 51 场避免重复；选具体分类或搜索时全量检索
     if (currentActCat === "全部" && !kw && YIQI_SHOWCASE_IDXS.has(a._idx)) return false;
     const okCat = currentActCat === "全部" || a.cat === currentActCat;
     const okSeason = season === "全部" || a.season === season;
@@ -3122,45 +3588,72 @@ function renderActivities() {
   });
 
   const lbl = document.getElementById("actCountLabel");
-  if (lbl) lbl.textContent = `当前匹配 ${list.length} 场`;
+  if (lbl) lbl.textContent = `${String(list.length).padStart(2, "0")} EVENTS`;
 
   const grid = document.getElementById("activityGrid");
   const moreWrap = document.getElementById("actLoadMoreWrap");
   if (!grid) return;
   if (!list.length) {
-    grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">未找到匹配的活动方案，请更换筛选条件。</div>';
+    grid.className = "";
+    grid.innerHTML = '<div style="padding:48px 16px;text-align:center;border:1px dashed var(--act-line);color:var(--act-muted);font-family:var(--act-mono);">EMPTY PEGS · 暂无匹配活动，请切换筛选条件</div>';
     if (moreWrap) moreWrap.innerHTML = "";
     return;
   }
 
-  const shown = kw ? list : list.slice(0, actVisibleCount);
-  grid.innerHTML = shown.map(a => {
-    const imgSrc = getActivityImg(a._idx);
-    const saved = wishlistSet.has(a._idx);
-    return `
-    <div class="act-card">
-      <div class="act-thumb" onclick="openActivityGallery(${a._idx})">
-        <img src="${imgSrc}" alt="${a.title}" loading="lazy" />
-        <span class="act-thumb-badge">${a.series}</span>
-      </div>
-      <div class="act-body">
+  const shown = (kw || actViewMode === "list") ? list : list.slice(0, actVisibleCount);
+
+  if (actViewMode === "list") {
+    grid.className = "sb-list-wrap";
+    grid.innerHTML = shown.map((a, i) => {
+      const saved = wishlistSet.has(a._idx);
+      return `
+      <div class="sb-list-row">
+        <div class="sb-list-num">${String(i + 1).padStart(2, "0")}</div>
+        <img class="sb-list-thumb" src="${getActivityImg(a._idx)}" alt="${a.title}" loading="lazy" onclick="openExhibit(${a._idx})" />
         <div>
-          <h3 class="act-title" title="${a.title}">${a.title}</h3>
-          <div class="act-sub" style="margin-top:4px;">${a.sub}</div>
-          <div class="act-meta-line" style="margin-top:8px;">${a.people} ｜ ${a.duration}</div>
+          <div class="sb-list-title" onclick="openExhibit(${a._idx})">${a.title}</div>
+          <div class="sb-print-sub" style="margin-top:2px;">${a.sub}</div>
         </div>
-        <div class="act-actions">
-          <button class="act-detail-btn" onclick="openActivityDrawer(${a._idx})">查看详情</button>
-          <button class="act-wish-btn ${saved ? 'saved' : ''}" onclick="toggleWishlist(${a._idx}, event)">${saved ? '已选' : '+ 邀约'}</button>
+        <div class="sb-list-meta-col">
+          <div class="sb-list-meta">${a.series}</div>
+          <div class="sb-list-meta" style="margin-top:3px;">${a.people} · ${a.duration}</div>
         </div>
-      </div>
-    </div>`;
-  }).join("");
+        <div class="sb-list-actions">
+          <button class="sb-mini-pill ${saved ? 'saved' : ''}" onclick="toggleWishlist(${a._idx}, event)">${saved ? '已选' : '+ 邀约'}</button>
+          <button class="sb-mini-pill" onclick="openExhibit(${a._idx})">→</button>
+        </div>
+      </div>`;
+    }).join("");
+  } else {
+    grid.className = "sb-gallery-grid";
+    grid.innerHTML = shown.map((a, i) => {
+      const saved = wishlistSet.has(a._idx);
+      return `
+      <article class="sb-print-item">
+        <div class="sb-print-img-wrap" onclick="openExhibit(${a._idx})">
+          <img src="${getActivityImg(a._idx)}" alt="${a.title}" loading="lazy" />
+        </div>
+        <div class="sb-print-meta">
+          <span>NO.${String(i + 1).padStart(2, "0")} · ${a.series}</span>
+          <span>${a.season === "全年" ? "ALL YEAR" : a.season + "季"}</span>
+        </div>
+        <h3 class="sb-print-title" onclick="openExhibit(${a._idx})">${a.title}</h3>
+        <div class="sb-print-sub">${a.sub}</div>
+        <div class="sb-print-foot">
+          <span class="sb-mono">${a.people}</span>
+          <div style="display:flex;gap:6px;">
+            <button class="sb-mini-pill ${saved ? 'saved' : ''}" onclick="toggleWishlist(${a._idx}, event)">${saved ? '已选' : '+ 邀约'}</button>
+            <button class="sb-mini-pill" onclick="openExhibit(${a._idx})">详情 →</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
 
   if (moreWrap) {
     const remain = list.length - shown.length;
     moreWrap.innerHTML = remain > 0
-      ? `<button class="btn-load-more" onclick="loadMoreActivities()">展开更多活动（剩余 ${remain} 场）</button>`
+      ? `<button class="sb-round-btn" style="padding:0 28px;" onclick="loadMoreActivities()">展开更多档案（剩余 ${remain} 场） ↓</button>`
       : "";
   }
 }
