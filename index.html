@@ -846,7 +846,7 @@ footer {
 body.client-mode .internal-only,
 body.client-mode #prod-bi,
 body.client-mode .compliance-box,
-body.client-mode #sec-scenarios {
+body.client-mode #sec-scenario {
   display: none !important;
 }
 .client-banner {
@@ -983,6 +983,38 @@ body { background: #FBF7F0; }
   transition: .2s;
 }
 .btn-load-more:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(110,20,16,0.3); }
+
+
+/* 服务详解卡片网格 & 讲解模式 */
+.explain-toggle {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
+  border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: var(--paper-2); color: var(--red-deep); border: 1.5px solid var(--gold); transition: .18s;
+}
+.explain-toggle.on { background: var(--red); color: #FFF8EC; border-color: var(--red); }
+.srv-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between;
+  gap: 10px; cursor: pointer; transition: .2s;
+}
+.srv-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow); }
+.srv-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.srv-star-badge {
+  font-size: 11px; font-weight: 700; background: var(--red); color: #FFF8EC;
+  padding: 2px 9px; border-radius: 999px;
+}
+.srv-talk {
+  display: none; background: var(--gold-pale); border-left: 3px solid var(--red);
+  border-radius: 8px; padding: 9px 12px; font-size: 12.8px; color: var(--red-deep); line-height: 1.6;
+}
+.explain-on .srv-talk { display: block; }
+.pillar-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
+@media (max-width: 820px) { .pillar-4 { grid-template-columns: repeat(2, 1fr); } }
+.pillar-4-card {
+  background: linear-gradient(135deg, #FFFDF7, #FAF1DD); border: 1px solid var(--gold);
+  border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+}
+.pillar-4-card .p-cnt { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--red); }
 
 /* 打印样式（打印一页纸权益单） */
 @media print {
@@ -1631,10 +1663,11 @@ body { background: #FBF7F0; }
   <div class="subnav no-print">
     <div class="wrap subnav-in">
       <a href="#sec-stars">1. 星级体系</a>
-      <a href="#sec-calc">2. 星级测算器</a>
-      <a href="#sec-matrix">3. 28项权益矩阵</a>
-      <a href="#sec-scenario">4. 六大场景话术</a>
-      <a href="#sec-sheet">5. 一页纸权益单</a>
+      <a href="#sec-calc">2. 星级测算</a>
+      <a href="#sec-matrix">3. 权益矩阵</a>
+      <a href="#sec-services">4. 服务详解 (28项)</a>
+      <a href="#sec-scenario">5. 场景话术</a>
+      <a href="#sec-sheet">6. 一页纸</a>
     </div>
   </div>
 
@@ -1649,6 +1682,13 @@ body { background: #FBF7F0; }
       </div>
 
       <div class="tier-grid" id="tierGrid"></div>
+
+      <div class="pillar-4">
+        <div class="pillar-4-card"><div><strong style="color:var(--red-deep);font-size:15px;">健康关爱</strong><div style="font-size:11.5px;color:var(--muted);">Health Care</div></div><div class="p-cnt">15<span style="font-size:12px;font-weight:500;">项</span></div></div>
+        <div class="pillar-4-card"><div><strong style="color:var(--red-deep);font-size:15px;">出行保障</strong><div style="font-size:11.5px;color:var(--muted);">Travel Security</div></div><div class="p-cnt">3<span style="font-size:12px;font-weight:500;">项</span></div></div>
+        <div class="pillar-4-card"><div><strong style="color:var(--red-deep);font-size:15px;">专属礼遇</strong><div style="font-size:11.5px;color:var(--muted);">Exclusive Courtesy</div></div><div class="p-cnt">6<span style="font-size:12px;font-weight:500;">项</span></div></div>
+        <div class="pillar-4-card"><div><strong style="color:var(--red-deep);font-size:15px;">养老生活</strong><div style="font-size:11.5px;color:var(--muted);">Life for the Aged</div></div><div class="p-cnt">4<span style="font-size:12px;font-weight:500;">项</span></div></div>
+      </div>
 
       <div class="grid-3" style="margin-top:20px;">
         <div class="card">
@@ -1771,9 +1811,11 @@ body { background: #FBF7F0; }
             </tbody>
           </table>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px;">
-          注：15年、20年交并入「10年交及以上」档；理财型（万能/投连）折标再减半，实收保费须达到表列金额的 2 倍。最终星级以公司系统评定为准。
-        </p>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:12px;display:grid;gap:5px;line-height:1.65;">
+          <div><strong>① 表内口径：</strong>趸交为一次性实收保费，期交为年交实收保费；15 年、20 年交并入「10 年交及以上」档。</div>
+          <div><strong>② 折标规则：</strong>年化标准保费＝期交年化保费×折标系数（交费期÷10，≥10 年按 1 计）；理财型产品（万能／投连）再乘 50%；追加保费按 5% 计；团体保单、一年期以下保单不计入。</div>
+          <div><strong>③ 本表换算：</strong>趸交按 10 年折（×0.1），5 年交 ×0.5，3 年交 ×0.3，10 年及以上 ×1；理财型再减半，故须达到表列金额的 2 倍。最终以公司系统评定为准。</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1829,7 +1871,32 @@ body { background: #FBF7F0; }
     </div>
   </section>
 
-  <!-- 4. 六大场景话术 -->
+  <!-- 4. 服务详解（28 项逐项讲到能落地 + 讲解模式） -->
+  <section class="sec sec-alt no-print" id="sec-services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">SERVICE DETAILS · 服务详解</div>
+        <h2 class="sec-title">28 项服务，逐项讲到“能落地”</h2>
+        <p class="sec-lead">每项都保留手册里的适用客群、服务频次与关键限制。手册所称“直系亲属”指父母、配偶、子女，不含配偶的父母；投保人享受星级服务，意管家、悦养老、职域被保险人按保费标准享有“产品＋服务”。打开“讲解模式”，卡片上会多一句给客户听的话。</p>
+        <div class="gold-rule"></div>
+      </div>
+
+      <div class="filter-bar" id="srvDetailFilters">
+        <button class="chip active" onclick="filterSrvDetailCat('全部', this)">全部 (28)</button>
+        <button class="chip" onclick="filterSrvDetailCat('健康关爱', this)">健康关爱 (15)</button>
+        <button class="chip" onclick="filterSrvDetailCat('出行保障', this)">出行保障 (3)</button>
+        <button class="chip" onclick="filterSrvDetailCat('专属礼遇', this)">专属礼遇 (6)</button>
+        <button class="chip" onclick="filterSrvDetailCat('养老生活', this)">养老生活 (4)</button>
+        <input type="text" class="search-input" id="srvDetailSearch" placeholder="搜索服务名称、关键字（如绿通/陪诊/红酒/齿科/助浴）..." oninput="renderServiceDetails()" />
+        <button class="explain-toggle" id="btnExplainMode" onclick="toggleExplainMode()">💬 讲解模式：关</button>
+        <span id="srvDetailCount" style="font-size:12.5px;color:var(--muted);"></span>
+      </div>
+
+      <div class="grid-3" id="srvDetailGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. 六大场景话术 -->
   <section class="sec sec-dark no-print" id="sec-scenario">
     <div class="wrap">
       <div class="sec-head">
@@ -3424,9 +3491,10 @@ function selectScene(i) { activeScene = i; renderScenarios(); }
 
 // 一页纸权益单
 function renderSheet() {
-  const name = document.getElementById("sheetClientName").value.trim() || "尊贵的客户";
+  const name = document.getElementById("sheetClientName").value.trim() || "尊敬的客户";
   const star = parseInt(document.getElementById("sheetStar").value, 10) || 4;
   const tier = TIERS_DATA.find(t => t.star === star);
+  const nextTier = TIERS_DATA.find(t => t.star === star + 1);
   const owned = SERVICES_DATA.filter(s => s.minStar <= star);
   const nextUnlock = star < 7 ? SERVICES_DATA.filter(s => s.minStar === star + 1) : [];
 
@@ -3436,32 +3504,98 @@ function renderSheet() {
     if (!items.length) return "";
     return `<div class="sheet-group">
       <h4>${c}（${items.length} 项）</h4>
-      <ul>${items.map(i => `<li><span><strong>${i.name}</strong></span><span style="color:var(--muted);text-align:right;">${i.freq}</span></li>`).join("")}</ul>
+      <ul>${items.map(i => `<li><span><strong>◆ ${i.name}</strong> <span style="font-size:11px;color:var(--muted);">(${i.who.replace('投保人或其直系亲属','本人/直系亲属¹').replace('被保险人（持有有效中意人寿重疾险或医疗险）','被保险人*')})</span></span><span style="color:var(--muted);text-align:right;font-size:11.5px;">${i.freq}</span></li>`).join("")}</ul>
     </div>`;
   }).join("");
 
   document.getElementById("sheetPreview").innerHTML = `
     <div class="sheet-header">
       <div>
-        <div style="font-size:11px;letter-spacing:.22em;color:var(--gold-deep);font-weight:700;">GENERALI CHINA · STAR CUSTOMER BENEFITS</div>
-        <div class="sheet-title">${name} · 中意人寿 ${star} 星客户专属权益单</div>
+        <div style="font-size:11px;letter-spacing:.22em;color:var(--gold-deep);font-weight:700;">STAR CUSTOMER SERVICE · 星级客户服务权益单</div>
+        <div class="sheet-title">${name} · 当前星级 ${star} 星 · 可享 ${owned.length} 项权益</div>
       </div>
       <div style="text-align:right;font-size:12.5px;color:var(--ink-2);">
-        <div>对应年化标保：<strong>${tier.req}</strong></div>
-        <div>合计可享：<strong>${owned.length} 项</strong>增值服务</div>
+        <div>对应年化标准保费：<strong>${tier.req}</strong></div>
+        <div>服务周年：每年 1 月 1 日重置</div>
       </div>
     </div>
+    ${nextTier && nextUnlock.length ? `
+      <div style="margin-bottom:14px;padding:10px 14px;border-radius:10px;background:#FFF8EA;border:1px solid var(--gold);font-size:13px;color:var(--red-deep);">
+        <strong>✨ 升星提示：</strong>年化标准保费累计满 <strong>${nextTier.min} 万</strong>，可升至 <strong>${star + 1} 星</strong>多享 <strong>${nextUnlock.length} 项</strong>，含 ${nextUnlock.slice(0,3).map(x=>x.name).join("、")} 等。
+      </div>` : ""}
     <div class="sheet-cols">${groupsHtml}</div>
     ${nextUnlock.length ? `
-      <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--gold-pale);font-size:13px;color:var(--red-deep);">
-        <strong>✨ 升至 ${star + 1} 星即可额外解锁（${nextUnlock.length} 项）：</strong>
-        ${nextUnlock.map(x => x.name).join("、")}
+      <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--gold-pale);font-size:12.5px;color:var(--red-deep);">
+        <div style="font-weight:700;margin-bottom:6px;">再升一星，这些也能用（${star + 1} 星可享 ${owned.length + nextUnlock.length} 项，本页未含以下 ${nextUnlock.length} 项）：</div>
+        <div style="display:grid;gap:4px;">
+          ${nextUnlock.map(x => `<div>• <strong>${x.name}</strong> ｜ ${x.who} ｜ ${x.freq}</div>`).join("")}
+        </div>
       </div>` : ""}
-    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.75;">
-      <strong>关于中意人寿：</strong>成立于 2002 年，中国入世后首家获准成立的中外合资寿险公司；中油资本（50%）与意大利忠利集团（50%）双世界 500 强股东合资，注册资本 37 亿元，总资产超 2391 亿元，在全国 16 省市设有分支机构。<br/>
-      <strong>申请与声明：</strong>服务热线 956156 或「掌上中意 APP」查询与预约。本单依据《中意人寿星级客户服务手册》（2026年11月版）整理，不构成保险合同组成部分，具体以公司最新公布为准。
+    <div style="margin-top:14px;font-size:11.5px;color:var(--muted);">
+      注：¹ 父母、配偶、子女不含配偶的父母。* 住院垫付仅限被保险人本人，且须持有有效的重疾险或医疗险。
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.75;">
+      <strong>关于中意人寿：</strong>中意人寿保险有限公司成立于 2002 年，是中国加入世界贸易组织后首家获准成立的中外合资保险公司。注册资本 37 亿元，总部位于北京，已在全国 16 个省市设立分支机构，控股一家资产管理公司。<strong>中方股东（50%）</strong>：中油资本（深交所主板上市，所属中国石油集团为《财富》世界 500 强）；<strong>外方股东（50%）</strong>：意大利忠利集团（1831 年成立，业务遍布全球 50 个国家，连续多年入选《财富》世界 500 强）。<br/>
+      <strong>申请方式：</strong>掌上中意 APP「我的服务」 / 客服热线 956156 / 机构柜面 ｜ <strong>服务对象：</strong>以各项标注的使用人为准。本单依据《中意人寿星级客户服务手册》（2026年11月版）整理，不构成保险合同组成部分，具体以公司最新公布为准。
     </div>
   `;
+}
+
+// 服务详解（28 项卡片 + 讲解模式）
+let srvDetailCat = "全部";
+let explainModeOn = false;
+
+function filterSrvDetailCat(cat, btn) {
+  srvDetailCat = cat;
+  document.querySelectorAll("#srvDetailFilters .chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderServiceDetails();
+}
+
+function toggleExplainMode() {
+  explainModeOn = !explainModeOn;
+  const btn = document.getElementById("btnExplainMode");
+  const grid = document.getElementById("srvDetailGrid");
+  if (btn) {
+    btn.classList.toggle("on", explainModeOn);
+    btn.textContent = explainModeOn ? "💬 讲解模式：开（显示客户话术）" : "💬 讲解模式：关";
+  }
+  if (grid) grid.classList.toggle("explain-on", explainModeOn);
+}
+
+function renderServiceDetails() {
+  const kw = (document.getElementById("srvDetailSearch")?.value || "").trim().toLowerCase();
+  const list = SERVICES_DATA.filter(s => {
+    const okCat = srvDetailCat === "全部" || s.cat === srvDetailCat;
+    const hay = `${s.name} ${s.en} ${s.cat} ${s.content} ${s.rules} ${s.tip}`.toLowerCase();
+    return okCat && (!kw || hay.includes(kw));
+  });
+  const cnt = document.getElementById("srvDetailCount");
+  if (cnt) cnt.textContent = `当前显示 ${list.length} 项 / 共 ${SERVICES_DATA.length} 项`;
+  const grid = document.getElementById("srvDetailGrid");
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">未找到匹配的服务项目。</div>';
+    return;
+  }
+  grid.innerHTML = list.map(s => `
+    <div class="srv-card" onclick="openDrawer(${s.id})">
+      <div>
+        <div class="srv-card-top" style="margin-bottom:8px;">
+          <span style="font-size:11.5px;font-weight:700;color:var(--gold-deep);">${s.cat} · ${s.pp}</span>
+          <span class="srv-star-badge">${s.minStar === 7 ? '7星专享' : s.minStar + '–7星'}</span>
+        </div>
+        <h3 style="font-family:var(--serif);font-size:18px;color:var(--red-deep);margin-bottom:2px;">${s.id}. ${s.name}</h3>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">${s.en}</div>
+        <p style="font-size:13px;color:var(--ink-2);line-height:1.6;">${s.content}</p>
+      </div>
+      <div class="srv-talk">💬 <strong>讲解提示：</strong>${s.tip.split('申请途径')[0]}</div>
+      <div style="padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;">
+        <span>对象：${s.who.slice(0,12)}${s.who.length>12?'…':''}</span>
+        <span style="color:var(--red);font-weight:600;">完整细则 →</span>
+      </div>
+    </div>
+  `).join("");
 }
 
 function printSheetOnly() {
@@ -3856,6 +3990,7 @@ renderTiers();
 syncPremSlider();
 runCalc();
 renderMatrix();
+renderServiceDetails();
 renderScenarios();
 renderSheet();
 renderPosters();
