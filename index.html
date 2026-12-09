@@ -2009,7 +2009,7 @@ body { background: #FBF7F0; }
         完整收录 <strong>3 场意式品鉴精选海报</strong>（红酒品鉴会、意起香薰·暖冬生活节、意起咖啡，支持高清放大预览）与《中意客户活动合辑》四大篇章 <strong>54 项主题活动</strong>（手工 / 养生 / 户外 / 巴渝美丽庭院 / 四季节气非遗 / 财私大咖），打通「活动邀约 → 深度交流 → 星级权益与主力产品转化」闭环。
       </p>
       <div class="hero-pills">
-        <span class="hero-pill">3 场意式品鉴海报（可放大）</span>
+        <span class="hero-pill">6 场「意起」旗舰美学系列</span>
         <span class="hero-pill">四大篇章 54 项合辑</span>
         <span class="hero-pill">分类 + 季节 + 关键词检索</span>
         <span class="hero-pill">客户经营五步法</span>
@@ -2019,7 +2019,7 @@ body { background: #FBF7F0; }
 
   <div class="subnav">
     <div class="wrap subnav-in">
-      <a href="#act-posters">意式品鉴海报专区（3场）</a>
+      <a href="#act-posters">「意起」旗舰系列（6场）</a>
       <a href="#act-catalog">《活动合辑》全量库（57项）</a>
       <a href="#act-steps">客户经营五步法</a>
     </div>
@@ -2029,8 +2029,8 @@ body { background: #FBF7F0; }
   <section class="poster-showcase" id="act-posters">
     <div class="wrap">
       <div class="sec-head">
-        <div class="sec-eyebrow">ITALIAN TASTING &amp; LIFESTYLE · 意式品鉴精选海报（3 场）</div>
-        <h2 class="sec-title">小众高质感意式私享活动（8–12 人精品场）</h2>
+        <div class="sec-eyebrow">YIQI LIFESTYLE SERIES · 「意起」旗舰生活美学系列（6 场）</div>
+        <h2 class="sec-title">「意起」系列 · 意式微醺 × 香氛 × 咖啡 × 美学手作</h2>
         <p class="sec-lead">点击任意海报缩略图可<strong>全屏高清放大查看</strong>，适合网点 VIP 室、支行贵宾厅或品牌合作空间举办，自然传递中意品牌基因与综合服务。</p>
         <div class="gold-rule"></div>
       </div>
@@ -2050,7 +2050,7 @@ body { background: #FBF7F0; }
 
       <div class="filter-bar" id="actCatFilters">
         <button class="chip active" onclick="filterActCat('全部', this)">全部 (57)</button>
-        <button class="chip" onclick="filterActCat('意式品鉴', this)">意式品鉴海报 (3)</button>
+        <button class="chip" onclick="filterActCat('意式品鉴', this)">意起生活美学 (6)</button>
         <button class="chip" onclick="filterActCat('壹·手工篇', this)">壹·妙手生花 手工 (7)</button>
         <button class="chip" onclick="filterActCat('贰·养生篇', this)">贰·生生不息 养生 (3)</button>
         <button class="chip" onclick="filterActCat('叁·户外篇', this)">叁·风和日丽 户外 (2)</button>
@@ -2907,47 +2907,83 @@ const SCENARIOS_DATA = [
 // 5A. 精选意式品鉴海报专区（3 场，带本地高清海报图）
 const POSTER_ACTIVITIES = [
   {
-    title: "红酒品鉴会（Wine Tasting）",
+    actIdx: 0,
+    title: "意起微醺（Wine Tasting）",
     slogan: "红酒，不只是一杯酒，更是一种生活方式，一种文化表达",
-    img: "活动海报/红酒品鉴会.jpg",
+    img: "活动海报/意起微醺.jpg",
     people: "8–12 人精品场",
     duration: "约 2.5 小时（14:00–16:30）",
-    purpose: "以红酒品鉴作为客户邀约切入点，现场分享红酒文化与品鉴知识，依托意大利红酒为沟通载体，自然传递中意品牌理念，介绍公司综合服务，搭建与客户深度交流的桥梁。",
-    flow: "14:00 客户签到入场 → 14:30 红酒品鉴（迎宾酒 + 干白 + 中意星级专属干红）→ 15:00 中意服务产品介绍 → 15:40 客户一对一交流 → 16:30 活动结束",
-    tags: ["活动经典", "文化交流", "深度交流", "忠利红酒基因"]
+    purpose: "以意大利红酒品鉴作为客户邀约切入点，分享红酒文化与礼仪，依托中意星级专属干红自然传递品牌理念、搭建深度交流桥梁。",
+    flow: "14:00 签到入场 → 14:30 红酒品鉴（迎宾酒+干白+中意星级专属干红）→ 15:00 中意服务产品介绍 → 15:40 一对一交流 → 16:30 结束",
+    tags: ["意起旗舰", "忠利红酒基因", "深度交流"]
   },
   {
+    actIdx: 1,
     title: "意起香薰 · 暖冬生活节",
     slogan: "一香一世界 · 一念一中意 ｜ 平安喜乐 · 万事顺遂",
-    img: "活动海报/意起香薰.jpg",
+    img: "活动海报/意起香薰_hd.jpg",
     people: "10 人左右",
     duration: "约 1.5–2 小时",
-    purpose: "一边是东方草木芳养的生活智慧，一边是地中海馥郁悠长的香氛传统；融汇中意香氛美学，在芬芳中卸下身心疲乏，寻回松弛自在状态，完成家庭守护的安稳。",
-    flow: "01 精油品鉴 → 02 创意调香 → 03 挂品组装（Bosco·野庭嘉礼 / La Cristallo·晶松叙）→ 04 静心分享",
-    tags: ["暖冬手作", "野庭嘉礼", "晶松叙", "中意美学"]
+    purpose: "融汇东方草木芳养智慧与地中海香氛传统，在芬芳手作中卸下疲乏，寻回松弛自在状态。",
+    flow: "01 精油品鉴 → 02 创意调香 → 03 挂品组装（野庭嘉礼 / 晶松叙）→ 04 静心分享",
+    tags: ["意起旗舰", "野庭嘉礼", "晶松叙"]
   },
   {
+    actIdx: 2,
     title: "意起咖啡（Coffee Tasting）",
     slogan: "咖啡，不只是一杯饮品，更是一种生活方式，一种文化表达",
-    img: "活动海报/意起咖啡.jpg",
+    img: "活动海报/意起咖啡_hd.jpg",
     people: "8–12 人精品场",
     duration: "约 2 小时",
-    purpose: "以咖啡品鉴作为客户邀约切入点，现场分享咖啡文化与品鉴知识，依托一杯好咖啡搭建沟通载体，自然传递品牌理念、介绍综合服务，搭建与客户深度交流的桥梁。",
-    flow: "01 客户签到 → 02 文化溯源·咖啡历史与礼仪 → 03 豆与烘焙·风味从何而来 → 04 手冲实操·拉花体验 → 05 意式品鉴·一对一交流收官",
-    tags: ["活动经典", "手冲拉花", "意式文化", "深度交流"]
+    purpose: "以精品意式咖啡为桥梁，分享咖啡文化、烘焙风味与手冲拉花体验，轻松开启一对一财富与保障沟通。",
+    flow: "01 签到 → 02 咖啡历史礼仪 → 03 豆与烘焙解析 → 04 手冲实操拉花 → 05 意式品鉴交流",
+    tags: ["意起旗舰", "手冲拉花", "意式文化"]
+  },
+  {
+    actIdx: 11,
+    title: "意起芳华 · 纤纤玉手 SPA",
+    slogan: "宠爱第二张脸 · 玫瑰精油手部奢护沙龙",
+    img: "活动配图/act_09.jpg",
+    people: "10 人左右",
+    duration: "60 分钟",
+    purpose: "女神节及女性高客专属轻奢养护体验，专业手部放松操配玫瑰精油手膜护理，自然切入女性独立财务规划。",
+    flow: "01 客户签到 → 02 专业手部放松操 → 03 玫瑰精油手膜护理 → 04 财富专题私享",
+    tags: ["意起美学", "女性高客", "奢护SPA"]
+  },
+  {
+    actIdx: 4,
+    title: "意起织梦 · 巾彩绝伦水拓丝巾",
+    slogan: "非遗水波拓染 · 定制独一无二的桑蚕丝艺术",
+    img: "活动配图/act_02.jpg",
+    people: "10 人左右",
+    duration: "40 分钟",
+    purpose: "体验非遗水波拓染真丝工艺，每一条丝巾都是孤品，极受精致女性与高客圈层喜爱。",
+    flow: "01 客户签到 → 02 非遗水拓技法示范 → 03 真丝丝巾拓染创作 → 04 财富专题分享",
+    tags: ["意起美学", "非遗水拓", "高定手作"]
+  },
+  {
+    actIdx: 3,
+    title: "意起花帽 · 帽美如花法式沙龙",
+    slogan: "阳光花园里的法式丝带花艺遮阳帽定制",
+    img: "活动配图/act_01.jpg",
+    people: "10 人左右",
+    duration: "20–30 分钟",
+    purpose: "法式草帽与干花丝带创意手作，轻盈出片、上手极快，适合银行网点午后高颜值破冰沙龙。",
+    flow: "01 客户签到 → 02 法式草帽花艺丝带定制 → 03 阳光打卡留影 → 04 财富专题交流",
+    tags: ["意起美学", "网点爆款", "高颜值手作"]
   }
 ];
 
 // 5B. 《中意活动合辑》全量 57 场活动库（3 意式品鉴 + 7 手工 + 3 养生 + 2 户外 + 14 美丽庭院 + 26 节气非遗 + 2 财私大咖）
 const ACTIVITIES_DATA = [
   // 意式品鉴 (3)
-  { cat: "意式品鉴", series: "意式品鉴海报", season: "全年", title: "红酒品鉴会（Wine Tasting）", sub: "迎宾酒 + 干白 + 中意星级专属干红品鉴", people: "8–12人", duration: "14:00–16:30（2.5h）", location: "网点VIP室 / 贵宾厅 / 合作酒庄", flow: "14:00 签到入场 → 14:30 红酒品鉴（迎宾酒+干白+中意星级专属干红）→ 15:00 中意服务产品介绍 → 15:40 一对一交流 → 16:30 结束。", desc: "依托意大利忠利品牌基因与星级红酒载体，分享红酒文化礼仪，在轻松优雅氛围中共话财富与生活。", link: "建议联动：一生挚爱·至尊版 / 臻享一生·鑫享版 + 5–7星忠利红酒礼遇与米其林权益。" },
-  { cat: "意式品鉴", series: "意式品鉴海报", season: "冬", title: "意起香薰 · 暖冬生活节", sub: "东方草木芳养 × 地中海香氛美学手作", people: "10人左右", duration: "约 1.5–2 小时", location: "网点贵宾室 / 城市美学空间", flow: "01 精油品鉴 → 02 创意调香 → 03 挂品组装（两款暖冬手作：Bosco·野庭嘉礼、La Cristallo·晶松叙）→ 04 静心分享。", desc: "一香一世界、一念一中意，在芬芳手作中卸下身心疲乏，自然切入家庭守护与稳健资产配置。", link: "建议联动：如意年年2.0 / 一生挚爱·至尊版 + 心理咨询/高端体检等星级健康关爱。" },
-  { cat: "意式品鉴", series: "意式品鉴海报", season: "全年", title: "意起咖啡（Coffee Tasting）", sub: "文化溯源 + 豆与烘焙 + 手冲拉花体验", people: "8–12人", duration: "约 2 小时", location: "网点VIP室 / 精品咖啡馆", flow: "01 客户签到 → 02 文化溯源·咖啡历史与礼仪 → 03 豆与烘焙·风味解析 → 04 手冲实操·拉花体验 → 05 意式品鉴·一对一交流收官。", desc: "以精品意式咖啡为桥梁，体验从香气、顺滑到回甘的层次，轻松自然展开一对一财富与保障沟通。", link: "建议联动：一生挚爱·至尊版 / 如意年年2.0 + 1–5星就诊绿通/照护服务一页纸交付。" },
+  { cat: "意式品鉴", series: "意起旗舰系列", season: "全年", title: "意起微醺（Wine Tasting）", sub: "迎宾酒 + 干白 + 中意星级专属干红品鉴", people: "8–12人", duration: "14:00–16:30（2.5h）", location: "网点VIP室 / 贵宾厅 / 合作酒庄", flow: "14:00 签到入场 → 14:30 红酒品鉴（迎宾酒+干白+中意星级专属干红）→ 15:00 中意服务产品介绍 → 15:40 一对一交流 → 16:30 结束。", desc: "依托意大利忠利品牌基因与星级红酒载体，分享红酒文化礼仪，在轻松优雅氛围中共话财富与生活。", link: "建议联动：一生挚爱·至尊版 / 臻享一生·鑫享版 + 5–7星忠利红酒礼遇与米其林权益。" },
+  { cat: "意式品鉴", series: "意起旗舰系列", season: "冬", title: "意起香薰 · 暖冬生活节", sub: "东方草木芳养 × 地中海香氛美学手作", people: "10人左右", duration: "约 1.5–2 小时", location: "网点贵宾室 / 城市美学空间", flow: "01 精油品鉴 → 02 创意调香 → 03 挂品组装（两款暖冬手作：Bosco·野庭嘉礼、La Cristallo·晶松叙）→ 04 静心分享。", desc: "一香一世界、一念一中意，在芬芳手作中卸下身心疲乏，自然切入家庭守护与稳健资产配置。", link: "建议联动：如意年年2.0 / 一生挚爱·至尊版 + 心理咨询/高端体检等星级健康关爱。" },
+  { cat: "意式品鉴", series: "意起旗舰系列", season: "全年", title: "意起咖啡（Coffee Tasting）", sub: "文化溯源 + 豆与烘焙 + 手冲拉花体验", people: "8–12人", duration: "约 2 小时", location: "网点VIP室 / 精品咖啡馆", flow: "01 客户签到 → 02 文化溯源·咖啡历史与礼仪 → 03 豆与烘焙·风味解析 → 04 手冲实操·拉花体验 → 05 意式品鉴·一对一交流收官。", desc: "以精品意式咖啡为桥梁，体验从香气、顺滑到回甘的层次，轻松自然展开一对一财富与保障沟通。", link: "建议联动：一生挚爱·至尊版 / 如意年年2.0 + 1–5星就诊绿通/照护服务一页纸交付。" },
 
   // 壹 · 妙手生花（手工篇 · 7项）
-  { cat: "壹·手工篇", series: "壹·妙手生花", season: "夏", title: "千金一发 帽美如花", sub: "夏日遮阳帽 DIY 沙龙", people: "10人左右", duration: "20分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 遮阳帽DIY装饰制作 → 3. 财富专题分享与交流。", desc: "以夏日实用遮阳帽创意装饰为切入，耗时短、上手快，适合网点午后轻沙龙与女性客群破冰。", link: "建议联动：如意年年2.0（稳健现金流）+ 1–4星健康咨询/预约挂号。" },
-  { cat: "壹·手工篇", series: "壹·妙手生花", season: "全年", title: "巾彩绝伦", sub: "非遗水波拓染丝巾 DIY", people: "10人左右", duration: "40分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 非遗水波拓染丝巾制作 → 3. 财富专题分享。", desc: "体验非遗水波拓染艺术，每一条丝巾都是独一无二的作品，极受女性客户与精致客群欢迎。", link: "建议联动：一生挚爱·至尊版 + 星级女性健康/高端体检权益。" },
+  { cat: "意式品鉴", series: "意起美学 · 手工", season: "夏", title: "意起花帽 · 千金一发 帽美如花", sub: "夏日遮阳帽 DIY 沙龙", people: "10人左右", duration: "20分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 遮阳帽DIY装饰制作 → 3. 财富专题分享与交流。", desc: "以夏日实用遮阳帽创意装饰为切入，耗时短、上手快，适合网点午后轻沙龙与女性客群破冰。", link: "建议联动：如意年年2.0（稳健现金流）+ 1–4星健康咨询/预约挂号。" },
+  { cat: "意式品鉴", series: "意起美学 · 非遗", season: "全年", title: "意起织梦 · 巾彩绝伦", sub: "非遗水波拓染丝巾 DIY", people: "10人左右", duration: "40分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 非遗水波拓染丝巾制作 → 3. 财富专题分享。", desc: "体验非遗水波拓染艺术，每一条丝巾都是独一无二的作品，极受女性客户与精致客群欢迎。", link: "建议联动：一生挚爱·至尊版 + 星级女性健康/高端体检权益。" },
   { cat: "壹·手工篇", series: "壹·妙手生花", season: "冬", title: "妙守回春", sub: "秋冬精油花香护手霜 DIY", people: "12人左右", duration: "30分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 精油花香护手霜调配制作 → 3. 财富专题分享。", desc: "契合秋冬护肤刚需，纯天然精油调香自制护手霜，轻松营造温暖贴心的客户关怀体验。", link: "建议联动：如意年年2.0 + 3–5星照护服务与就诊绿通。" },
   { cat: "壹·手工篇", series: "壹·妙手生花", season: "冬", title: "碧流清浅见琼沙", sub: "迎新流沙摆件 DIY（寓意流水带财）", people: "12人左右", duration: "20分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 迎新流沙画/摆件 DIY → 3. 财富专题分享。", desc: "开门红与迎新节点爆款，流沙寓意“流水带财、稳中有进”，天然契合年金险与增额寿话题。", link: "建议联动：如意年年2.0（年年有流水）/ 一生挚爱·至尊版 + 首爆日升星测算。" },
   { cat: "壹·手工篇", series: "壹·妙手生花", season: "冬", title: "如花似锦 落袋为安", sub: "迎新蝶古巴特手袋 DIY", people: "12人左右", duration: "40分钟", location: "银行网点 / 贵宾厅", flow: "1. 客户签到 → 2. 蝶古巴特拼贴手袋 DIY → 3. 财富专题分享。", desc: "“落袋为安”寓意极佳，既做出精美实用手袋，又顺理成章切入“把确定收益与保障锁进合同”的理念。", link: "建议联动：一生挚爱·至尊版（1.75%确定递增）/ 如意年年2.0（105岁确定返本）。" },
@@ -2956,7 +2992,7 @@ const ACTIVITIES_DATA = [
 
   // 贰 · 生生不息（养生篇 · 3项）
   { cat: "贰·养生篇", series: "贰·生生不息", season: "夏", title: "茶颜悦色 生金一夏", sub: "夏日自调果茶 + 品茗 + 财富专题", people: "12人左右", duration: "40分钟", location: "银行网点 / 茶空间", flow: "1. 客户签到 → 2. 夏日自调果茶与品茗体验 → 3. 财富专题分享与一对一沟通。", desc: "清爽解暑的夏日茶饮沙龙，节奏轻松、互动性强，适合中青年及白领客群午后邀约。", link: "建议联动：如意年年2.0（生金现金流）+ 1–4星健康咨询/预约挂号。" },
-  { cat: "贰·养生篇", series: "贰·生生不息", season: "春", title: "纤纤玉手 点石成金", sub: "女神节专题 · 手部操 + 手膜养护", people: "10人左右", duration: "60分钟", location: "银行网点 / VIP室", flow: "1. 客户签到 → 2. 专业手部放松操 → 3. 滋养手膜护理体验 → 4. 财富专题分享。", desc: "三八女神节专属高黏性活动，深度呵护女性客户，自然切入女性独立财务规划与终身现金流。", link: "建议联动：一生挚爱·至尊版（女性投保至74岁）/ 如意年年2.0（女性至67岁）。" },
+  { cat: "意式品鉴", series: "意起美学 · 奢护", season: "春", title: "意起芳华 · 纤纤玉手 SPA", sub: "女神节专题 · 手部操 + 手膜养护", people: "10人左右", duration: "60分钟", location: "银行网点 / VIP室", flow: "1. 客户签到 → 2. 专业手部放松操 → 3. 滋养手膜护理体验 → 4. 财富专题分享。", desc: "三八女神节专属高黏性活动，深度呵护女性客户，自然切入女性独立财务规划与终身现金流。", link: "建议联动：一生挚爱·至尊版（女性投保至74岁）/ 如意年年2.0（女性至67岁）。" },
   { cat: "贰·养生篇", series: "贰·生生不息", season: "冬", title: "良辰美颈", sub: "暖冬养生 · 颈部按摩操 + 艾草贴护理", people: "12人左右", duration: "60分钟", location: "银行网点 / VIP室", flow: "1. 客户签到 → 2. 颈部舒缓按摩操教学 → 3. 颈部艾草热敷护理 → 4. 财富专题分享。", desc: "直击职场与中老年肩颈劳损痛点，体验感极佳，极易过渡到健康保障、重疾与星级照护权益介绍。", link: "建议联动：悦享安康/重疾 + 如意年年2.0 + 3–5星院内/院后照护与就医绿通。" },
 
   // 叁 · 风和日丽（户外篇 · 2项）
@@ -3475,9 +3511,9 @@ function renderMatrix() {
 
 // 详情抽屉（复用于星级服务 28 项 & 活动篇 57 场）
 function getActivityImg(idx) {
-  if (idx === 0) return "活动海报/红酒品鉴会.jpg";
-  if (idx === 1) return "活动海报/意起香薰.jpg";
-  if (idx === 2) return "活动海报/意起咖啡.jpg";
+  if (idx === 0) return "活动海报/意起微醺.jpg";
+  if (idx === 1) return "活动海报/意起香薰_hd.jpg";
+  if (idx === 2) return "活动海报/意起咖啡_hd.jpg";
   return `活动配图/act_${String(idx - 2).padStart(2, "0")}.jpg`;
 }
 
@@ -3730,7 +3766,7 @@ function renderPosters() {
   if (!el) return;
   el.innerHTML = POSTER_ACTIVITIES.map((p, idx) => `
     <div class="poster-card">
-      <div class="poster-thumb-wrap" onclick="openActivityGallery(${idx})">
+      <div class="poster-thumb-wrap" onclick="openActivityGallery(${p.actIdx})">
         <img src="${p.img}" alt="${p.title}" loading="lazy" />
         <span class="poster-zoom-pill">🔍 全屏高清连翻</span>
       </div>
@@ -3743,7 +3779,7 @@ function renderPosters() {
           <span class="poster-tag">👥 ${p.people}</span>
           <span class="poster-tag">⏱ ${p.duration}</span>
         </div>
-        <button class="btn-gold" style="width:100%;font-size:13px;padding:10px;" onclick="openActivityDrawer(${idx})">查看完整流程与联动方案 →</button>
+        <button class="btn-gold" style="width:100%;font-size:13px;padding:10px;" onclick="openActivityDrawer(${p.actIdx})">查看完整流程与联动方案 →</button>
       </div>
     </div>
   `).join("");
