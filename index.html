@@ -1751,22 +1751,30 @@ body:has(> #view-overview.active) > footer { display: none; }
   isolation: isolate;
   overflow: hidden;
 }
-#view-overview .mn-pillar-art { position: absolute; z-index: -1; inset: 9% 4%; }
+#view-overview .mn-pillar-art {
+  position: absolute;
+  z-index: 1;
+  inset: clamp(24px, 5vh, 56px) clamp(16px, 2.4vw, 36px) clamp(76px, 11vh, 112px);
+}
 #view-overview .mn-pillar-art img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 64% center;
-  filter: brightness(.82) saturate(.76);
-  clip-path: var(--mn-shape);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .42));
 }
 #view-overview .mn-team-wall {
+  position: relative;
+  z-index: 0;
   align-self: center;
   display: grid;
   justify-items: start;
   color: var(--mn-black);
+  opacity: .13;
+  pointer-events: none;
+  user-select: none;
   font-size: clamp(4.5rem, min(12vw, 19vh), 12rem);
   font-weight: 1000;
   letter-spacing: -.11em;
@@ -1774,6 +1782,7 @@ body:has(> #view-overview.active) > footer { display: none; }
 }
 #view-overview .mn-team-english {
   position: absolute;
+  z-index: 2;
   inset: auto 4% 4% auto;
   padding: 6px;
   background: var(--mn-black);
@@ -2099,7 +2108,8 @@ body:has(> #view-overview.active) > footer { display: none; }
     transform: none;
   }
   #view-overview .mn-about-cell { border-left: 0; border-top: 1px solid #eee3d1a3; }
-  #view-overview .mn-team-stage { min-height: clamp(310px, 85vw, 550px); }
+  #view-overview .mn-team-stage { min-height: clamp(320px, 78vw, 480px); }
+  #view-overview .mn-pillar-art { inset: 14px 10px 58px; }
   #view-overview .mn-team-wall { font-size: clamp(4.25rem, 17vw, 8rem); }
   #view-overview .mn-pillars { border: 0; padding-inline: var(--mn-pad); }
   #view-overview .mn-pillars .mn-pillar-details { min-height: 106px; }
@@ -2293,13 +2303,13 @@ body:has(> #view-overview.active) > footer { display: none; }
   <section id="mn-team" class="mn-scene mn-team">
     <div class="mn-team-grid">
       <div class="mn-team-stage">
-        <div class="mn-pillar-art" aria-hidden="true">
-          <img src="活动配图/mn_pillar_01.jpg" alt="北京金融商务区摩天楼群，象征 4800 亿资产管理规模" decoding="async" style="--mn-shape: polygon(0 19%, 83% 0, 100% 16%, 86% 90%, 0 100%)">
-          <img src="活动配图/mn_pillar_02.jpg" alt="青铜巨石核心与鎏金球体卫星平衡雕塑，象征核心加卫星哑铃资产配置" decoding="async" hidden style="--mn-shape: polygon(11% 0, 100% 14%, 94% 33%, 81% 100%, 0 90%)">
-          <img src="活动配图/mn_pillar_03.jpg" alt="穿越西部红岩峡谷与雪山脚下的西气东输天然气钢制干线管道" decoding="async" hidden style="--mn-shape: polygon(0 26%, 69% 2%, 100% 7%, 89% 84%, 12% 100%)">
-          <img src="活动配图/mn_pillar_04.jpg" alt="群山河谷间飞驰的高速铁路高架桥与并行现代高速公路" decoding="async" hidden style="--mn-shape: polygon(0 9%, 73% 0, 100% 31%, 94% 100%, 12% 85%)">
-          <img src="活动配图/mn_pillar_05.jpg" alt="暮色中灯火璀璨的中国滨江金融中心天际线与流光车轨" decoding="async" hidden style="--mn-shape: polygon(9% 11%, 95% 0, 100% 44%, 79% 100%, 0 89%)">
-          <img src="活动配图/mn_pillar_06.jpg" alt="惊涛骇浪中屹立不倒并点亮金色光束的古典石质灯塔" decoding="async" hidden style="--mn-shape: polygon(5% 0, 99% 11%, 87% 42%, 97% 86%, 0 100%)">
+        <div class="mn-pillar-art">
+          <img src="活动配图/mn_pillar_01.jpg?v=2" alt="官方品牌专刊：中意资产累计管理近 4800 亿元与投资金牛奖、方舟奖荣誉" decoding="async">
+          <img src="活动配图/mn_pillar_02.jpg?v=2" alt="官方品牌专刊：核心组合 80%–100% 与卫星组合 0–20% 配置及近三年收益率对比 7.13% vs 5.20%" decoding="async" hidden>
+          <img src="活动配图/mn_pillar_03.jpg?v=2" alt="中意资产官方海报：中石油西一、二线西部管道项目股权投资计划 360 亿元" decoding="async" hidden>
+          <img src="活动配图/mn_pillar_04.jpg?v=2" alt="中意资产官方双海报：中意-山东高速基础设施债权 66 亿元与中意-成自高铁基础设施债权 30 亿元" decoding="async" hidden>
+          <img src="活动配图/mn_pillar_05.jpg?v=2" alt="官方品牌专刊：保险业务收入规模第 13 位、470.25 亿元及约 14 倍行业增速对比图" decoding="async" hidden>
+          <img src="活动配图/mn_pillar_06.jpg?v=2" alt="官方品牌专刊：2026 Q3 单季净利润 3.08 亿元对比行业亏损约 583 亿元与连续 16 年盈利" decoding="async" hidden>
         </div>
         <div class="mn-team-wall" aria-hidden="true"><span>长期</span><span>主义</span><span>铸就</span><span>稳健</span><span>托付</span></div>
         <span class="mn-team-english mn-display" lang="en" aria-hidden="true">BUILT<br>FOR<br>GENERATIONS</span>
@@ -2390,7 +2400,7 @@ body:has(> #view-overview.active) > footer { display: none; }
             <span class="mn-journal-triptych"><img src="活动海报/意起微醺.jpg" alt="" loading="lazy"><img src="活动海报/意起香薰_hd.jpg" alt="" loading="lazy"><img src="活动海报/意起咖啡_hd.jpg" alt="" loading="lazy"></span>
             <span class="mn-meta">03 / 2026.Q3</span><strong>57 场「意起」客户活动 <span aria-hidden="true">↗</span></strong>
           </button>
-          <button class="mn-journal-card" type="button" data-mn-preview="活动配图/mn_pillar_01.jpg"><img src="活动配图/mn_pillar_01.jpg" alt="" loading="lazy"><span class="mn-meta">04 / 2026.Q3</span><strong>50 家世界 500 强企服信赖 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-preview="活动配图/mn_pillar_06.jpg?v=2"><img src="活动配图/mn_pillar_06.jpg?v=2" alt="" loading="lazy"><span class="mn-meta">04 / 2026.Q3</span><strong>50 家世界 500 强企服信赖 <span aria-hidden="true">↗</span></strong></button>
         </div>
       </div>
     </div>
@@ -4712,7 +4722,6 @@ runCountUps();
   let selected = 0;
   function showPillar(index) {
     if (index === selected) return;
-    const previousShape = art[selected].style.getPropertyValue('--mn-shape');
     selected = index;
     tabs.forEach((tab, position) => {
       const active = position === index;
@@ -4722,9 +4731,9 @@ runCountUps();
       art[position].hidden = !active;
     });
     if (canAnimate()) {
-      gsap.fromTo(art[index], { clipPath: previousShape, opacity: .6 },
-        { clipPath: art[index].style.getPropertyValue('--mn-shape'), opacity: 1, duration: .48,
-          ease: 'power2.out', overwrite: true, clearProps: 'clipPath,opacity' });
+      gsap.fromTo(art[index], { opacity: 0, y: 12, scale: .98 },
+        { opacity: 1, y: 0, scale: 1, duration: .38,
+          ease: 'power2.out', overwrite: true, clearProps: 'opacity,transform' });
       gsap.fromTo(panels[index], { opacity: .5, y: 6 },
         { opacity: 1, y: 0, duration: .28, overwrite: true, clearProps: 'opacity,transform' });
     }
