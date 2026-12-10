@@ -29,7 +29,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: clip; }
 html.font-lg { font-size: 17.5px; }
 body {
   font-family: var(--sans);
@@ -871,14 +871,15 @@ footer {
 /* 活动篇：「意起」旗舰系列升级为高定深酒红画册展厅 */
 #act-posters {
   background: linear-gradient(160deg, #260706 0%, #460D0B 100%);
-  margin: 28px -24px 0;
-  padding: 44px 28px 48px;
-  border-radius: 16px;
-  border: 1px solid rgba(200, 164, 100, 0.42);
+  margin: 0;
+  padding: 44px 0 36px;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(200, 164, 100, 0.32);
   box-shadow: 0 22px 50px -20px rgba(36, 6, 5, 0.4);
 }
 @media (max-width: 1079px) {
-  #act-posters { margin: 20px 0 0; padding: 32px 18px; }
+  #act-posters { margin: 0; padding: 32px 0; }
 }
 #act-posters .sec-eyebrow { color: #EAD5A8; }
 #act-posters .sec-title { color: #FAF3E5; }
