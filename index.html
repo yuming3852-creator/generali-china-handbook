@@ -1229,10 +1229,9 @@ body:has(> #view-overview.active) > footer { display: none; }
 }
 #view-overview .mn-display {
   font-family: var(--mn-display);
-  font-weight: 700;
-  letter-spacing: -.025em;
-  line-height: .88;
-  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -.03em;
+  line-height: 1.06;
 }
 #view-overview .mn-meta {
   font: 500 .75rem/1.4 var(--mn-mono);
@@ -1324,7 +1323,7 @@ body:has(> #view-overview.active) > footer { display: none; }
 #view-overview .mn-rail-note {
   padding-block: 16px;
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  letter-spacing: .16em;
 }
 #view-overview .mn-rail-right {
   right: 0;
@@ -1477,7 +1476,7 @@ body:has(> #view-overview.active) > footer { display: none; }
 }
 #view-overview .mn-hero-copy h1 .mn-display {
   display: block;
-  font-size: clamp(4.35rem, 11.7vw, 15rem);
+  font-size: clamp(3.6rem, 9.2vw, 11.5rem);
 }
 #view-overview .mn-hero-cn {
   display: block;
@@ -1675,7 +1674,6 @@ body:has(> #view-overview.active) > footer { display: none; }
   gap: 16px;
   padding: 14px;
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
 }
 #view-overview .mn-about-heading .mn-display { font-size: clamp(1.35rem, 3.3vw, 3.5rem); }
 #view-overview .mn-about-heading h2 { font-size: .9rem; letter-spacing: .12em; }
@@ -1863,7 +1861,7 @@ body:has(> #view-overview.active) > footer { display: none; }
   gap: 12px;
   padding-bottom: 22px;
 }
-#view-overview .mn-stories-head .mn-display { display: block; font-size: clamp(4.05rem, 10vw, 12rem); }
+#view-overview .mn-stories-head .mn-display { display: block; font-size: clamp(2.8rem, 7.2vw, 8.6rem); }
 #view-overview .mn-stories-cn {
   display: block;
   margin-top: 14px;
@@ -1973,7 +1971,7 @@ body:has(> #view-overview.active) > footer { display: none; }
   padding: clamp(16px, 3vh, 38px) var(--mn-pad);
 }
 #view-overview .mn-contact-band[open] > summary { min-height: max(100px, calc(var(--mn-screen) / 3 - 74px)); }
-#view-overview .mn-contact-band .mn-display { display: block; font-size: clamp(2.3rem, 9vw, 12rem); }
+#view-overview .mn-contact-band .mn-display { display: block; font-size: clamp(2rem, 6.2vw, 7.8rem); }
 #view-overview .mn-contact-band small { display: block; margin-top: 6px; font-size: clamp(.9rem, 1.75vw, 1.6rem); font-weight: 900; }
 #view-overview .mn-contact-arrow { font-size: clamp(2.7rem, 10vw, 11rem); line-height: .65; transition: transform .25s; }
 #view-overview .mn-contact-privileges > summary { grid-template-columns: auto minmax(0, 1fr); text-align: right; }
@@ -2089,7 +2087,7 @@ body:has(> #view-overview.active) > footer { display: none; }
   #view-overview .mn-hero-photo { object-position: 70% center; }
   #view-overview .mn-hero-shade { background: #5e0504ec; clip-path: polygon(0 47%, calc(59% + var(--mn-diagonal, 0%)) 54%, 100% 83%, 100% 100%, 0 100%); }
   #view-overview .mn-hero-copy { padding-top: 125px; }
-  #view-overview .mn-hero-copy h1 .mn-display { font-size: clamp(3.6rem, 14vw, 7rem); }
+  #view-overview .mn-hero-copy h1 .mn-display { font-size: clamp(3.1rem, 12.5vw, 5.5rem); }
   #view-overview .mn-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #view-overview .mn-kpis > div:nth-child(2) { border-right: 1px solid var(--mn-line); }
   #view-overview .mn-kpis > div:nth-child(n+3) { border-top: 1px solid var(--mn-line); }
@@ -2114,11 +2112,11 @@ body:has(> #view-overview.active) > footer { display: none; }
   #view-overview .mn-pillars { border: 0; padding-inline: var(--mn-pad); }
   #view-overview .mn-pillars .mn-pillar-details { min-height: 106px; }
   #view-overview .mn-stories-head { flex-wrap: wrap; }
-  #view-overview .mn-stories-head .mn-display { font-size: clamp(3.65rem, 13vw, 7.5rem); }
+  #view-overview .mn-stories-head .mn-display { font-size: clamp(2.4rem, 10vw, 4.6rem); }
   #view-overview .mn-eye { width: 65px; }
   #view-overview .mn-dividends { padding: 14px 0 20px; }
   #view-overview .mn-journal { border-left: 0; border-top: 1px solid var(--mn-blue); padding: 16px 0 0; }
-  #view-overview .mn-contact-band .mn-display { font-size: clamp(2rem, 8.9vw, 5rem); }
+  #view-overview .mn-contact-band .mn-display { font-size: clamp(1.85rem, 8vw, 3.6rem); }
   #view-overview .mn-footer { padding-bottom: 76px; }
   #view-overview .mn-footer-grid { grid-template-rows: auto; }
   #view-overview .mn-footer-brand h2 { font-size: clamp(3.5rem, 13vw, 7rem); }
@@ -2144,7 +2142,7 @@ body:has(> #view-overview.active) > footer { display: none; }
       <div class="brand-mark">意</div>
       <div>
         <span class="brand-title">中意人寿 · 银保手册</span>
-        <span class="brand-sub">Generali China Bancassurance</span>
+        <span class="brand-sub">银保业务全景作战手册</span>
       </div>
     </div>
 
@@ -2174,7 +2172,7 @@ body:has(> #view-overview.active) > footer { display: none; }
     <a href="#mn-hero" data-mn-jump aria-label="返回公司介绍首屏"><span>中意<br>人寿</span></a>
     <span class="mn-mobile-mast mn-meta">2026 企业品牌专刊</span>
     <button type="button" class="mn-menu-toggle" aria-label="打开专刊目录" aria-expanded="false" aria-controls="mn-menu">=</button>
-    <span class="mn-rail-note" aria-hidden="true">SCROLL FOR MORE</span>
+    <span class="mn-rail-note" aria-hidden="true">向下滑动浏览</span>
   </aside>
   <aside class="mn-rail-right" aria-label="品牌与北京时间">
     <time class="mn-clock" aria-label="北京时间"></time>
@@ -2212,17 +2210,17 @@ body:has(> #view-overview.active) > footer { display: none; }
     <div class="mn-hero-stage">
       <img class="mn-hero-photo" src="活动配图/brand_hero.jpg" alt="威尼斯飞狮与北京天坛" fetchpriority="high">
       <div class="mn-hero-shade" aria-hidden="true"></div>
-      <div class="mn-hero-mast mn-meta"><span>GENERALI CHINA</span><span>2026 企业品牌专刊</span></div>
+      <div class="mn-hero-mast mn-meta"><span>中意人寿</span><span>2026 企业品牌专刊</span></div>
       <a class="mn-hero-hit" tabindex="-1" href="#mn-clients" data-mn-jump aria-label="探索 2026 专刊"></a>
       <div class="mn-hero-copy">
-        <h1 tabindex="-1"><span class="mn-display" lang="en">BUILT TO<br>ENDURE.</span><span class="mn-hero-cn">信任的时间 · 中意人寿</span></h1>
+        <h1 tabindex="-1"><span class="mn-display">信任的<br>时间。</span><span class="mn-hero-cn">中意人寿 · 二十四年稳健托付</span></h1>
         <p class="mn-serif">自 2002 年中国入世首家合资寿险启航，二十四年把承诺做成数据。</p>
         <a class="mn-hero-link mn-meta" href="#mn-clients" data-mn-jump>探索 2026 专刊 <span aria-hidden="true">↓</span></a>
       </div>
       <span class="mn-hero-cursor mn-meta" aria-hidden="true">探索 2026<br>专刊 ↘</span>
     </div>
     <dl class="mn-kpis">
-      <div><dt>总资产 <small>2026 Q3</small></dt><dd><span data-mn-count="2519">2519</span><small>亿</small></dd></div>
+      <div><dt>总资产 <small>2026 年三季度</small></dt><dd><span data-mn-count="2519">2519</span><small>亿</small></dd></div>
       <div><dt>2025 规模保费 <small>同比 +34.2%</small></dt><dd><span data-mn-count="488">488</span><small>亿</small></dd></div>
       <div><dt>2025 净利润 <small>连续 16 年盈利</small></dt><dd><span data-mn-count="15.16">15.16</span><small>亿</small></dd></div>
       <div><dt>21 年平均红利实现率 <small>2005–2025</small></dt><dd><span data-mn-count="105">105</span><small>%</small></dd></div>
@@ -2232,7 +2230,7 @@ body:has(> #view-overview.active) > footer { display: none; }
   <section id="mn-clients" class="mn-scene mn-clients">
     <div class="mn-client-grid">
       <div class="mn-client-title">
-        <span class="mn-meta">SHAREHOLDERS / 双股东</span>
+        <span class="mn-meta">实力双股东 · 股权稳健</span>
         <h2 tabindex="-1" data-mn-reveal>稳健<sup>©</sup><br>托付<br>跨越周期。</h2>
         <span class="mn-year mn-meta">2026</span>
       </div>
@@ -2245,7 +2243,7 @@ body:has(> #view-overview.active) > footer { display: none; }
     </div>
     <div class="mn-marquee" aria-label="股东、生态伙伴与荣誉">
       <div class="mn-marquee-mask"><div class="mn-marquee-track">
-        <ul class="mn-marquee-run"><li>CNPC 中国石油</li><li>GENERALI 意大利忠利</li><li>中油资本</li><li>中意资产 4800 亿</li><li>投资金牛奖 5 连冠</li><li>保险业方舟奖 6 连冠</li><li>新华财经首届金谘奖</li><li>50 家世界 500 强企业客户</li><li>连续 13 季度 AA 及以上</li></ul>
+        <ul class="mn-marquee-run"><li>中国石油集团</li><li>意大利忠利集团</li><li>中油资本</li><li>中意资产 4800 亿</li><li>投资金牛奖 5 连冠</li><li>保险业方舟奖 6 连冠</li><li>新华财经首届金谘奖</li><li>50 家世界 500 强企业客户</li><li>连续 13 季度高评级稳健</li></ul>
       </div></div>
       <button type="button" class="mn-marquee-toggle" aria-label="暂停伙伴跑马灯" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
     </div>
@@ -2255,7 +2253,7 @@ body:has(> #view-overview.active) > footer { display: none; }
     <div class="mn-about-back" aria-hidden="true"><img src="活动配图/mn_heritage_bund.jpg" alt="" loading="lazy"></div>
     <div class="mn-about-grid">
       <header class="mn-about-heading">
-        <span class="mn-display" lang="en">HERITAGE 1910 — 2026</span>
+        <span class="mn-display">百年传承 1910 — 2026</span>
         <h2 tabindex="-1">百年渊源 · 偿付基石</h2>
       </header>
       <div class="mn-about-timeline mn-about-cell">
@@ -2267,7 +2265,7 @@ body:has(> #view-overview.active) > footer { display: none; }
         </ol>
       </div>
       <div class="mn-solvency mn-about-cell">
-        <h3>2026 Q3 偿付能力充足率</h3>
+        <h3>2026 年三季度偿付能力充足率</h3>
         <dl>
           <div><dt>综合偿付能力</dt><dd class="mn-display">174%</dd><dd class="mn-meta">高于监管线 74 个百分点</dd></div>
           <div><dt>核心偿付能力</dt><dd class="mn-display">134%</dd><dd class="mn-meta">高于监管线 84 个百分点</dd></div>
@@ -2275,21 +2273,21 @@ body:has(> #view-overview.active) > footer { display: none; }
         <p>综合偿付能力连续 19 个季度 ≥170%。</p>
       </div>
       <div class="mn-rating mn-about-cell">
-        <h3>综合风险评级 · 2023 Q2 – 2026 Q2</h3>
+        <h3>综合风险评级 · 2023 年二季度 – 2026 年二季度</h3>
         <ol aria-label="各季度综合风险评级">
-          <li class="mn-meta"><strong>AAA</strong><span>2023Q2</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2023Q3</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2023Q4</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2024Q1</span></li>
-          <li class="mn-meta"><strong>AA</strong><span>2024Q2</span></li>
-          <li class="mn-meta"><strong>AA</strong><span>2024Q3</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2024Q4</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2025Q1</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2025Q2</span></li>
-          <li class="mn-meta"><strong>AAA</strong><span>2025Q3</span></li>
-          <li class="mn-meta"><strong>AA</strong><span>2025Q4</span></li>
-          <li class="mn-meta"><strong>AA</strong><span>2026Q1</span></li>
-          <li class="mn-meta"><strong>AA</strong><span>2026Q2</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>23年2季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>23年3季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>23年4季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>24年1季</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>24年2季</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>24年3季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>24年4季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>25年1季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>25年2季</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>25年3季</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>25年4季</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>26年1季</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>26年2季</span></li>
         </ol>
         <button type="button" class="mn-button" data-mn-view="service">进入星级客户服务 <span aria-hidden="true">→</span></button>
       </div>
@@ -2312,7 +2310,7 @@ body:has(> #view-overview.active) > footer { display: none; }
           <img src="活动配图/mn_pillar_06.jpg?v=2" alt="官方品牌专刊：2026 Q3 单季净利润 3.08 亿元对比行业亏损约 583 亿元与连续 16 年盈利" decoding="async" hidden>
         </div>
         <div class="mn-team-wall" aria-hidden="true"><span>长期</span><span>主义</span><span>铸就</span><span>稳健</span><span>托付</span></div>
-        <span class="mn-team-english mn-display" lang="en" aria-hidden="true">BUILT<br>FOR<br>GENERATIONS</span>
+        <span class="mn-team-english mn-display" aria-hidden="true">跨越周期<br>世代托付</span>
       </div>
       <div class="mn-pillars">
         <h2 tabindex="-1" data-mn-reveal>长期主义，铸就稳健托付</h2>
@@ -2323,7 +2321,7 @@ body:has(> #view-overview.active) > footer { display: none; }
           <button type="button" role="tab" id="mn-tab-3" aria-controls="mn-panel-3" aria-selected="false" tabindex="-1"><span>03</span>国家能源动脉 · 西气东输西部管道 360 亿</button>
           <button type="button" role="tab" id="mn-tab-4" aria-controls="mn-panel-4" aria-selected="false" tabindex="-1"><span>04</span>交通强国 · 山东高速 66 亿与成自高铁 30 亿</button>
           <button type="button" role="tab" id="mn-tab-5" aria-controls="mn-panel-5" aria-selected="false" tabindex="-1"><span>05</span>经营领跑 · 2026 年前三季度 470.25 亿</button>
-          <button type="button" role="tab" id="mn-tab-6" aria-controls="mn-panel-6" aria-selected="false" tabindex="-1"><span>06</span>逆势盈利 · 2026 Q3 单季 3.08 亿</button>
+          <button type="button" role="tab" id="mn-tab-6" aria-controls="mn-panel-6" aria-selected="false" tabindex="-1"><span>06</span>逆势盈利 · 2026 三季度单季 3.08 亿</button>
         </div>
         <div class="mn-pillar-details">
           <div id="mn-panel-1" role="tabpanel" aria-labelledby="mn-tab-1" tabindex="0"><strong>近 4800 亿元</strong><p>中意资产为国内首家合资保险资管。2019–2024 年化总投资收益率位居行业前三。</p></div>
@@ -2356,7 +2354,7 @@ body:has(> #view-overview.active) > footer { display: none; }
 
   <section id="mn-stories" class="mn-scene mn-stories" data-mn-tone="light">
     <header class="mn-stories-head">
-      <h2 tabindex="-1" data-mn-reveal><span class="mn-display" lang="en">21 YEARS.<br>105% AVG.</span><span class="mn-stories-cn">首家公布分红实现率 · 连续 21 年</span></h2>
+      <h2 tabindex="-1" data-mn-reveal><span class="mn-display">二十一年<br>平均 105%</span><span class="mn-stories-cn">首家公布分红实现率 · 连续 21 年稳健兑现</span></h2>
       <svg class="mn-eye" width="184" height="88" viewBox="0 0 184 88" aria-hidden="true">
         <path d="M2 44 48 6h88l46 38-46 38H48Z M24 44l35 23h66l35-23-35-23H59Z" fill="currentColor" fill-rule="evenodd"/>
         <path d="M92 22 118 44 92 66 66 44Z" fill="currentColor"/>
@@ -2394,13 +2392,13 @@ body:has(> #view-overview.active) > footer { display: none; }
       <div class="mn-journal">
         <h3>专刊纪事</h3>
         <div class="mn-journal-grid">
-          <button class="mn-journal-card" type="button" data-mn-view="product"><img src="活动配图/brand_hero.jpg" alt="" loading="lazy"><span class="mn-meta">01 / 2026.Q3</span><strong>三大主力产品精讲 <span aria-hidden="true">↗</span></strong></button>
-          <button class="mn-journal-card" type="button" data-mn-view="service"><img src="活动配图/srv_health.jpg" alt="" loading="lazy"><span class="mn-meta">02 / 2026.Q3</span><strong>28 项星级客户服务 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-view="product"><img src="活动配图/brand_hero.jpg" alt="" loading="lazy"><span class="mn-meta">01 / 2026 三季度</span><strong>三大主力产品精讲 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-view="service"><img src="活动配图/srv_health.jpg" alt="" loading="lazy"><span class="mn-meta">02 / 2026 三季度</span><strong>28 项星级客户服务 <span aria-hidden="true">↗</span></strong></button>
           <button class="mn-journal-card" type="button" data-mn-view="activity">
             <span class="mn-journal-triptych"><img src="活动海报/意起微醺.jpg" alt="" loading="lazy"><img src="活动海报/意起香薰_hd.jpg" alt="" loading="lazy"><img src="活动海报/意起咖啡_hd.jpg" alt="" loading="lazy"></span>
-            <span class="mn-meta">03 / 2026.Q3</span><strong>57 场「意起」客户活动 <span aria-hidden="true">↗</span></strong>
+            <span class="mn-meta">03 / 2026 三季度</span><strong>57 场「意起」客户活动 <span aria-hidden="true">↗</span></strong>
           </button>
-          <button class="mn-journal-card" type="button" data-mn-preview="活动配图/mn_pillar_06.jpg?v=2"><img src="活动配图/mn_pillar_06.jpg?v=2" alt="" loading="lazy"><span class="mn-meta">04 / 2026.Q3</span><strong>50 家世界 500 强企服信赖 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-preview="活动配图/mn_pillar_06.jpg?v=2"><img src="活动配图/mn_pillar_06.jpg?v=2" alt="" loading="lazy"><span class="mn-meta">04 / 2026 三季度</span><strong>50 家世界 500 强企服信赖 <span aria-hidden="true">↗</span></strong></button>
         </div>
       </div>
     </div>
@@ -2409,15 +2407,15 @@ body:has(> #view-overview.active) > footer { display: none; }
   <section id="mn-contact" class="mn-scene mn-contact" aria-label="三大篇章">
     <h2 class="mn-visually-hidden" tabindex="-1">三大篇章</h2>
     <details class="mn-contact-band mn-contact-products" name="mn-chapter">
-      <summary><span><b class="mn-display" lang="en">PRODUCTS</b><small>中意产品篇</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
+      <summary><span><b class="mn-display">中意产品篇</b><small>三大主力精讲 · 五维选品</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
       <div class="mn-contact-detail"><p>三大主力产品精讲，五维雷达选品与十维对比。</p><button type="button" class="mn-button" data-mn-view="product">进入产品篇 <span aria-hidden="true">→</span></button></div>
     </details>
     <details class="mn-contact-band mn-contact-privileges" name="mn-chapter">
-      <summary><span><b class="mn-display" lang="en">PRIVILEGES</b><small>中意服务篇</small></span><span class="mn-contact-arrow" aria-hidden="true">←</span></summary>
+      <summary><span><b class="mn-display">中意服务篇</b><small>七大星级 · 28 项权益</small></span><span class="mn-contact-arrow" aria-hidden="true">←</span></summary>
       <div class="mn-contact-detail"><p>查阅星级客户服务 28 项权益，测算 1–7 星服务门槛。</p><button type="button" class="mn-button" data-mn-view="service">进入服务篇 <span aria-hidden="true">→</span></button></div>
     </details>
     <details class="mn-contact-band mn-contact-exhibition" name="mn-chapter" data-mn-tone="light">
-      <summary><span><b class="mn-display" lang="en">EXHIBITION</b><small>中意活动篇</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
+      <summary><span><b class="mn-display">中意活动篇</b><small>悬线画廊 · 57 场活动</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
       <div class="mn-contact-detail"><p>浏览悬线画廊、6 场「意起」旗舰沙龙与 51 场活动合辑。</p><button type="button" class="mn-button" data-mn-view="activity">进入活动篇 <span aria-hidden="true">→</span></button></div>
     </details>
   </section>
@@ -2428,11 +2426,11 @@ body:has(> #view-overview.active) > footer { display: none; }
       <path fill="url(#mn-ridge-pattern)" d="M0 0h1200v700H0z"/>
     </svg>
     <div class="mn-footer-grid">
-      <div class="mn-footer-brand"><h2 class="mn-display" lang="en" tabindex="-1" data-mn-reveal>GENERALI<br>CHINA</h2><p>中意人寿 · 2026 企业品牌专刊</p></div>
+      <div class="mn-footer-brand"><h2 class="mn-display" tabindex="-1" data-mn-reveal>中意<br>人寿</h2><p>2026 企业品牌专刊 · 信任的时间</p></div>
       <div class="mn-footer-directory">
         <div><h3>总部信息</h3><p>北京市朝阳区<br>全国 16 省市分支机构</p></div>
         <nav aria-label="页脚篇章直达"><h3>篇章直达</h3><a href="#mn-hero" data-mn-jump>公司介绍</a><button type="button" data-mn-view="product">产品篇</button><button type="button" data-mn-view="service">服务篇</button><button type="button" data-mn-view="activity">活动篇</button></nav>
-        <div><h3>服务渠道</h3><p>掌上中意 APP</p><a href="tel:956156">官方服务热线</a></div>
+        <div><h3>服务渠道</h3><p>掌上中意客户端</p><a href="tel:956156">官方服务热线</a></div>
       </div>
       <p class="mn-legal">内容依据《中意人寿 2026 企业品牌专刊》《中意人寿星级客户服务手册》（2026 年 11 月版）与中意银保作战地图整理。服务由中意人寿甄选的合作服务商提供，公司不定期调整服务权益。最新服务内容、频次、适用条件及规则以公司官方公布与服务协议为准，服务权益不构成保险合同的组成部分。分红水平不确定，保险责任以保险合同条款为准。</p>
       <a class="mn-hotline mn-display" href="tel:956156" aria-label="拨打中意人寿官方服务热线 956156">956156</a>
@@ -4610,7 +4608,7 @@ runCountUps();
   function updateClock() {
     const value = clockFormat.format(new Date());
     clock.dateTime = value;
-    clock.textContent = value + ' CST';
+    clock.textContent = '北京 ' + value;
     clock.setAttribute('aria-label', '北京时间 ' + value);
   }
 
