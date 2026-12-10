@@ -1186,6 +1186,942 @@ footer {
 .exhibit-rel-item span { font-size: 11.5px; color: #3A3530; display: block; line-height: 1.35; }
 
 </style>
+<style id="mn-overview-styles">
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap');
+
+#view-overview {
+  --mn-red: #620604;
+  --mn-dark-red: #5E0504;
+  --mn-coral: #F85E34;
+  --mn-paper: #EEE3D1;
+  --mn-blue: #3B758B;
+  --mn-amber: #F8A351;
+  --mn-ochre: #BD6623;
+  --mn-black: #020202;
+  --mn-line: #eee3d164;
+  --mn-left: 48px;
+  --mn-right: 36px;
+  --mn-pad: clamp(24px, 5vw, 100px);
+  --mn-screen: calc(100vh - var(--topbar-h));
+  --mn-screen: calc(100svh - var(--topbar-h));
+  --mn-display: Oswald, Impact, "DIN Condensed", "Arial Narrow", sans-serif;
+  --mn-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  padding-inline: var(--mn-left) var(--mn-right);
+  background: var(--mn-black);
+  color: var(--mn-paper);
+  line-height: 1.5;
+  transform: none !important;
+}
+body:has(> #view-overview.active) > footer { display: none; }
+#view-overview [hidden] { display: none !important; }
+#view-overview :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+#view-overview h1:focus,
+#view-overview h2:focus { outline: none; }
+#view-overview .mn-scene {
+  position: relative;
+  min-width: 0;
+  min-height: var(--mn-screen);
+  scroll-margin-top: var(--topbar-h);
+  overflow: clip;
+}
+#view-overview .mn-display {
+  font-family: var(--mn-display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: .88;
+  text-transform: uppercase;
+}
+#view-overview .mn-meta {
+  font: 500 .75rem/1.4 var(--mn-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+}
+#view-overview .mn-serif { font-family: var(--serif); }
+#view-overview .mn-eye,
+#view-overview .mn-footer-lines { display: block; }
+#view-overview .mn-button {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--mn-red);
+  background: var(--mn-paper);
+  font-size: .9rem;
+  font-weight: 800;
+  text-align: left;
+  transition: color .22s, background-color .22s, border-color .22s;
+}
+#view-overview .mn-button:hover {
+  color: var(--mn-paper);
+  background: var(--mn-black);
+  border-color: currentColor;
+}
+#view-overview summary { list-style: none; cursor: pointer; }
+#view-overview summary::-webkit-details-marker { display: none; }
+#view-overview .mn-disclosure-icon::before { content: '+'; }
+#view-overview details[open] > summary .mn-disclosure-icon::before { content: '−'; }
+#view-overview .mn-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* 阅读轨道与专刊目录 */
+#view-overview .mn-rail-left,
+#view-overview .mn-rail-right {
+  position: fixed;
+  top: var(--topbar-h);
+  bottom: 0;
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 .7rem/1.25 var(--mn-mono);
+}
+#view-overview .mn-rail-left {
+  left: 0;
+  width: var(--mn-left);
+  background: #8F1613;
+  color: var(--mn-paper);
+  isolation: isolate;
+}
+#view-overview .mn-mobile-mast { display: none; }
+#view-overview .mn-rail-fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #CE1F1A;
+  transform-origin: bottom;
+  transform: scaleY(var(--mn-progress, 0));
+  pointer-events: none;
+}
+#view-overview .mn-rail-left > a,
+#view-overview .mn-menu-toggle,
+#view-overview .mn-menu-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-height: 48px;
+  text-align: center;
+}
+#view-overview .mn-menu-toggle {
+  border-block: 1px solid var(--mn-line);
+  font: 700 1.65rem/1 var(--mn-mono);
+}
+#view-overview .mn-menu-toggle:hover,
+#view-overview .mn-rail-left > a:hover { background: #620604; }
+#view-overview .mn-rail-note {
+  padding-block: 16px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+#view-overview .mn-rail-right {
+  right: 0;
+  width: var(--mn-right);
+  padding-block: 16px;
+  border-left: 1px solid var(--mn-line);
+  background: var(--mn-black);
+  color: var(--mn-paper);
+  transition: background-color .22s, color .22s;
+}
+#view-overview .mn-rail-right > * { writing-mode: vertical-rl; white-space: nowrap; }
+#view-overview .mn-rail-right.mn-light {
+  background: var(--mn-paper);
+  color: var(--mn-black);
+  border-color: var(--mn-blue);
+}
+#view-overview .mn-menu {
+  position: fixed;
+  inset: var(--topbar-h) 0 0;
+  width: 100%;
+  height: var(--mn-screen);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--mn-coral);
+  color: var(--mn-black);
+  border-radius: 0;
+}
+#view-overview .mn-menu::backdrop { background: transparent; }
+#view-overview:not(.active) .mn-menu { display: none; }
+#view-overview .mn-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100%;
+}
+#view-overview .mn-menu-nav {
+  position: relative;
+  z-index: 1;
+  padding: clamp(14px, 3vw, 44px);
+  background:
+    repeating-linear-gradient(106deg, transparent 0 25px, #62060424 25px 26px),
+    var(--mn-coral);
+}
+#view-overview .mn-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#view-overview .mn-menu-close {
+  flex: 0 0 48px;
+  border: 1px solid currentColor;
+  font: 500 2rem/1 var(--mn-mono);
+}
+#view-overview .mn-menu-scenes { list-style: none; }
+#view-overview .mn-menu-scenes a {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  padding: 4px 8px;
+  min-height: 44px;
+  border-top: 1px solid #62060470;
+  color: var(--mn-red);
+  font-size: clamp(1.35rem, 3vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+#view-overview .mn-menu-scenes a span {
+  font: 500 .8rem/1 var(--mn-mono);
+}
+#view-overview .mn-menu-scenes a:hover,
+#view-overview .mn-menu-scenes a[aria-current="location"] { background: var(--mn-red); color: var(--mn-paper); }
+#view-overview .mn-menu-views {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+#view-overview .mn-menu-views button {
+  padding: 6px 12px;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 900;
+  border: 1px solid var(--mn-red);
+}
+#view-overview .mn-menu-views button:hover { background: var(--mn-red); color: var(--mn-paper); }
+#view-overview .mn-menu-art {
+  position: relative;
+  margin-left: -7%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12% 76%, 2% 39%, 10% 17%);
+}
+#view-overview .mn-menu-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% center;
+}
+
+/* 序幕 */
+#view-overview .mn-hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--mn-paper);
+  background: var(--mn-dark-red);
+}
+#view-overview .mn-hero-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(64vw, 650px);
+  isolation: isolate;
+  overflow: hidden;
+}
+#view-overview .mn-hero-photo,
+#view-overview .mn-hero-shade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 67% 46%;
+}
+#view-overview .mn-hero-shade {
+  z-index: -1;
+  background: linear-gradient(119deg, #5e0504 6%, #5e0504f4 40%, #5e050491 74%, #5e0504cc);
+  clip-path: polygon(0 23%, calc(41% + var(--mn-diagonal, 0%)) 37%, 63% 100%, 0 100%);
+}
+#view-overview .mn-hero-mast {
+  position: absolute;
+  inset: 0 var(--mn-pad) auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--mn-line);
+  text-shadow: 0 1px 6px #020202;
+  pointer-events: none;
+}
+#view-overview .mn-hero-copy {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: clamp(60px, 8vw, 110px) var(--mn-pad) clamp(14px, 2vw, 34px);
+  pointer-events: none;
+}
+#view-overview .mn-hero-copy h1 .mn-display {
+  display: block;
+  font-size: clamp(4.35rem, 11.7vw, 15rem);
+}
+#view-overview .mn-hero-cn {
+  display: block;
+  margin-top: 15px;
+  font-size: clamp(1.25rem, 3.25vw, 3.75rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+#view-overview .mn-hero-copy p { margin-top: 12px; font-size: clamp(.9rem, 1.3vw, 1.45rem); }
+#view-overview .mn-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  border-bottom: 1px solid currentColor;
+  pointer-events: auto;
+}
+#view-overview .mn-hero-link:hover { color: var(--mn-amber); }
+#view-overview .mn-hero-hit { position: absolute; inset: 0; }
+#view-overview .mn-hero-hit:focus-visible { outline-offset: -6px; }
+#view-overview .mn-hero-cursor {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 104px;
+  min-height: 68px;
+  place-content: center;
+  text-align: center;
+  background: var(--mn-amber);
+  color: var(--mn-black);
+  clip-path: polygon(15% 0, 100% 0, 100% 69%, 79% 100%, 0 100%, 0 25%);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #view-overview .mn-hero-hit.mn-tagging { cursor: none; }
+  #view-overview .mn-hero-hit.mn-tagging ~ .mn-hero-cursor { display: grid; }
+}
+#view-overview .mn-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: var(--mn-pad);
+  border-top: 1px solid var(--mn-line);
+  background: var(--mn-dark-red);
+}
+#view-overview .mn-kpis > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 7px;
+  padding: clamp(12px, 2vw, 25px);
+  border-inline-start: 1px solid var(--mn-line);
+}
+#view-overview .mn-kpis > div:last-child { border-inline-end: 1px solid var(--mn-line); }
+#view-overview .mn-kpis dt { font-size: .84rem; line-height: 1.35; }
+#view-overview .mn-kpis dt small { display: block; color: #eee3d1ce; font-size: .74rem; }
+#view-overview .mn-kpis dd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font: 700 clamp(2.25rem, 5vw, 5.55rem)/.92 var(--mn-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--mn-amber);
+}
+#view-overview .mn-kpis dd small { font-size: .5em; }
+
+/* 股东宣言 */
+#view-overview .mn-clients {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 6vh, 92px);
+  padding: clamp(35px, 8vh, 110px) 0 clamp(60px, 13vh, 134px);
+  background: var(--mn-red);
+  color: var(--mn-coral);
+}
+#view-overview .mn-clients::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(32px, 7vw, 90px);
+  background: #29120b;
+  clip-path: polygon(0 67%, 16% 51%, 27% 64%, 43% 0, 52% 32%, 73% 19%, 83% 58%, 100% 36%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+#view-overview .mn-client-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 82px);
+  margin-inline: var(--mn-pad);
+}
+#view-overview .mn-client-title { position: relative; min-width: 0; }
+#view-overview .mn-client-title h2 {
+  margin-top: 22px;
+  font-size: clamp(3.7rem, 8.6vw, 12rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -.085em;
+  white-space: nowrap;
+}
+#view-overview .mn-client-title sup { margin-left: .25em; font: 600 .2em/1 var(--mn-mono); }
+#view-overview .mn-year {
+  position: absolute;
+  right: 2%;
+  top: 8%;
+  padding: 13px;
+  clip-path: polygon(20% 0, 100% 0, 100% 75%, 78% 100%, 0 100%, 0 26%);
+  color: var(--mn-red);
+  background: var(--mn-coral);
+  font-weight: 900;
+}
+#view-overview .mn-client-copy {
+  border-inline-start: 1px solid var(--mn-coral);
+  padding-inline-start: clamp(16px, 3vw, 44px);
+  color: var(--mn-paper);
+}
+#view-overview .mn-client-copy p + p { margin-top: 14px; }
+#view-overview .mn-client-copy .mn-serif { font-size: clamp(1.05rem, 1.85vw, 2rem); }
+#view-overview .mn-client-copy .mn-button { margin-top: 22px; background: var(--mn-coral); color: var(--mn-black); }
+#view-overview .mn-client-copy .mn-button:hover { background: var(--mn-paper); }
+#view-overview .mn-marquee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  border-block: 1px solid var(--mn-coral);
+}
+#view-overview .mn-marquee-mask { overflow: hidden; }
+#view-overview .mn-marquee-toggle {
+  width: 48px;
+  min-height: 44px;
+  border-left: 1px solid currentColor;
+  font: 700 1.2rem/1 var(--mn-mono);
+}
+#view-overview .mn-marquee-toggle:hover { color: var(--mn-paper); }
+#view-overview .mn-marquee-track { display: flex; width: max-content; }
+#view-overview .mn-marquee-run {
+  display: flex;
+  list-style: none;
+  font-size: clamp(.95rem, 1.7vw, 1.8rem);
+  font-weight: 900;
+}
+#view-overview .mn-marquee-run li {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 0 16px 25px;
+  white-space: nowrap;
+}
+#view-overview .mn-marquee-run li::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+#view-overview .mn-marquee-ready .mn-marquee-track { animation: mn-overview-marquee 42s linear infinite; }
+#view-overview .mn-marquee:hover .mn-marquee-track,
+#view-overview .mn-marquee.mn-paused .mn-marquee-track,
+#view-overview:not(.active) .mn-marquee-track { animation-play-state: paused; }
+@keyframes mn-overview-marquee { to { transform: translateX(-50%); } }
+
+/* 百年渊源与偿付能力 */
+#view-overview .mn-about {
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  background: #29120b;
+  padding: clamp(32px, 8vh, 95px) var(--mn-pad);
+}
+#view-overview .mn-about-back {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+#view-overview .mn-about-back img { width: 100%; height: 100%; object-fit: cover; object-position: 61% center; }
+#view-overview .mn-about-back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1d100cef, #391707bd 65%, #180c08f2);
+}
+#view-overview .mn-about-grid {
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  border: 1px solid #eee3d1a3;
+}
+#view-overview .mn-about-heading {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+#view-overview .mn-about-heading .mn-display { font-size: clamp(1.35rem, 3.3vw, 3.5rem); }
+#view-overview .mn-about-heading h2 { font-size: .9rem; letter-spacing: .12em; }
+#view-overview .mn-about-cell {
+  min-width: 0;
+  padding: clamp(15px, 3vw, 44px);
+  border-left: 1px solid #eee3d1a3;
+}
+#view-overview :is(.mn-rating, .mn-stability) { border-top: 1px solid #eee3d1a3; }
+#view-overview .mn-about-cell h3 { font-size: clamp(.9rem, 1.38vw, 1.25rem); margin-bottom: 14px; }
+#view-overview .mn-about-timeline ol { list-style: none; }
+#view-overview .mn-about-timeline li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--mn-line);
+  font-size: clamp(.92rem, 1.55vw, 1.45rem);
+}
+#view-overview .mn-about-timeline b { font: 700 1.25em/1 var(--mn-display); color: var(--mn-amber); }
+#view-overview .mn-solvency dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#view-overview .mn-solvency dt { font-size: .9rem; }
+#view-overview .mn-solvency dd.mn-display { margin-block: 7px; font-size: clamp(2rem, 5.4vw, 6rem); }
+#view-overview .mn-solvency p { margin-top: 15px; }
+#view-overview .mn-rating ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  border-top: 1px solid var(--mn-line);
+  border-left: 1px solid var(--mn-line);
+}
+#view-overview .mn-rating li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 7px 2px;
+  border-right: 1px solid var(--mn-line);
+  border-bottom: 1px solid var(--mn-line);
+  text-align: center;
+  letter-spacing: 0;
+  font-size: .65rem;
+}
+#view-overview .mn-rating li strong { font-size: .78rem; color: var(--mn-amber); }
+#view-overview .mn-rating .mn-button { margin-top: 16px; }
+#view-overview .mn-stability { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+#view-overview .mn-stability p { flex: 1 1 150px; }
+#view-overview .mn-stamp {
+  flex-shrink: 0;
+  padding: 16px 20px;
+  background: var(--mn-paper);
+  color: var(--mn-red);
+  font-size: clamp(2.8rem, 6vw, 6rem);
+  clip-path: polygon(15% 0, 100% 0, 100% 72%, 85% 100%, 0 100%, 0 28%);
+}
+
+/* 六大支柱 */
+#view-overview .mn-team {
+  background: var(--mn-red);
+  background-image: linear-gradient(145deg, #8F1613 0 29%, transparent 29.1% 100%);
+}
+#view-overview .mn-team-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: var(--mn-screen);
+}
+#view-overview .mn-team-stage {
+  position: relative;
+  align-self: start;
+  display: grid;
+  min-height: var(--mn-screen);
+  padding: 18px var(--mn-pad);
+  isolation: isolate;
+  overflow: hidden;
+}
+#view-overview .mn-pillar-art { position: absolute; z-index: -1; inset: 9% 4%; }
+#view-overview .mn-pillar-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  filter: brightness(.82) saturate(.76);
+  clip-path: var(--mn-shape);
+}
+#view-overview .mn-team-wall {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  color: var(--mn-black);
+  font-size: clamp(4.5rem, min(12vw, 19vh), 12rem);
+  font-weight: 1000;
+  letter-spacing: -.11em;
+  line-height: .84;
+}
+#view-overview .mn-team-english {
+  position: absolute;
+  inset: auto 4% 4% auto;
+  padding: 6px;
+  background: var(--mn-black);
+  color: var(--mn-paper);
+  text-align: right;
+  font-size: clamp(1rem, 2.3vw, 2.1rem);
+}
+#view-overview .mn-pillars {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(25px, 5vh, 80px) var(--mn-pad) clamp(28px, 6vh, 85px) clamp(14px, 3vw, 48px);
+  border-left: 1px solid var(--mn-line);
+}
+#view-overview .mn-pillars h2 {
+  font-size: clamp(1.5rem, 3.4vw, 3.8rem);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+#view-overview .mn-pillars > .mn-meta { margin-block: 9px 16px; color: var(--mn-amber); }
+#view-overview .mn-pillar-tabs { border-bottom: 1px solid var(--mn-line); }
+#view-overview .mn-pillar-tabs button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border-top: 1px solid var(--mn-line);
+  border-radius: 0;
+  font-size: clamp(.82rem, 1.08vw, 1.15rem);
+  font-weight: 750;
+  text-align: left;
+}
+#view-overview .mn-pillar-tabs button span { font-family: var(--mn-mono); }
+#view-overview .mn-pillar-tabs button:hover,
+#view-overview .mn-pillar-tabs button[aria-selected="true"] {
+  background: var(--mn-coral);
+  color: var(--mn-black);
+}
+#view-overview .mn-pillar-details {
+  min-height: 116px;
+  margin-block: 12px;
+  padding: 11px 14px;
+  background: #350503;
+  border-left: 2px solid var(--mn-amber);
+  font-size: .9rem;
+}
+#view-overview .mn-pillar-details strong { display: block; margin-bottom: 4px; font-size: 1.14rem; color: var(--mn-amber); }
+#view-overview .mn-projects ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin-top: 12px;
+  border-left: 1px solid var(--mn-line);
+}
+#view-overview .mn-projects li {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border-top: 1px solid var(--mn-line);
+  border-right: 1px solid var(--mn-line);
+  font-size: .82rem;
+}
+#view-overview .mn-projects li strong { color: var(--mn-amber); font-family: var(--mn-mono); }
+
+/* 亮色专刊 */
+#view-overview .mn-stories {
+  padding: clamp(32px, 7vh, 92px) var(--mn-pad);
+  background: var(--mn-paper);
+  color: var(--mn-black);
+}
+#view-overview .mn-stories-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 22px;
+}
+#view-overview .mn-stories-head .mn-display { display: block; font-size: clamp(4.05rem, 10vw, 12rem); }
+#view-overview .mn-stories-cn {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(1.15rem, 2.7vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+#view-overview .mn-eye {
+  flex: 0 0 auto;
+  width: clamp(56px, 13vw, 184px);
+  height: auto;
+  color: var(--mn-blue);
+}
+#view-overview .mn-stories-body {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 2.2fr);
+  border-top: 1px solid var(--mn-blue);
+}
+#view-overview .mn-stories-body h3 { margin-bottom: 9px; font-size: 1.1rem; }
+#view-overview .mn-dividends { padding: 16px 16px 16px 0; }
+#view-overview .mn-journal { min-width: 0; padding: 16px 0 16px 16px; border-left: 1px solid var(--mn-blue); }
+#view-overview .mn-bars { margin-block: 10px 16px; }
+#view-overview .mn-bars > div { padding-block: 5px; border-top: 1px solid #3b758b6b; }
+#view-overview .mn-bars dt { font: 800 .85rem/1.4 var(--mn-mono); }
+#view-overview .mn-bars dd {
+  display: grid;
+  grid-template-columns: 6.2em minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  font: 600 .72rem/1.75 var(--mn-mono);
+}
+#view-overview .mn-bars i {
+  display: block;
+  width: var(--mn-bar);
+  height: 6px;
+  background: var(--mn-blue);
+  transform-origin: left;
+}
+#view-overview .mn-bars dd:last-child i { background: #3b758b70; }
+#view-overview .mn-dividend-history .mn-button { color: var(--mn-paper); background: var(--mn-blue); }
+#view-overview .mn-dividend-history .mn-button:hover { background: var(--mn-black); }
+#view-overview .mn-dividend-history[open] summary .mn-expand-label { display: none; }
+#view-overview .mn-dividend-history summary .mn-collapse-label { display: none; }
+#view-overview .mn-dividend-history[open] summary .mn-collapse-label { display: inline; }
+#view-overview .mn-history-table {
+  border-collapse: collapse;
+  margin-top: 10px;
+  width: 100%;
+  font-size: clamp(.59rem, .85vw, .78rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  text-align: center;
+}
+#view-overview .mn-history-table :is(th, td) { border-bottom: 1px solid #3b758b6b; padding: 4px 2px; overflow-wrap: anywhere; }
+#view-overview .mn-history-table th { color: #285467; }
+#view-overview .mn-legal { margin-top: 14px; font-size: .75rem; line-height: 1.65; }
+#view-overview .mn-journal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--mn-blue); border: 1px solid var(--mn-blue); }
+#view-overview .mn-journal-card {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--mn-paper);
+  color: var(--mn-black);
+  border-radius: 0;
+  text-align: left;
+  overflow: hidden;
+  transition: background-color .22s, color .22s;
+}
+#view-overview .mn-journal-card > img,
+#view-overview .mn-journal-triptych {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 65%;
+}
+#view-overview .mn-journal-triptych { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+#view-overview .mn-journal-triptych img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+#view-overview .mn-journal-card > .mn-meta { padding: 10px 7px 0; font-size: .64rem; }
+#view-overview .mn-journal-card > strong { display: block; padding: 5px 7px 12px; font-size: clamp(.82rem, 1.2vw, 1.15rem); }
+#view-overview .mn-journal-card:hover { color: var(--mn-paper); background: var(--mn-blue); }
+
+/* 篇章入口与终章 */
+#view-overview .mn-contact {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  background: var(--mn-red);
+}
+#view-overview .mn-contact-band {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--mn-band-bg);
+  color: var(--mn-band-fg);
+}
+#view-overview .mn-contact-products { --mn-band-bg: #620604; --mn-band-fg: #F85E34; }
+#view-overview .mn-contact-privileges { --mn-band-bg: #3B758B; --mn-band-fg: #EEE3D1; }
+#view-overview .mn-contact-exhibition { --mn-band-bg: #F8A351; --mn-band-fg: #620604; }
+#view-overview .mn-contact-band > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: max(100px, calc(var(--mn-screen) / 3));
+  padding: clamp(16px, 3vh, 38px) var(--mn-pad);
+}
+#view-overview .mn-contact-band[open] > summary { min-height: max(100px, calc(var(--mn-screen) / 3 - 74px)); }
+#view-overview .mn-contact-band .mn-display { display: block; font-size: clamp(2.3rem, 9vw, 12rem); }
+#view-overview .mn-contact-band small { display: block; margin-top: 6px; font-size: clamp(.9rem, 1.75vw, 1.6rem); font-weight: 900; }
+#view-overview .mn-contact-arrow { font-size: clamp(2.7rem, 10vw, 11rem); line-height: .65; transition: transform .25s; }
+#view-overview .mn-contact-privileges > summary { grid-template-columns: auto minmax(0, 1fr); text-align: right; }
+#view-overview .mn-contact-privileges .mn-contact-arrow { grid-column: 1; grid-row: 1; }
+#view-overview .mn-contact-band[open] .mn-contact-arrow { transform: rotate(45deg); }
+#view-overview .mn-contact-privileges[open] .mn-contact-arrow { transform: rotate(-45deg); }
+#view-overview .mn-contact-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 12px var(--mn-pad);
+  border-top: 1px solid currentColor;
+}
+#view-overview .mn-contact-detail .mn-button { background: var(--mn-black); color: var(--mn-paper); }
+#view-overview .mn-contact-detail .mn-button:hover { background: var(--mn-paper); color: var(--mn-black); }
+#view-overview .mn-footer {
+  display: grid;
+  align-items: stretch;
+  isolation: isolate;
+  background: var(--mn-black);
+  color: var(--mn-paper);
+  font-size: .9rem;
+  padding: clamp(36px, 8vh, 96px) var(--mn-pad);
+  border: 0;
+}
+#view-overview .mn-footer-lines {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  color: #8d584844;
+  pointer-events: none;
+}
+#view-overview .mn-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: clamp(18px, 4vw, 56px);
+}
+#view-overview .mn-footer-brand h2 { font-size: clamp(3.4rem, 8vw, 10rem); }
+#view-overview .mn-footer-brand p { margin-top: 14px; }
+#view-overview .mn-footer-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid var(--mn-line);
+}
+#view-overview .mn-footer-directory h3 { margin-block: 9px; font-size: .9rem; }
+#view-overview .mn-footer-directory :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-align: left;
+  font-size: inherit;
+}
+#view-overview .mn-footer-directory :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
+#view-overview .mn-footer .mn-legal { align-self: end; color: #eee3d1bc; }
+#view-overview .mn-hotline {
+  align-self: end;
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  max-width: 100%;
+  padding-bottom: .08em;
+  border-bottom: .06em solid currentColor;
+  font-size: clamp(4rem, 10vw, 12rem);
+  font-variant-numeric: tabular-nums;
+}
+#view-overview .mn-hotline:hover { color: var(--mn-amber); }
+
+@media (max-width: 1050px) {
+  #view-overview .mn-journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-overview .mn-journal-card > img,
+  #view-overview .mn-journal-triptych { aspect-ratio: 5 / 3; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  #view-overview .mn-rating ol { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #view-overview {
+    --mn-left: 0px;
+    --mn-right: 0px;
+    --mn-pad: clamp(15px, 4vw, 32px);
+    --mn-mobile-rail: 48px;
+    --mn-screen: calc(100svh - var(--topbar-h) - var(--mn-mobile-rail));
+  }
+  #view-overview .mn-scene { scroll-margin-top: calc(var(--topbar-h) + var(--mn-mobile-rail)); }
+  #view-overview .mn-rail-right,
+  #view-overview .mn-rail-left > :not(.mn-menu-toggle, .mn-mobile-mast) { display: none; }
+  #view-overview .mn-rail-left {
+    position: sticky;
+    inset: var(--topbar-h) auto auto;
+    flex-direction: row;
+    width: 100%;
+    height: var(--mn-mobile-rail);
+    padding-inline-start: var(--mn-pad);
+    border-bottom: 1px solid var(--mn-line);
+    background: var(--mn-dark-red);
+  }
+  #view-overview .mn-mobile-mast { display: inline; }
+  #view-overview .mn-menu-toggle { border: 0; border-inline-start: 1px solid var(--mn-line); }
+  #view-overview .mn-menu { height: calc(100svh - var(--topbar-h)); }
+  #view-overview .mn-menu-grid { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #view-overview .mn-menu-art { margin: 0; min-height: 150px; clip-path: polygon(0 14%, 40% 0, 100% 21%, 100% 100%, 0 100%); }
+  #view-overview .mn-menu-art img { object-position: center 44%; }
+  #view-overview .mn-hero-stage { min-height: clamp(420px, 59svh, 650px); }
+  #view-overview .mn-hero-mast { display: none; }
+  #view-overview .mn-hero-photo { object-position: 70% center; }
+  #view-overview .mn-hero-shade { background: #5e0504ec; clip-path: polygon(0 47%, calc(59% + var(--mn-diagonal, 0%)) 54%, 100% 83%, 100% 100%, 0 100%); }
+  #view-overview .mn-hero-copy { padding-top: 125px; }
+  #view-overview .mn-hero-copy h1 .mn-display { font-size: clamp(3.6rem, 14vw, 7rem); }
+  #view-overview .mn-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-overview .mn-kpis > div:nth-child(2) { border-right: 1px solid var(--mn-line); }
+  #view-overview .mn-kpis > div:nth-child(n+3) { border-top: 1px solid var(--mn-line); }
+  #view-overview .mn-client-grid,
+  #view-overview .mn-team-grid,
+  #view-overview .mn-stories-body,
+  #view-overview .mn-footer-grid { grid-template-columns: minmax(0, 1fr); }
+  #view-overview .mn-client-title h2 { font-size: clamp(3.3rem, 11.4vw, 6.15rem); }
+  #view-overview .mn-client-copy { padding-left: 12px; }
+  #view-overview .mn-about-grid { grid-template-columns: minmax(0, 1fr); }
+  #view-overview .mn-about-heading {
+    grid-row: auto;
+    flex-direction: column;
+    gap: 6px;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  #view-overview .mn-about-cell { border-left: 0; border-top: 1px solid #eee3d1a3; }
+  #view-overview .mn-team-stage { min-height: clamp(310px, 85vw, 550px); }
+  #view-overview .mn-team-wall { font-size: clamp(4.25rem, 17vw, 8rem); }
+  #view-overview .mn-pillars { border: 0; padding-inline: var(--mn-pad); }
+  #view-overview .mn-pillars .mn-pillar-details { min-height: 106px; }
+  #view-overview .mn-stories-head { flex-wrap: wrap; }
+  #view-overview .mn-stories-head .mn-display { font-size: clamp(3.65rem, 13vw, 7.5rem); }
+  #view-overview .mn-eye { width: 65px; }
+  #view-overview .mn-dividends { padding: 14px 0 20px; }
+  #view-overview .mn-journal { border-left: 0; border-top: 1px solid var(--mn-blue); padding: 16px 0 0; }
+  #view-overview .mn-contact-band .mn-display { font-size: clamp(2rem, 8.9vw, 5rem); }
+  #view-overview .mn-footer { padding-bottom: 76px; }
+  #view-overview .mn-footer-grid { grid-template-rows: auto; }
+  #view-overview .mn-footer-brand h2 { font-size: clamp(3.5rem, 13vw, 7rem); }
+  #view-overview .mn-footer .mn-legal { margin: 0; }
+  #view-overview .mn-hotline { font-size: clamp(4.15rem, 17vw, 8rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-overview *, #view-overview *::before, #view-overview *::after { transition-duration: 0s !important; animation: none !important; }
+  #view-overview .mn-marquee-mask { overflow-x: auto; }
+  #view-overview .mn-marquee-toggle { display: none; }
+  #view-overview .mn-marquee-run[aria-hidden] { display: none; }
+}
+</style>
 </head>
 <body>
 <div id="scrollProgress"></div>
@@ -1223,314 +2159,275 @@ footer {
 
 <!-- ==================== 视图 1：公司介绍（2026 企业品牌专刊） ==================== -->
 <main id="view-overview" class="view-panel active">
-  <section class="ed-hero">
-    <div class="ed-hero-inner">
-      <div class="brand-hero-grid">
-        <div class="gsap-hero">
-          <div class="ed-eyebrow">GENERALI CHINA · BRAND JOURNAL 2026</div>
-          <h1>信任的时间 · 中意人寿银保全景手册</h1>
-          <p class="ed-lead">
-            成立于 2002 年，中国加入 WTO 后首家获准成立的中外合资寿险公司。中油资本（50%）与意大利忠利集团（50%）双世界 500 强股东二十四年持股未变。本手册系统整合公司介绍、三大主力产品精讲、28 项星级服务及 57 场客户活动方案。
-          </p>
-          <div class="ed-actions">
-            <button class="btn-primary" onclick="switchView('product')">浏览三大主力产品</button>
-            <button class="btn-secondary" onclick="switchView('service')">进入星级服务</button>
-            <button class="btn-secondary" onclick="switchView('activity')">查看活动方案库</button>
-          </div>
+  <aside class="mn-rail-left" aria-label="公司介绍导航">
+    <span class="mn-rail-fill" aria-hidden="true"></span>
+    <a href="#mn-hero" data-mn-jump aria-label="返回公司介绍首屏"><span>中意<br>人寿</span></a>
+    <span class="mn-mobile-mast mn-meta">2026 企业品牌专刊</span>
+    <button type="button" class="mn-menu-toggle" aria-label="打开专刊目录" aria-expanded="false" aria-controls="mn-menu">=</button>
+    <span class="mn-rail-note" aria-hidden="true">SCROLL FOR MORE</span>
+  </aside>
+  <aside class="mn-rail-right" aria-label="品牌与北京时间">
+    <time class="mn-clock" aria-label="北京时间"></time>
+    <span>以意致诚 · 守护一生所爱</span>
+  </aside>
+  <dialog id="mn-menu" class="mn-menu" aria-labelledby="mn-menu-title">
+    <div class="mn-menu-grid">
+      <nav class="mn-menu-nav" aria-label="专刊目录">
+        <div class="mn-menu-head">
+          <h2 id="mn-menu-title" class="mn-meta">2026 企业品牌专刊 / 目录</h2>
+          <button type="button" class="mn-menu-close" aria-label="关闭专刊目录" autofocus>×</button>
         </div>
-        <div class="brand-hero-img gsap-hero" onclick="openLightbox('活动配图/brand_hero.jpg', '中意人寿 · 2026 企业品牌专刊主视觉（威尼斯飞狮 × 北京天坛）')">
-          <img src="活动配图/brand_hero.jpg" alt="中意人寿 2026 企业品牌专刊主视觉" />
-          <span class="img-zoom-hint">查看大图</span>
+        <ol class="mn-menu-scenes">
+          <li><a href="#mn-hero" data-mn-jump><span>01</span>信任的时间</a></li>
+          <li><a href="#mn-clients" data-mn-jump><span>02</span>双股东宣言</a></li>
+          <li><a href="#mn-about" data-mn-jump><span>03</span>百年与偿付</a></li>
+          <li><a href="#mn-team" data-mn-jump><span>04</span>六大实力支柱</a></li>
+          <li><a href="#mn-stories" data-mn-jump><span>05</span>分红与专刊纪事</a></li>
+          <li><a href="#mn-contact" data-mn-jump><span>06</span>三大篇章</a></li>
+          <li><a href="#mn-footer" data-mn-jump><span>07</span>服务与联系</a></li>
+        </ol>
+        <div class="mn-menu-views">
+          <button type="button" data-mn-view="product">产品 →</button>
+          <button type="button" data-mn-view="service">服务 →</button>
+          <button type="button" data-mn-view="activity">活动 →</button>
         </div>
+      </nav>
+      <div class="mn-menu-art">
+        <img src="活动配图/brand_hero.jpg" alt="" loading="lazy">
       </div>
+    </div>
+  </dialog>
 
-      <div class="kpi-strip">
-        <div class="kpi-box"><div class="kpi-num" data-countup="2519" data-suffix=" 亿">2519 亿</div><div class="kpi-lbl">公司总资产（截至 2026Q3）</div></div>
-        <div class="kpi-box"><div class="kpi-num" data-countup="488" data-suffix=" 亿">488 亿</div><div class="kpi-lbl">2025 年规模保费（同比 +34.2%）</div></div>
-        <div class="kpi-box"><div class="kpi-num" data-countup="15.16" data-decimals="2" data-suffix=" 亿">15.16 亿</div><div class="kpi-lbl">2025 年净利润（连续 16 年盈利）</div></div>
-        <div class="kpi-box"><div class="kpi-num" data-countup="105" data-suffix="%">105%</div><div class="kpi-lbl">21 年平均红利实现率（2005–2025）</div></div>
+  <section id="mn-hero" class="mn-scene mn-hero">
+    <div class="mn-hero-stage">
+      <img class="mn-hero-photo" src="活动配图/brand_hero.jpg" alt="威尼斯飞狮与北京天坛" fetchpriority="high">
+      <div class="mn-hero-shade" aria-hidden="true"></div>
+      <div class="mn-hero-mast mn-meta"><span>GENERALI CHINA</span><span>2026 企业品牌专刊</span></div>
+      <a class="mn-hero-hit" tabindex="-1" href="#mn-clients" data-mn-jump aria-label="探索 2026 专刊"></a>
+      <div class="mn-hero-copy">
+        <h1 tabindex="-1"><span class="mn-display" lang="en">BUILT TO<br>ENDURE.</span><span class="mn-hero-cn">信任的时间 · 中意人寿</span></h1>
+        <p class="mn-serif">自 2002 年中国入世首家合资寿险启航，二十四年把承诺做成数据。</p>
+        <a class="mn-hero-link mn-meta" href="#mn-clients" data-mn-jump>探索 2026 专刊 <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="mn-hero-cursor mn-meta" aria-hidden="true">探索 2026<br>专刊 ↘</span>
+    </div>
+    <dl class="mn-kpis">
+      <div><dt>总资产 <small>2026 Q3</small></dt><dd><span data-mn-count="2519">2519</span><small>亿</small></dd></div>
+      <div><dt>2025 规模保费 <small>同比 +34.2%</small></dt><dd><span data-mn-count="488">488</span><small>亿</small></dd></div>
+      <div><dt>2025 净利润 <small>连续 16 年盈利</small></dt><dd><span data-mn-count="15.16">15.16</span><small>亿</small></dd></div>
+      <div><dt>21 年平均红利实现率 <small>2005–2025</small></dt><dd><span data-mn-count="105">105</span><small>%</small></dd></div>
+    </dl>
+  </section>
+
+  <section id="mn-clients" class="mn-scene mn-clients">
+    <div class="mn-client-grid">
+      <div class="mn-client-title">
+        <span class="mn-meta">SHAREHOLDERS / 双股东</span>
+        <h2 tabindex="-1" data-mn-reveal>稳健<sup>©</sup><br>托付<br>跨越周期。</h2>
+        <span class="mn-year mn-meta">2026</span>
+      </div>
+      <div class="mn-client-copy">
+        <p class="mn-serif">中方股东<strong>中油资本</strong>持股 50%。中石油集团位列全球 50 大石油公司第 3 位，总资产超 4 万亿元。</p>
+        <p class="mn-serif">外方股东<strong>意大利忠利集团</strong>持股 50%。1831 年创立，拥有 195 年历史，持续分红 160 余年。</p>
+        <p>股权结构 24 年未变。中石油与忠利携手同榜《财富》世界 500 强 28 年。</p>
+        <button type="button" class="mn-button" data-mn-view="product">查看三大主力产品 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="mn-marquee" aria-label="股东、生态伙伴与荣誉">
+      <div class="mn-marquee-mask"><div class="mn-marquee-track">
+        <ul class="mn-marquee-run"><li>CNPC 中国石油</li><li>GENERALI 意大利忠利</li><li>中油资本</li><li>中意资产 4800 亿</li><li>投资金牛奖 5 连冠</li><li>保险业方舟奖 6 连冠</li><li>新华财经首届金谘奖</li><li>50 家世界 500 强企业客户</li><li>连续 13 季度 AA 及以上</li></ul>
+      </div></div>
+      <button type="button" class="mn-marquee-toggle" aria-label="暂停伙伴跑马灯" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+    </div>
+  </section>
+
+  <section id="mn-about" class="mn-scene mn-about">
+    <div class="mn-about-back" aria-hidden="true"><img src="活动配图/srv_travel.jpg" alt="" loading="lazy"></div>
+    <div class="mn-about-grid">
+      <header class="mn-about-heading">
+        <span class="mn-display" lang="en">HERITAGE 1910 — 2026</span>
+        <h2 tabindex="-1">百年渊源 · 偿付基石</h2>
+      </header>
+      <div class="mn-about-timeline mn-about-cell">
+        <h3>百年中国情缘</h3>
+        <ol class="mn-serif">
+          <li><b>1910</b><span>意大利忠利在上海外滩设立代理机构。</span></li>
+          <li><b>1918</b><span>签署在华保险协议。</span></li>
+          <li><b>2002</b><span>中意人寿在广州开业，注册资本经六次增资至 37 亿元。</span></li>
+        </ol>
+      </div>
+      <div class="mn-solvency mn-about-cell">
+        <h3>2026 Q3 偿付能力充足率</h3>
+        <dl>
+          <div><dt>综合偿付能力</dt><dd class="mn-display">174%</dd><dd class="mn-meta">高于监管线 74 个百分点</dd></div>
+          <div><dt>核心偿付能力</dt><dd class="mn-display">134%</dd><dd class="mn-meta">高于监管线 84 个百分点</dd></div>
+        </dl>
+        <p>综合偿付能力连续 19 个季度 ≥170%。</p>
+      </div>
+      <div class="mn-rating mn-about-cell">
+        <h3>综合风险评级 · 2023 Q2 – 2026 Q2</h3>
+        <ol aria-label="各季度综合风险评级">
+          <li class="mn-meta"><strong>AAA</strong><span>2023Q2</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2023Q3</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2023Q4</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2024Q1</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>2024Q2</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>2024Q3</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2024Q4</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2025Q1</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2025Q2</span></li>
+          <li class="mn-meta"><strong>AAA</strong><span>2025Q3</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>2025Q4</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>2026Q1</span></li>
+          <li class="mn-meta"><strong>AA</strong><span>2026Q2</span></li>
+        </ol>
+        <button type="button" class="mn-button" data-mn-view="service">进入星级客户服务 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="mn-stability mn-about-cell">
+        <strong class="mn-stamp mn-display" aria-hidden="true">AA+</strong>
+        <p class="mn-serif">连续 13 个季度获评 AA 及以上，其中 8 个季度 AAA、5 个季度 AA。</p>
       </div>
     </div>
   </section>
 
-  <div class="doc-shell">
-    <aside class="doc-toc" data-toc-for="overview">
-      <div class="toc-heading">本篇目录</div>
-      <ul class="toc-list">
-        <li><a class="toc-link active" href="#co-chapters">01 三大篇章导航</a></li>
-        <li><a class="toc-link" href="#co-spotlight" onclick="switchCoSpot('shareholders')">02 双 500 强股东与传承</a></li>
-        <li><a class="toc-link" href="#co-spotlight" onclick="switchCoSpot('solvency')">03 偿付能力与 AA+ 评级</a></li>
-        <li><a class="toc-link" href="#co-spotlight" onclick="switchCoSpot('invest')">04 4800 亿投资与工程</a></li>
-        <li><a class="toc-link" href="#co-spotlight" onclick="switchCoSpot('results')">05 经营成果与 21 年分红</a></li>
-      </ul>
-      <button class="toc-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">返回顶部</button>
-    </aside>
-
-    <div class="doc-main">
-      <!-- 三大篇章导航 -->
-      <section class="sec" id="co-chapters">
-        <div class="sec-head">
-          <div class="sec-eyebrow">CHAPTERS OVERVIEW</div>
-          <h2 class="sec-title">产品 · 服务 · 活动三大篇章</h2>
-          <p class="sec-lead">面向一线展业、网点面谈、高客私享与团队复盘，三大模块各司其职且可随时联动切换。</p>
+  <section id="mn-team" class="mn-scene mn-team">
+    <div class="mn-team-grid">
+      <div class="mn-team-stage">
+        <div class="mn-pillar-art" aria-hidden="true">
+          <img src="活动配图/brand_hero.jpg" alt="" loading="lazy" style="--mn-shape: polygon(0 19%, 83% 0, 100% 16%, 86% 90%, 0 100%)">
+          <img src="活动配图/srv_health.jpg" alt="" loading="lazy" hidden style="--mn-shape: polygon(11% 0, 100% 14%, 94% 33%, 81% 100%, 0 90%)">
+          <img src="活动配图/srv_travel.jpg" alt="" loading="lazy" hidden style="--mn-shape: polygon(0 26%, 69% 2%, 100% 7%, 89% 84%, 12% 100%)">
+          <img src="活动配图/srv_courtesy.jpg" alt="" loading="lazy" hidden style="--mn-shape: polygon(0 9%, 73% 0, 100% 31%, 94% 100%, 12% 85%)">
+          <img src="活动配图/srv_elder.jpg" alt="" loading="lazy" hidden style="--mn-shape: polygon(9% 11%, 95% 0, 100% 44%, 79% 100%, 0 89%)">
+          <img src="活动配图/brand_hero.jpg" alt="" loading="lazy" hidden style="--mn-shape: polygon(5% 0, 99% 11%, 87% 42%, 97% 86%, 0 100%)">
         </div>
-        <div class="grid-3">
-          <div class="chapter-card" onclick="switchView('product')">
-            <div>
-              <span class="chapter-tag">CHAPTER 01</span>
-              <h3>中意产品篇</h3>
-              <p>深度拆解三大主力产品——一生挚爱·至尊版、如意年年 2.0、臻享一生·鑫享版，附五维动态雷达选品、21 款在售产品目录与本机 AI 经营分析。</p>
-            </div>
-            <div class="chapter-foot"><span>进入产品篇</span><span>→</span></div>
-          </div>
-          <div class="chapter-card" onclick="switchView('service')">
-            <div>
-              <span class="chapter-tag">CHAPTER 02</span>
-              <h3>中意服务篇 · 星级服务</h3>
-              <p>完整呈现 2026 年 11 月版星级服务手册：1–7 星保费测算、28 项权益矩阵、原版 39 张配图、逐字手册原文、六大场景话术与一页纸权益单。</p>
-            </div>
-            <div class="chapter-foot"><span>进入星级服务</span><span>→</span></div>
-          </div>
-          <div class="chapter-card" onclick="switchView('activity')">
-            <div>
-              <span class="chapter-tag">CHAPTER 03</span>
-              <h3>中意活动篇</h3>
-              <p>收录 6 场「意起」生活美学旗舰沙龙及《中意活动合辑》四大篇章共 57 场图文活动，支持分类季节检索、高清画廊连翻与邀约清单一键复制。</p>
-            </div>
-            <div class="chapter-foot"><span>进入活动篇</span><span>→</span></div>
-          </div>
+        <div class="mn-team-wall" aria-hidden="true"><span>长期</span><span>主义</span><span>铸就</span><span>稳健</span><span>托付</span></div>
+        <span class="mn-team-english mn-display" lang="en" aria-hidden="true">BUILT<br>FOR<br>GENERATIONS</span>
+      </div>
+      <div class="mn-pillars">
+        <h2 tabindex="-1" data-mn-reveal>长期主义，铸就稳健托付</h2>
+        <p class="mn-meta">中意资产与经营表现 / 六大支柱</p>
+        <div class="mn-pillar-tabs" role="tablist" aria-label="六大实力支柱" aria-orientation="vertical">
+          <button type="button" role="tab" id="mn-tab-1" aria-controls="mn-panel-1" aria-selected="true"><span>01</span>4800 亿资产管理 · 行业前三</button>
+          <button type="button" role="tab" id="mn-tab-2" aria-controls="mn-panel-2" aria-selected="false" tabindex="-1"><span>02</span>核心 80–100% + 卫星 0–20% 哑铃配置</button>
+          <button type="button" role="tab" id="mn-tab-3" aria-controls="mn-panel-3" aria-selected="false" tabindex="-1"><span>03</span>国家能源动脉 · 西气东输西部管道 360 亿</button>
+          <button type="button" role="tab" id="mn-tab-4" aria-controls="mn-panel-4" aria-selected="false" tabindex="-1"><span>04</span>交通强国 · 山东高速 66 亿与成自高铁 30 亿</button>
+          <button type="button" role="tab" id="mn-tab-5" aria-controls="mn-panel-5" aria-selected="false" tabindex="-1"><span>05</span>经营领跑 · 2026 年前三季度 470.25 亿</button>
+          <button type="button" role="tab" id="mn-tab-6" aria-controls="mn-panel-6" aria-selected="false" tabindex="-1"><span>06</span>逆势盈利 · 2026 Q3 单季 3.08 亿</button>
         </div>
-      </section>
-
-      <!-- 公司实力焦点展台 -->
-      <section class="sec" id="co-spotlight">
-        <div class="sec-head">
-          <div class="sec-eyebrow">BRAND JOURNAL 2026</div>
-          <h2 class="sec-title">二十四年，把承诺做成数据</h2>
-          <p class="sec-lead">按四大核心维度分段查阅股东实力、偿付评级、投资表现与分红兑现。</p>
+        <div class="mn-pillar-details">
+          <div id="mn-panel-1" role="tabpanel" aria-labelledby="mn-tab-1" tabindex="0"><strong>近 4800 亿元</strong><p>中意资产为国内首家合资保险资管。2019–2024 年化总投资收益率位居行业前三。</p></div>
+          <div id="mn-panel-2" role="tabpanel" aria-labelledby="mn-tab-2" tabindex="0" hidden><strong>7.13% 对比 5.20%</strong><p>近三年综合投资收益率为 7.13%，行业中位数为 5.20%。核心配置占 80–100%，卫星配置占 0–20%。</p></div>
+          <div id="mn-panel-3" role="tabpanel" aria-labelledby="mn-tab-3" tabindex="0" hidden><strong>360 亿元</strong><p>中石油西一、二线西部管道股权计划，覆盖西气东输核心能源动脉。</p></div>
+          <div id="mn-panel-4" role="tabpanel" aria-labelledby="mn-tab-4" tabindex="0" hidden><strong>66 亿与 30 亿元</strong><p>山东高速基础设施债权 66 亿元，成自高铁基础设施债权 30 亿元。</p></div>
+          <div id="mn-panel-5" role="tabpanel" aria-labelledby="mn-tab-5" tabindex="0" hidden><strong>行业第 13 位</strong><p>2026 年前三季度保险业务收入 470.25 亿元，同比增长 33.30%，为行业增速的 14 倍。</p></div>
+          <div id="mn-panel-6" role="tabpanel" aria-labelledby="mn-tab-6" tabindex="0" hidden><strong>迈向连续 17 年盈利</strong><p>2026 年第三季度单季盈利 3.08 亿元，同期行业整体单季亏损约 583 亿元。</p></div>
         </div>
-
-        <div class="spotlight-nav" id="coSpotNav">
-          <button class="spot-btn active" data-spot="shareholders" onclick="switchCoSpot('shareholders', this)">01 双 500 强股东与传承</button>
-          <button class="spot-btn" data-spot="solvency" onclick="switchCoSpot('solvency', this)">02 偿付能力与 AA+ 评级</button>
-          <button class="spot-btn" data-spot="invest" onclick="switchCoSpot('invest', this)">03 4800 亿投资与工程</button>
-          <button class="spot-btn" data-spot="results" onclick="switchCoSpot('results', this)">04 经营成果与 21 年分红</button>
-        </div>
-
-        <!-- Tab 1: 双500强股东与传承 -->
-        <div class="spot-panel active" id="cospot-shareholders">
-          <div class="grid-2">
-            <div class="metric-accent-card">
-              <span class="metric-label">中方股东 · 持股 50%</span>
-              <div class="metric-big">中国石油 · 中油资本</div>
-              <p style="font-size:14.5px;color:var(--ink-2);line-height:1.75;">
-                国务院国资委 100% 控股中国石油集团，在全球 50 大石油公司中排名<strong>第 3 位</strong>，集团总资产超 <strong>4 万亿元</strong>。
-              </p>
-              <div class="metric-foot">协同里程碑：2005 年 200 亿团险 ｜ 2013 年 360 亿管道股权 ｜ 2021 年 170 万人员工年金</div>
-            </div>
-            <div class="metric-accent-card">
-              <span class="metric-label">外方股东 · 持股 50%</span>
-              <div class="metric-big">意大利忠利集团</div>
-              <p style="font-size:14.5px;color:var(--ink-2);line-height:1.75;">
-                1831 年创立（<strong>195 年历史</strong>），集团持续分红 <strong>160 余年</strong>；与中石油携手同榜《财富》世界 500 强 <strong>28 年</strong>。
-              </p>
-              <div class="metric-foot">外方赋能：百年精算与风控经验 ｜ GEB 全球客户引荐 ｜ 全球分保渠道</div>
-            </div>
-          </div>
-          <div class="timeline-3">
-            <div class="tl-card">
-              <div class="tl-year">1910</div>
-              <div style="font-weight:700;margin:4px 0;">上海外滩设立代理机构</div>
-              <div style="font-size:13px;color:var(--muted);">意大利忠利集团开启百年中国情缘。</div>
-            </div>
-            <div class="tl-card">
-              <div class="tl-year">1918</div>
-              <div style="font-weight:700;margin:4px 0;">签署百年在华保险协议</div>
-              <div style="font-size:13px;color:var(--muted);">跨世纪契约精神，信任历久弥新。</div>
-            </div>
-            <div class="tl-card">
-              <div class="tl-year">2002</div>
-              <div style="font-weight:700;margin:4px 0;">入世首家合资寿险开业</div>
-              <div style="font-size:13px;color:var(--muted);">注册资本六次增资至 37 亿元，股权结构 24 年未变。</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: 偿付能力与 AA+ 评级 -->
-        <div class="spot-panel" id="cospot-solvency">
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">2026Q3 偿付能力充足率（大幅高于监管红线）</div>
-              <div class="gauge-row">
-                <div class="gauge-item">
-                  <svg width="132" height="132" viewBox="0 0 136 136">
-                    <circle cx="68" cy="68" r="54" fill="none" stroke="#EAE4DA" stroke-width="11"/>
-                    <circle class="gauge-ring" cx="68" cy="68" r="54" fill="none" stroke="#8C1D18" stroke-width="11" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="44" style="transform-origin:68px 68px;"/>
-                    <text x="68" y="74" text-anchor="middle" class="gauge-val">174%</text>
-                  </svg>
-                  <strong style="margin-top:8px;">综合偿付能力</strong>
-                  <span style="font-size:12px;color:var(--muted);">高于 100% 红线 +74pp</span>
-                </div>
-                <div class="gauge-item">
-                  <svg width="132" height="132" viewBox="0 0 136 136">
-                    <circle cx="68" cy="68" r="54" fill="none" stroke="#EAE4DA" stroke-width="11"/>
-                    <circle class="gauge-ring" cx="68" cy="68" r="54" fill="none" stroke="#9A7B47" stroke-width="11" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="112" style="transform-origin:68px 68px;"/>
-                    <text x="68" y="74" text-anchor="middle" class="gauge-val">134%</text>
-                  </svg>
-                  <strong style="margin-top:8px;">核心偿付能力</strong>
-                  <span style="font-size:12px;color:var(--muted);">高于 50% 红线 +84pp</span>
-                </div>
-              </div>
-              <div style="margin-top:14px;font-size:13px;color:var(--ink-2);text-align:center;">
-                综合偿付能力已<strong>连续 19 个季度不低于 170%</strong>，资本缓冲充裕。
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-title">综合风险评级（连续 13 季度 AA 及以上）</div>
-              <div class="rating-wall">
-                <div class="rating-pill aaa"><b>AAA</b>23Q2</div>
-                <div class="rating-pill aaa"><b>AAA</b>23Q3</div>
-                <div class="rating-pill aaa"><b>AAA</b>23Q4</div>
-                <div class="rating-pill aaa"><b>AAA</b>24Q1</div>
-                <div class="rating-pill aa"><b>AA</b>24Q2</div>
-                <div class="rating-pill aa"><b>AA</b>24Q3</div>
-                <div class="rating-pill aaa"><b>AAA</b>24Q4</div>
-                <div class="rating-pill aaa"><b>AAA</b>25Q1</div>
-                <div class="rating-pill aaa"><b>AAA</b>25Q2</div>
-                <div class="rating-pill aaa"><b>AAA</b>25Q3</div>
-                <div class="rating-pill aa"><b>AA</b>25Q4</div>
-                <div class="rating-pill aa"><b>AA</b>26Q1</div>
-                <div class="rating-pill aa"><b>AA</b>26Q2</div>
-              </div>
-              <div class="notice-box" style="margin-top:14px;">
-                近 13 个季度中 <strong>8 个季度 AAA</strong>、<strong>5 个季度 AA</strong>；三项监管指标全部高标准达标。
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: 4800亿投资与国家工程 -->
-        <div class="spot-panel" id="cospot-invest">
-          <div class="grid-2" style="margin-bottom:20px;">
-            <div class="metric-accent-card">
-              <span class="metric-label">国内首家合资保险资管 · 中意资产</span>
-              <div class="metric-big crimson">近 4800 亿元</div>
-              <p style="font-size:14px;color:var(--ink-2);line-height:1.72;">
-                2019–2024 年化总投资收益率稳居<strong>行业前三</strong>；连续 <strong>5 年</strong>获投资金牛奖、连续 <strong>6 年</strong>获方舟奖、获首届新华财经“金谘奖”。
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-title">近三年平均收益率对比行业中位</div>
-              <div style="display:flex;height:24px;border-radius:6px;overflow:hidden;margin-bottom:14px;font-size:11.5px;font-weight:600;">
-                <div style="width:84%;background:var(--red);color:#FAF8F5;display:flex;align-items:center;justify-content:center;">核心组合 80%–100%（拉长久期锁票息）</div>
-                <div style="width:16%;background:var(--bronze);color:#FAF8F5;display:flex;align-items:center;justify-content:center;">卫星</div>
-              </div>
-              <div class="compare-bars">
-                <div class="cbar-item">
-                  <div class="cbar-head"><span>近三年<strong>综合投资收益率</strong></span><span>中意 <strong style="color:var(--red);">7.13%</strong> vs 行业中位 5.20%</span></div>
-                  <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:89%;"></div></div>
-                  <div class="cbar-track"><div class="cbar-fill-gray" style="width:65%;"></div></div>
-                </div>
-                <div class="cbar-item">
-                  <div class="cbar-head"><span>近三年<strong>投资收益率</strong></span><span>中意 <strong style="color:var(--red);">4.47%</strong> vs 行业中位 3.92%</span></div>
-                  <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:56%;"></div></div>
-                  <div class="cbar-track"><div class="cbar-fill-gray" style="width:49%;"></div></div>
-                </div>
-              </div>
-              <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">2026 前三季度：投资收益率 2.65% ｜ 综合投资收益率 5.16%</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">与国同频 · 代表性国家战略基础设施项目</div>
-            <div class="proj-grid">
-              <div class="proj-card"><span class="proj-cat">能源战略</span><div class="proj-name">中石油西一、二线西部管道</div><div class="proj-amt">360 亿元</div><div class="proj-desc">西气东输核心能源动脉股权计划。</div></div>
-              <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">山东高速基础设施债权</div><div class="proj-amt">66 亿元</div><div class="proj-desc">完善高速公路骨干运输网络。</div></div>
-              <div class="proj-card"><span class="proj-cat">城市基建</span><div class="proj-name">中铁刘潭综改项目债权</div><div class="proj-amt">37 亿元</div><div class="proj-desc">城市综合开发与基础设施升级。</div></div>
-              <div class="proj-card"><span class="proj-cat">高铁交通</span><div class="proj-name">成自高铁基础设施债权</div><div class="proj-amt">30 亿元</div><div class="proj-desc">支持西部大开发与成渝高铁干线。</div></div>
-            </div>
-            <button class="collapse-toggle" onclick="toggleCollapse('moreProjects', this)">展开其余 8 项国家战略工程</button>
-            <div class="collapse-body" id="moreProjects">
-              <div class="proj-grid">
-                <div class="proj-card"><span class="proj-cat">科创园区</span><div class="proj-name">杭州湾智慧谷债权计划</div><div class="proj-amt">32 亿元</div><div class="proj-desc">长三角一体化智慧产业高地。</div></div>
-                <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">宁波枢纽北区基础设施</div><div class="proj-amt">27 亿元</div><div class="proj-desc">区域综合交通枢纽建设。</div></div>
-                <div class="proj-card"><span class="proj-cat">轨道交通</span><div class="proj-name">厦门轨发（一期）债权</div><div class="proj-amt">19.5 亿元</div><div class="proj-desc">城市公共交通与轨道体系。</div></div>
-                <div class="proj-card"><span class="proj-cat">交通运输</span><div class="proj-name">惠州交投惠霞高速债权</div><div class="proj-amt">19 亿元</div><div class="proj-desc">惠州南北主干道缓解拥堵。</div></div>
-                <div class="proj-card"><span class="proj-cat">民生改善</span><div class="proj-name">丰台小屯西路棚改债权</div><div class="proj-amt">13 亿元</div><div class="proj-desc">改善居住条件推动城市更新。</div></div>
-                <div class="proj-card"><span class="proj-cat">绿色基建</span><div class="proj-name">湖北交投绿色基础设施</div><div class="proj-amt">11 亿元</div><div class="proj-desc">长江经济带干路网结构优化。</div></div>
-                <div class="proj-card"><span class="proj-cat">不动产科创</span><div class="proj-name">上海中核科创园债权</div><div class="proj-amt">11 亿元</div><div class="proj-desc">长三角科创中心建设。</div></div>
-                <div class="proj-card"><span class="proj-cat">能源基建</span><div class="proj-name">内蒙古查干淖尔矿井</div><div class="proj-amt">10 亿元</div><div class="proj-desc">国家能源保供矿井建设。</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 4: 经营成果与 21 年分红 -->
-        <div class="spot-panel" id="cospot-results">
-          <div class="grid-3" style="margin-bottom:20px;">
-            <div class="metric-accent-card">
-              <span class="metric-label">2026 前三季度保险业务收入</span>
-              <div class="metric-big crimson">470.25 亿</div>
-              <div class="metric-foot">行业排名<strong>第 13 位</strong>（同比 +33.30%，为行业增速 <strong>14 倍</strong>）</div>
-            </div>
-            <div class="metric-accent-card">
-              <span class="metric-label">2026Q3 单季逆势盈利</span>
-              <div class="metric-big">3.08 亿</div>
-              <div class="metric-foot">同期行业单季整体亏损约 583 亿；连续 <strong>16 年</strong>盈利迈向第 17 年</div>
-            </div>
-            <div class="metric-accent-card">
-              <span class="metric-label">连续 21 年公布分红实现率</span>
-              <div class="metric-big crimson">105%</div>
-              <div class="metric-foot">2005–2025 平均实现率；长期服务 <strong>50 家</strong>世界 500 强企业</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">2023–2025 连续三年分红实现率高于行业平均</div>
-            <div class="compare-bars">
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2023 年</strong></span><span>中意人寿 <strong style="color:var(--red);">83.3%</strong> vs 行业平均 50.7%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:83.3%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:50.7%;"></div></div>
-              </div>
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2024 年</strong></span><span>中意人寿 <strong style="color:var(--red);">88.8%</strong> vs 行业平均 61.7%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:88.8%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:61.7%;"></div></div>
-              </div>
-              <div class="cbar-item">
-                <div class="cbar-head"><span><strong>2025 年</strong></span><span>中意人寿 <strong style="color:var(--red);">70.6%</strong> vs 行业平均 67.3%</span></div>
-                <div class="cbar-track" style="margin-bottom:4px;"><div class="cbar-fill-red" style="width:70.6%;"></div></div>
-                <div class="cbar-track"><div class="cbar-fill-gray" style="width:67.3%;"></div></div>
-              </div>
-            </div>
-
-            <button class="collapse-toggle" onclick="toggleCollapse('divHistoryTable', this)">展开 2013–2022 历年产品红利实现率分布明细</button>
-            <div class="collapse-body" id="divHistoryTable">
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>年份</th><th>款数</th><th>100%–119%</th><th>120%–149%</th><th>≥150%</th><th>实现率区间</th></tr></thead>
-                  <tbody>
-                    <tr><td>2013</td><td>38</td><td>34</td><td>2</td><td>2</td><td>100%–167%</td></tr>
-                    <tr><td>2014</td><td>36</td><td>32</td><td>2</td><td>2</td><td>100%–167%</td></tr>
-                    <tr><td>2015</td><td>37</td><td>33</td><td>2</td><td>2</td><td>100%–167%</td></tr>
-                    <tr><td>2016</td><td>38</td><td>34</td><td>2</td><td>2</td><td>100%–166%</td></tr>
-                    <tr><td>2017</td><td>42</td><td>36</td><td>2</td><td>4</td><td>100%–257%</td></tr>
-                    <tr><td>2018</td><td>43</td><td>36</td><td>1</td><td>6</td><td>100%–247%</td></tr>
-                    <tr><td>2019</td><td>44</td><td>37</td><td>1</td><td>6</td><td>100%–247%</td></tr>
-                    <tr><td>2020</td><td>48</td><td>14</td><td>25</td><td>9</td><td>100%–247%</td></tr>
-                    <tr><td>2021</td><td>49</td><td>37</td><td>3</td><td>9</td><td>100%–247%</td></tr>
-                    <tr><td>2022</td><td>51</td><td>40</td><td>3</td><td>8</td><td>100%–247%</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div style="margin-top:14px;font-size:12px;color:var(--muted);">注：公司层面与产品层面分红实现率口径不同；分红水平是不确定的，实际红利按当年公司公布派发。</div>
-          </div>
-        </div>
-      </section>
+        <details class="mn-projects">
+          <summary class="mn-button"><span>12 大国家战略基础设施项目</span><span class="mn-disclosure-icon" aria-hidden="true"></span></summary>
+          <ul>
+            <li><span>中石油西一、二线西部管道</span><strong>360 亿元</strong></li>
+            <li><span>山东高速基础设施债权</span><strong>66 亿元</strong></li>
+            <li><span>中铁刘潭综改项目债权</span><strong>37 亿元</strong></li>
+            <li><span>杭州湾智慧谷债权计划</span><strong>32 亿元</strong></li>
+            <li><span>成自高铁基础设施债权</span><strong>30 亿元</strong></li>
+            <li><span>宁波枢纽北区基础设施</span><strong>27 亿元</strong></li>
+            <li><span>厦门轨发（一期）债权</span><strong>19.5 亿元</strong></li>
+            <li><span>惠州交投惠霞高速债权</span><strong>19 亿元</strong></li>
+            <li><span>丰台小屯西路棚改债权</span><strong>13 亿元</strong></li>
+            <li><span>湖北交投绿色基础设施</span><strong>11 亿元</strong></li>
+            <li><span>上海中核科创园债权</span><strong>11 亿元</strong></li>
+            <li><span>内蒙古查干淖尔矿井</span><strong>10 亿元</strong></li>
+          </ul>
+        </details>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section id="mn-stories" class="mn-scene mn-stories" data-mn-tone="light">
+    <header class="mn-stories-head">
+      <h2 tabindex="-1" data-mn-reveal><span class="mn-display" lang="en">21 YEARS.<br>105% AVG.</span><span class="mn-stories-cn">首家公布分红实现率 · 连续 21 年</span></h2>
+      <svg class="mn-eye" width="184" height="88" viewBox="0 0 184 88" aria-hidden="true">
+        <path d="M2 44 48 6h88l46 38-46 38H48Z M24 44l35 23h66l35-23-35-23H59Z" fill="currentColor" fill-rule="evenodd"/>
+        <path d="M92 22 118 44 92 66 66 44Z" fill="currentColor"/>
+      </svg>
+    </header>
+    <div class="mn-stories-body">
+      <div class="mn-dividends">
+        <h3>分红实现率</h3>
+        <p class="mn-serif">中意人寿连续三年高于行业平均。</p>
+        <dl class="mn-bars" aria-label="中意人寿与行业平均分红实现率对比">
+          <div><dt>2023</dt><dd><span>中意 83.3%</span><i style="--mn-bar:83.3%"></i></dd><dd><span>行业 50.7%</span><i style="--mn-bar:50.7%"></i></dd></div>
+          <div><dt>2024</dt><dd><span>中意 88.8%</span><i style="--mn-bar:88.8%"></i></dd><dd><span>行业 61.7%</span><i style="--mn-bar:61.7%"></i></dd></div>
+          <div><dt>2025</dt><dd><span>中意 70.6%</span><i style="--mn-bar:70.6%"></i></dd><dd><span>行业 67.3%</span><i style="--mn-bar:67.3%"></i></dd></div>
+        </dl>
+        <details class="mn-dividend-history">
+          <summary class="mn-button"><span><span class="mn-expand-label">展开 2013–2022 历年明细表</span><span class="mn-collapse-label">收起 2013–2022 历年明细表</span></span><span class="mn-disclosure-icon" aria-hidden="true"></span></summary>
+          <table class="mn-history-table" aria-label="2013–2022 历年产品红利实现率分布">
+          <thead><tr><th>年份</th><th>款数</th><th>100%–<wbr>119%</th><th>120%–<wbr>149%</th><th>≥150%</th><th>实现率区间</th></tr></thead>
+          <tbody>
+            <tr><td>2013</td><td>38</td><td>34</td><td>2</td><td>2</td><td>100%–<wbr>167%</td></tr>
+            <tr><td>2014</td><td>36</td><td>32</td><td>2</td><td>2</td><td>100%–<wbr>167%</td></tr>
+            <tr><td>2015</td><td>37</td><td>33</td><td>2</td><td>2</td><td>100%–<wbr>167%</td></tr>
+            <tr><td>2016</td><td>38</td><td>34</td><td>2</td><td>2</td><td>100%–<wbr>166%</td></tr>
+            <tr><td>2017</td><td>42</td><td>36</td><td>2</td><td>4</td><td>100%–<wbr>257%</td></tr>
+            <tr><td>2018</td><td>43</td><td>36</td><td>1</td><td>6</td><td>100%–<wbr>247%</td></tr>
+            <tr><td>2019</td><td>44</td><td>37</td><td>1</td><td>6</td><td>100%–<wbr>247%</td></tr>
+            <tr><td>2020</td><td>48</td><td>14</td><td>25</td><td>9</td><td>100%–<wbr>247%</td></tr>
+            <tr><td>2021</td><td>49</td><td>37</td><td>3</td><td>9</td><td>100%–<wbr>247%</td></tr>
+            <tr><td>2022</td><td>51</td><td>40</td><td>3</td><td>8</td><td>100%–<wbr>247%</td></tr>
+          </tbody>
+        </table>
+        </details>
+        <p class="mn-legal">公司层面与产品层面的红利实现率口径不同。分红水平不确定，实际红利以公司当年公布为准。</p>
+      </div>
+      <div class="mn-journal">
+        <h3>专刊纪事</h3>
+        <div class="mn-journal-grid">
+          <button class="mn-journal-card" type="button" data-mn-view="product"><img src="活动配图/brand_hero.jpg" alt="" loading="lazy"><span class="mn-meta">01 / 2026.Q3</span><strong>三大主力产品精讲 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-view="service"><img src="活动配图/srv_health.jpg" alt="" loading="lazy"><span class="mn-meta">02 / 2026.Q3</span><strong>28 项星级客户服务 <span aria-hidden="true">↗</span></strong></button>
+          <button class="mn-journal-card" type="button" data-mn-view="activity">
+            <span class="mn-journal-triptych"><img src="活动海报/意起微醺.jpg" alt="" loading="lazy"><img src="活动海报/意起香薰_hd.jpg" alt="" loading="lazy"><img src="活动海报/意起咖啡_hd.jpg" alt="" loading="lazy"></span>
+            <span class="mn-meta">03 / 2026.Q3</span><strong>57 场「意起」客户活动 <span aria-hidden="true">↗</span></strong>
+          </button>
+          <button class="mn-journal-card" type="button" data-mn-preview="活动配图/srv_courtesy.jpg"><img src="活动配图/srv_courtesy.jpg" alt="" loading="lazy"><span class="mn-meta">04 / 2026.Q3</span><strong>50 家世界 500 强企服信赖 <span aria-hidden="true">↗</span></strong></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mn-contact" class="mn-scene mn-contact" aria-label="三大篇章">
+    <h2 class="mn-visually-hidden" tabindex="-1">三大篇章</h2>
+    <details class="mn-contact-band mn-contact-products" name="mn-chapter">
+      <summary><span><b class="mn-display" lang="en">PRODUCTS</b><small>中意产品篇</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
+      <div class="mn-contact-detail"><p>三大主力产品精讲，五维雷达选品与十维对比。</p><button type="button" class="mn-button" data-mn-view="product">进入产品篇 <span aria-hidden="true">→</span></button></div>
+    </details>
+    <details class="mn-contact-band mn-contact-privileges" name="mn-chapter">
+      <summary><span><b class="mn-display" lang="en">PRIVILEGES</b><small>中意服务篇</small></span><span class="mn-contact-arrow" aria-hidden="true">←</span></summary>
+      <div class="mn-contact-detail"><p>查阅星级客户服务 28 项权益，测算 1–7 星服务门槛。</p><button type="button" class="mn-button" data-mn-view="service">进入服务篇 <span aria-hidden="true">→</span></button></div>
+    </details>
+    <details class="mn-contact-band mn-contact-exhibition" name="mn-chapter" data-mn-tone="light">
+      <summary><span><b class="mn-display" lang="en">EXHIBITION</b><small>中意活动篇</small></span><span class="mn-contact-arrow" aria-hidden="true">→</span></summary>
+      <div class="mn-contact-detail"><p>浏览悬线画廊、6 场「意起」旗舰沙龙与 51 场活动合辑。</p><button type="button" class="mn-button" data-mn-view="activity">进入活动篇 <span aria-hidden="true">→</span></button></div>
+    </details>
+  </section>
+
+  <footer id="mn-footer" class="mn-scene mn-footer">
+    <svg class="mn-footer-lines" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+      <defs><pattern id="mn-ridge-pattern" width="120" height="700" patternUnits="userSpaceOnUse"><path d="M0 0v173l49 99L0 439v261M18 0v167l49 104-49 176v253M36 0v158l49 112-49 184v246M54 0v150l49 119-49 191v240M72 0v143l46 124-46 198v235M90 0v133l45 132-45 205v230" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs>
+      <path fill="url(#mn-ridge-pattern)" d="M0 0h1200v700H0z"/>
+    </svg>
+    <div class="mn-footer-grid">
+      <div class="mn-footer-brand"><h2 class="mn-display" lang="en" tabindex="-1" data-mn-reveal>GENERALI<br>CHINA</h2><p>中意人寿 · 2026 企业品牌专刊</p></div>
+      <div class="mn-footer-directory">
+        <div><h3>总部信息</h3><p>北京市朝阳区<br>全国 16 省市分支机构</p></div>
+        <nav aria-label="页脚篇章直达"><h3>篇章直达</h3><a href="#mn-hero" data-mn-jump>公司介绍</a><button type="button" data-mn-view="product">产品篇</button><button type="button" data-mn-view="service">服务篇</button><button type="button" data-mn-view="activity">活动篇</button></nav>
+        <div><h3>服务渠道</h3><p>掌上中意 APP</p><a href="tel:956156">官方服务热线</a></div>
+      </div>
+      <p class="mn-legal">内容依据《中意人寿 2026 企业品牌专刊》《中意人寿星级客户服务手册》（2026 年 11 月版）与中意银保作战地图整理。服务由中意人寿甄选的合作服务商提供，公司不定期调整服务权益。最新服务内容、频次、适用条件及规则以公司官方公布与服务协议为准，服务权益不构成保险合同的组成部分。分红水平不确定，保险责任以保险合同条款为准。</p>
+      <a class="mn-hotline mn-display" href="tel:956156" aria-label="拨打中意人寿官方服务热线 956156">956156</a>
+    </div>
+  </footer>
 </main>
 
 <!-- ==================== 视图 2：中意产品篇 ==================== -->
@@ -2878,20 +3775,6 @@ window.addEventListener('scroll', updateScrollSpy, { passive: true });
 /* ==========================================================================
    公司介绍：焦点分段与折叠手风琴
    ========================================================================== */
-function switchCoSpot(key, btn) {
-  document.querySelectorAll('#coSpotNav .spot-btn').forEach(b => {
-    b.classList.toggle('active', btn ? b === btn : b.dataset.spot === key);
-  });
-  document.querySelectorAll('.spot-panel').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById('cospot-' + key);
-  if (target) {
-    target.classList.add('active');
-    if (window.gsap) {
-      gsap.fromTo(target, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', clearProps: 'transform' });
-    }
-  }
-}
-
 function toggleCollapse(id, btn) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -3679,25 +4562,6 @@ function runCountUps() {
   });
 }
 
-function initGsapAnimations() {
-  if (!window.gsap) return;
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  gsap.from("#view-overview .gsap-hero", {
-    opacity: 0, y: 18, duration: 0.65, stagger: 0.1, ease: "power2.out", clearProps: "all"
-  });
-  gsap.from("#view-overview .kpi-box", {
-    opacity: 0, y: 14, duration: 0.5, stagger: 0.07, delay: 0.15, ease: "power2.out", clearProps: "all"
-  });
-  if (window.ScrollTrigger) {
-    document.querySelectorAll("#view-overview .chapter-card").forEach((card, i) => {
-      gsap.from(card, {
-        opacity: 0, y: 16, duration: 0.5, delay: i * 0.06, ease: "power2.out", clearProps: "all",
-        scrollTrigger: { trigger: card, start: "top 88%", once: true }
-      });
-    });
-  }
-}
-
 // 初始化渲染
 renderFlagship();
 renderCompareTableAndAccordion();
@@ -3708,8 +4572,296 @@ renderPosters();
 renderActivities();
 syncMobileToc();
 runCountUps();
-window.addEventListener("load", initGsapAnimations);
 
+</script>
+<script id="mn-overview-script">
+/* 公司介绍专刊：目录、阅读轨道与滚动动效 */
+(function initOverview() {
+  const root = document.getElementById('view-overview');
+  const find = selector => root.querySelector(selector);
+  const all = selector => Array.from(root.querySelectorAll(selector));
+  const menu = find('.mn-menu');
+  const menuButton = find('.mn-menu-toggle');
+  const menuLinks = all('.mn-menu-scenes a');
+  const scenes = all('.mn-scene');
+  const rightRail = find('.mn-rail-right');
+  const clock = find('.mn-clock');
+  const clockFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const isActive = () => root.classList.contains('active');
+  const canAnimate = () => window.gsap && !reducedMotion.matches;
+  let animationContext;
+  let pendingFrame = 0;
+  let currentScene = '';
+
+  function updateClock() {
+    const value = clockFormat.format(new Date());
+    clock.dateTime = value;
+    clock.textContent = value + ' CST';
+    clock.setAttribute('aria-label', '北京时间 ' + value);
+  }
+
+  function updateRails() {
+    pendingFrame = 0;
+    if (!isActive()) return;
+    const topBar = document.querySelector('.topbar').getBoundingClientRect().height;
+    const bounds = root.getBoundingClientRect();
+    const distance = bounds.height + topBar - window.innerHeight;
+    const progress = distance > 0 ? Math.max(0, Math.min(1, (topBar - bounds.top) / distance)) : 0;
+    root.style.setProperty('--mn-progress', progress);
+
+    const mobileRail = parseFloat(getComputedStyle(root).getPropertyValue('--mn-mobile-rail')) || 0;
+    const readingLine = topBar + mobileRail + 24;
+    const scene = scenes.reduce((visible, section) =>
+      section.getBoundingClientRect().top <= readingLine ? section : visible, scenes[0]);
+    const lightBand = find('.mn-contact-exhibition').getBoundingClientRect();
+    const isLight = scene.dataset.mnTone === 'light' ||
+      (scene.id === 'mn-contact' && lightBand.top <= readingLine && readingLine < lightBand.bottom);
+    rightRail.classList.toggle('mn-light', isLight);
+
+    if (scene.id === currentScene) return;
+    currentScene = scene.id;
+    menuLinks.forEach(link => {
+      if (link.hash === '#' + currentScene) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function queueRails() {
+    if (!pendingFrame && isActive()) pendingFrame = requestAnimationFrame(updateRails);
+  }
+
+  window.addEventListener('scroll', queueRails, { passive: true });
+  window.addEventListener('resize', queueRails);
+  new ResizeObserver(queueRails).observe(root);
+  updateClock();
+  setInterval(() => { if (isActive()) updateClock(); }, 10000);
+
+  function closeMenu() {
+    if (!menu.open) return;
+    menu.close();
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+
+  menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+  menuButton.addEventListener('click', () => {
+    if (menu.open) return;
+    menu.showModal();
+    menuButton.setAttribute('aria-expanded', 'true');
+    if (canAnimate() && innerWidth > 760) {
+      gsap.fromTo(find('.mn-menu-art'),
+        { clipPath: 'polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 76%, 100% 39%, 100% 17%)' },
+        { clipPath: getComputedStyle(find('.mn-menu-art')).clipPath, duration: .62, ease: 'power3.out', overwrite: true, clearProps: 'clipPath' }
+      );
+    }
+  });
+  find('.mn-menu-close').addEventListener('click', closeMenu);
+
+  root.addEventListener('click', event => {
+    const control = event.target.closest('[data-mn-jump], [data-mn-view], [data-mn-preview]');
+    if (!control || event.defaultPrevented) return;
+    if (control.hasAttribute('data-mn-jump')) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = find(control.hash);
+      if (!target) return;
+      event.preventDefault();
+      closeMenu();
+      target.querySelector('h1, h2')?.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
+    } else if (control.dataset.mnView) {
+      closeMenu();
+      switchView(control.dataset.mnView);
+    } else {
+      openLightbox(control.dataset.mnPreview, '企业服务专刊 · 50 家世界 500 强企业的信赖（配图）');
+    }
+  });
+
+  const marquee = find('.mn-marquee');
+  const marqueeRun = find('.mn-marquee-run');
+  const marqueeCopy = marqueeRun.cloneNode(true);
+  marqueeCopy.setAttribute('aria-hidden', 'true');
+  marqueeRun.after(marqueeCopy);
+  marquee.classList.add('mn-marquee-ready');
+  const marqueeToggle = find('.mn-marquee-toggle');
+  marqueeToggle.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('mn-paused');
+    marqueeToggle.setAttribute('aria-pressed', paused);
+    marqueeToggle.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  });
+
+  const heroStage = find('.mn-hero-stage');
+  const heroHit = find('.mn-hero-hit');
+  const heroTag = find('.mn-hero-cursor');
+  heroHit.addEventListener('pointermove', event => {
+    if (!finePointer.matches || event.pointerType !== 'mouse') return;
+    const bounds = heroStage.getBoundingClientRect();
+    const x = Math.max(0, Math.min(event.clientX - bounds.left + 13, bounds.width - 104));
+    const y = Math.max(0, Math.min(event.clientY - bounds.top + 13, bounds.height - 68));
+    heroHit.classList.add('mn-tagging');
+    if (canAnimate()) gsap.to(heroTag, { x, y, duration: .2, ease: 'power2.out', overwrite: true });
+    else heroTag.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+  });
+  heroHit.addEventListener('pointerleave', () => heroHit.classList.remove('mn-tagging'));
+
+  const tabs = all('.mn-pillar-tabs button');
+  const panels = all('.mn-pillar-details [role=tabpanel]');
+  const art = all('.mn-pillar-art img');
+  let selected = 0;
+  function showPillar(index) {
+    if (index === selected) return;
+    const previousShape = art[selected].style.getPropertyValue('--mn-shape');
+    selected = index;
+    tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+      art[position].hidden = !active;
+    });
+    if (canAnimate()) {
+      gsap.fromTo(art[index], { clipPath: previousShape, opacity: .6 },
+        { clipPath: art[index].style.getPropertyValue('--mn-shape'), opacity: 1, duration: .48,
+          ease: 'power2.out', overwrite: true, clearProps: 'clipPath,opacity' });
+      gsap.fromTo(panels[index], { opacity: .5, y: 6 },
+        { opacity: 1, y: 0, duration: .28, overwrite: true, clearProps: 'opacity,transform' });
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showPillar(index));
+    tab.addEventListener('pointerenter', event => {
+      if (finePointer.matches && event.pointerType === 'mouse' &&
+          !panels[selected].contains(document.activeElement) &&
+          !(tabs.includes(document.activeElement) && document.activeElement.matches(':focus-visible'))) showPillar(index);
+    });
+    tab.addEventListener('keydown', event => {
+      const target = {
+        ArrowDown: (index + 1) % tabs.length,
+        ArrowUp: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      showPillar(target);
+      tabs[target].focus();
+    });
+  });
+
+  all('.mn-contact-band').forEach(band => {
+    const summary = band.querySelector('summary');
+    let hoverTimer;
+    let openedByHover = false;
+    summary.addEventListener('pointerenter', event => {
+      if (finePointer.matches && event.pointerType === 'mouse' && !band.open) {
+        hoverTimer = setTimeout(() => {
+          if (!isActive() || band.open || !summary.matches(':hover')) return;
+          const openBand = find('.mn-contact-band[open]');
+          if (openBand?.querySelector('.mn-contact-detail').contains(document.activeElement)) return;
+          openedByHover = true;
+          band.open = true;
+        }, 180);
+      }
+    });
+    summary.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+    summary.addEventListener('click', event => {
+      clearTimeout(hoverTimer);
+      if (openedByHover && band.open && event.detail > 0) {
+        event.preventDefault();
+        openedByHover = false;
+      }
+    });
+    band.addEventListener('toggle', () => {
+      if (!band.open) openedByHover = false;
+      if (band.open && canAnimate() && isActive()) {
+        gsap.fromTo(band.querySelector('.mn-contact-detail'), { height: 0, opacity: 0, overflow: 'hidden' },
+          { height: 'auto', opacity: 1, duration: .34, ease: 'power2.out', overwrite: true,
+            clearProps: 'height,opacity,overflow', onComplete: () => window.ScrollTrigger?.refresh(true) });
+      }
+    });
+  });
+
+  all('.mn-projects, .mn-dividend-history, .mn-contact-band').forEach(details =>
+    details.addEventListener('toggle', () => {
+      if (isActive() && animationContext) ScrollTrigger.refresh(true);
+    })
+  );
+
+  function setUpScrollMotion() {
+    if (animationContext || !isActive() || !canAnimate() || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    animationContext = gsap.context(() => {
+      const hero = find('.mn-hero-stage');
+      const about = find('.mn-about');
+      gsap.fromTo(find('.mn-hero-photo'), { scale: 1.02 }, {
+        scale: 1.13, yPercent: 4, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top+=64', end: 'bottom top', scrub: .65 }
+      });
+      gsap.fromTo(find('.mn-hero-shade'), { '--mn-diagonal': '0%' }, {
+          '--mn-diagonal': '14%', ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top+=64', end: 'bottom top', scrub: .55 }
+        });
+      gsap.fromTo(find('.mn-hero-copy'), { y: 16 }, { y: 0, duration: .7, clearProps: 'transform' });
+      gsap.fromTo(find('.mn-about-back img'), { scale: 1.15, yPercent: -5 }, {
+        scale: 1.15, yPercent: 5, ease: 'none',
+        scrollTrigger: { trigger: about, start: 'top bottom', end: 'bottom top', scrub: .55 }
+      });
+      all('[data-mn-reveal]').forEach(heading => {
+        ScrollTrigger.create({
+          trigger: heading, start: 'top 88%', once: true,
+          onEnter: () => gsap.fromTo(heading, { y: 18, opacity: .75 },
+            { y: 0, opacity: 1, duration: .52, ease: 'power2.out', clearProps: 'transform,opacity' })
+        });
+      });
+      ScrollTrigger.create({
+        trigger: find('.mn-bars'), start: 'top 90%', once: true,
+        onEnter: () => gsap.fromTo(all('.mn-bars i'), { scaleX: .1 },
+          { scaleX: 1, duration: .65, stagger: .065, ease: 'power2.out', clearProps: 'transform' })
+      });
+      ScrollTrigger.create({
+        trigger: find('.mn-kpis'), start: 'top bottom', once: true,
+        onEnter: () => all('[data-mn-count]').forEach(number => {
+          if (number.dataset.mnCounted) return;
+          number.dataset.mnCounted = 'true';
+          const target = number.dataset.mnCount;
+          const decimals = target.split('.')[1]?.length || 0;
+          const counter = { value: 0 };
+          gsap.to(counter, {
+            value: Number(target), duration: 1, ease: 'power2.out',
+            onUpdate: () => { number.textContent = counter.value.toFixed(decimals); },
+            onComplete: () => { number.textContent = target; }
+          });
+        })
+      });
+    }, root);
+  }
+
+  function stopScrollMotion() {
+    if (!animationContext) return;
+    animationContext.revert();
+    animationContext = undefined;
+    all('[data-mn-count]').forEach(number => { number.textContent = number.dataset.mnCount; });
+  }
+
+  new MutationObserver(() => {
+    if (isActive()) {
+      updateClock();
+      queueRails();
+      setUpScrollMotion();
+    } else {
+      closeMenu();
+      stopScrollMotion();
+    }
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopScrollMotion();
+    else setUpScrollMotion();
+  });
+  document.addEventListener('DOMContentLoaded', setUpScrollMotion, { once: true });
+  queueRails();
+})();
 </script>
 </body>
 </html>
