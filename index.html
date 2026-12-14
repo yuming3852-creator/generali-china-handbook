@@ -2975,6 +2975,7 @@ const FLAGSHIP_PRODUCTS = [
     fullName: "中意臻享一生（鑫享版）终身寿险（分红型）",
     badge: "主力③ · 分红定额终身寿",
     tabSub: "基本保额恒定写死 + 首年全额高杠杆（示例38×） + 定向传承",
+    calcUrl: "xinxiang_calculator.html",
     oneLiner: "一款“按基本保额投保、基本保险金额写进合同终身固定，身故保障第一年即按全额保额兑现”的分红型定额终身寿险——交第一笔保费就拥有全额身故杠杆，红利以增加保额方式参与分配。（与增额寿根本差异：本产品保额恒定、身故杠杆是主角，保证口径约第 17 年回本。）",
     sells: [
       { t: "保额恒定写死 · 确定不动摇", d: "基本保险金额投保时约定、终身固定写进合同，不因市场利率或市场波动调整。" },
@@ -3031,7 +3032,7 @@ const PRODUCTS_DATA = [
   { id: 6, name: "裕享流金", cat: "分红年金", tag: "分红年金", note: "专款专用现金流工具，助力资产稳健分配" },
   { id: 7, name: "裕享流金2.0", cat: "分红年金", tag: "分红年金", note: "裕享流金升级款，优化现金流领取节奏" },
   { id: 8, name: "年年优盛", cat: "分红年金", tag: "分红年金", note: "分红型年金产品，适配中长期现金流储备" },
-  { id: 9, name: "臻享一生 · 鑫享版", cat: "终身寿", tag: "分红定额 · 终身寿", flagshipKey: "xinxiang", note: "基本保额恒定写死、首年全额身故高杠杆（示例 38×）+ 增额分红 + 定向传承" },
+  { id: 9, name: "臻享一生 · 鑫享版", cat: "终身寿", tag: "分红定额 · 终身寿", flagshipKey: "xinxiang", calcUrl: "xinxiang_calculator.html", note: "基本保额恒定写死、首年全额身故高杠杆（示例 38×）+ 增额分红 + 定向传承" },
   { id: 10, name: "臻享一生 · 悠享版", cat: "终身寿", tag: "终身寿险", note: "经典定额终身寿险，责任清晰稳健" },
   { id: 11, name: "真爱久久 · 恒盈版", cat: "养老年金", tag: "分红养老", note: "分红型养老年金，锁定退休后长期稳定养老现金流" },
   { id: 12, name: "惠享富 · 万能", cat: "两全万能", tag: "万能两全", note: "万能账户灵活复利运作，注意星级折标按理财型规则计算" },
@@ -3907,8 +3908,13 @@ function renderFlagship() {
 
   detailEl.innerHTML = `
     <div class="fp-banner">
-      <span class="fp-section-tag">${fp.badge}</span>
-      <h3>${fp.fullName}</h3>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="fp-section-tag">${fp.badge}</span>
+          <h3>${fp.fullName}</h3>
+        </div>
+        ${fp.calcUrl ? `<a href="${fp.calcUrl}" target="_blank" rel="noopener" class="btn-red" style="text-decoration:none;flex-shrink:0;">打开产品计算器 ↗</a>` : ''}
+      </div>
       <p>${fp.oneLiner}</p>
       <div class="fp-sell-grid">
         ${fp.sells.map(s => `<div class="fp-sell-item"><strong>${s.t}</strong><span>${s.d}</span></div>`).join('')}
@@ -4086,6 +4092,7 @@ function renderProducts() {
       <div class="prod-name">${p.name}</div>
       <div class="prod-tag">${p.tag}</div>
       <div class="prod-note">${p.note}</div>
+      ${p.calcUrl ? `<div style="margin-top:auto;padding-top:8px;"><a href="${p.calcUrl}" target="_blank" rel="noopener" class="btn-red" style="width:100%;min-height:38px;font-size:13px;text-decoration:none;" onclick="event.stopPropagation()">打开产品计算器 ↗</a></div>` : ''}
     </div>
   `).join('');
 }
